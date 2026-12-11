@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 
 # Standard library imports
-import os
 import json
+import os
 import requests
 from requests.adapters import HTTPAdapter, Retry
 
@@ -190,8 +190,8 @@ class BmxAddServer(ConfigListScreen, Screen):
         if not self["config"].isChanged():
             return
 
+        self.name = self.nameCfg.value.strip()
         if self.playlist_type_cfg.value == "standard":
-            self.name = self.nameCfg.value.strip()
             protocol = self.protocolCfg.value
             domain = self.serverCfg.value.strip().lower()
             port = self.portCfg.value
@@ -208,12 +208,11 @@ class BmxAddServer(ConfigListScreen, Screen):
 
             valid = self.checkline()
         else:
-            name = self.nameCfg.value.strip()
             protocol = self.protocolCfg.value
             url = self.urlCfg.value.strip()
             host = "{}{}".format(protocol, url)
 
-            playlistline = "{} #{}".format(host, name)
+            playlistline = f"{host} #{self.name}"
             self.apiline = host
 
             valid = self.checkline()

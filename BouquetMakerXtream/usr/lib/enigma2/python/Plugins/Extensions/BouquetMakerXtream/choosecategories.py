@@ -1,22 +1,20 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-from . import _
-from . import parsem3u
-from . import bouquet_globals as glob
-from . import globalfunctions as bmx
-from .bmxStaticText import StaticText
-from .plugin import cfg, common_path, skin_directory, debugs, dir_etc
-
+import json
+import os
 from Components.ActionMap import ActionMap
 from Components.Pixmap import Pixmap
 from Components.Sources.List import List
-from enigma import eTimer
+from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Tools.LoadPixmap import LoadPixmap
 
-import json
-import os
+from enigma import eTimer
+
+from . import _, bouquet_globals as glob, globalfunctions as bmx, parsem3u
+from .bmxStaticText import StaticText
+from .plugin import cfg, common_path, debugs, skin_directory
 
 
 def _safe_int(value, default=0):
@@ -354,64 +352,35 @@ class BmxChooseCategories(Screen):
         self.loadSeries()
 
     def downloadExternal(self):
-        if debugs:
-            print("*** downloadExternal ***")
-
-        self.level = 1
-
-        try:
-            self["splash"].show()
-        except:
-            pass
-
-        response = bmx.downloadM3U8File(self.external_url)
-
-        if response:
-            self.parseFullM3u8Data(response)
-            response = None
-
-        try:
-            self["splash"].hide()
-        except:
-            pass
-
-        self.loadLive()
+        self.loadPlaylist(self.external_url)
 
     def parseLocal(self):
-        if debugs:
-            print("*** parseLocal (load local file) ***")
+        # The M3U parser opens the file from the configured local directory.
+        self.loadPlaylist()
 
+    def loadPlaylist(self, url=None):
         self.level = 1
-
+        self["splash"].show()
         try:
-            self["splash"].show()
-        except:
-            pass
-
-        # Build the full local file path
-        local_path = os.path.join(dir_etc, self.local_file)
-
-        # Check if the file exists before reading
-        if os.path.exists(local_path):
-            try:
-                with open(local_path, "r") as f:
-                    response = f.read()
-                if response:
-                    self.parseFullM3u8Data(response)
-                    response = None
-            except Exception as e:
-                if debugs:
-                    print("Error reading local file:", e)
-        else:
-            if debugs:
-                print("Local file not found:", local_path)
-
-        try:
+            response = bmx.downloadM3U8File(url) if url is not None else None
+            if url is not None and not response:
+                self.playlistError()
+                return
+            self.parseFullM3u8Data(response)
+        except (OSError, ValueError, TypeError, LookupError, AttributeError) as error:
+            print(f"[BouquetMakerXtream] Unable to load playlist ({type(error).__name__}).")
+            self.playlistError()
+            return
+        finally:
             self["splash"].hide()
-        except:
-            pass
 
+        if not (self.live_streams or self.vod_streams or self.series_streams):
+            self.playlistError()
+            return
         self.loadLive()
+
+    def playlistError(self):
+        self.session.openWithCallback(lambda *args: self.close(), MessageBox, _("Could not load any channels from the M3U playlist. Please check the file or URL and the selected categories."), type=MessageBox.TYPE_ERROR)
 
     def loadLive(self):
         if debugs:
