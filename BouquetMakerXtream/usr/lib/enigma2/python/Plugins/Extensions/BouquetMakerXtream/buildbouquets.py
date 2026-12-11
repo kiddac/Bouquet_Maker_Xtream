@@ -7,7 +7,7 @@ from . import seriesparsem3u
 from . import bouquet_globals as glob
 from . import bouquetorder
 from . import globalfunctions as bmx
-from .plugin import epgimporter, cfg, playlists_json, skin_directory, debugs, dir_etc
+from .plugin import epgimporter, cfg, skin_directory, debugs, dir_etc
 
 from Components.ActionMap import ActionMap
 from Components.Label import Label
@@ -256,6 +256,9 @@ class BmxBuildBouquets(Screen):
 
         self.url_list = [[self.live_categories_api, 0], [self.live_streams_api, 3]]
 
+        if self.settings.get("live_combine_categories", False):
+            self.url_list = [[self.live_categories_api, 0], [self.live_streams_api + "&category_id=0", 3]]
+
         for url in self.url_list:
             result = bmx.downloadXtreamApiCategory(url)
 
@@ -366,7 +369,7 @@ class BmxBuildBouquets(Screen):
 
         self.progress_value += 1
         self["progress"].setValue(self.progress_value)
-        self.nextJob(_("Download series get.php file..."), self.loadSeries)
+        self.nextJob(_("Downloading series get.php file..."), self.loadSeries)
 
     def downloadExternal(self):
         if debugs:
@@ -589,55 +592,95 @@ class BmxBuildBouquets(Screen):
                         cat_map[cat_id] = []
                     cat_map[cat_id].append(stream)
 
-                for category in self.live_categories:
-                    category_id = category.get("category_id", "")
+                if self.settings.get("live_combine_categories", False):
+                    selected_category_ids = set()
+                    for category in self.live_categories:
+                        category_id = str(category.get("category_id", ""))
+                        if category_id and category_id not in live_categories_hidden and category_id in cat_map:
+                            selected_category_ids.add(category_id)
 
-                    if not category_id or str(category_id) in live_categories_hidden or str(category_id) not in cat_map:
-                        continue
+                    all_streams = []
+                    for stream in self.live_stream_data:
+                        if stream["category_id"] in selected_category_ids:
+                            all_streams.append(stream)
 
-                    if cfg.groups.value:
-                        bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_" + str(self.name) + ".tv"
-                        bouquet = "subbouquet"
-                        self.userbouquet = True
-                    else:
-                        bouquet_filename = "/etc/enigma2/bouquets.tv"
-                        bouquet = "userbouquet"
+                    if all_streams:
+                        if cfg.groups.value:
+                            bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_" + str(self.name) + ".tv"
+                            bouquet = "subbouquet"
+                            self.userbouquet = True
+                        else:
+                            bouquet_filename = "/etc/enigma2/bouquets.tv"
+                            bouquet = "userbouquet"
 
-                    bouquet_tv_string += '#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "' + bouquet + ".bouquetmakerxtream_live_" + str(self.name) + "_" + bmx.safeName(category["category_name"]) + '.tv" ORDER BY bouquet\n'
+                        bouquet_tv_string += '#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "' + bouquet + ".bouquetmakerxtream_live_" + str(self.name) + "_ALL.tv\" ORDER BY bouquet\n"
 
-                if bouquet_filename:
-                    with open(bouquet_filename, "a+") as f:
-                        f.write(str(bouquet_tv_string))
+                        with open(bouquet_filename, "a+") as f:
+                            f.write(str(bouquet_tv_string))
 
+                        bouquet_title = self.name + "_ALL"
+                        self.total_count += 1
+                        if self.settings["prefix_name"] and not cfg.groups.value:
+                            output_string = "#NAME " + self.name + " - Live All\n"
+                        else:
+                            output_string = "#NAME Live All\n"
+
+                        for stream in all_streams:
+                            output_string += stream["bouquet_string"]
+
+                        if cfg.groups.value:
+                            combined_filename = "/etc/enigma2/subbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
+                        else:
+                            combined_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
+
+                        with open(combined_filename, "w+") as f:
+                            f.write(output_string)
+                else:
                     for category in self.live_categories:
                         category_id = category.get("category_id", "")
 
                         if not category_id or str(category_id) in live_categories_hidden or str(category_id) not in cat_map:
                             continue
 
-                        bouquet_title = self.name + "_" + bmx.safeName(category["category_name"])
-                        self.total_count += 1
-                        output_string = ""
-
-                        if self.settings["prefix_name"] and not cfg.groups.value:
-                            output_string += "#NAME " + self.name + " - " + category["category_name"] + "\n"
-                        else:
-                            output_string += "#NAME " + category["category_name"] + "\n"
-
-                        for stream in cat_map[str(category_id)]:
-                            output_string += stream["bouquet_string"]
-
                         if cfg.groups.value:
-                            bouquet_filename = "/etc/enigma2/subbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
+                            bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_" + str(self.name) + ".tv"
+                            bouquet = "subbouquet"
+                            self.userbouquet = True
                         else:
-                            bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
+                            bouquet_filename = "/etc/enigma2/bouquets.tv"
+                            bouquet = "userbouquet"
 
-                        with open(bouquet_filename, "w+") as f:
-                            f.write(output_string)
+                        bouquet_tv_string += '#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "' + bouquet + ".bouquetmakerxtream_live_" + str(self.name) + "_" + bmx.safeName(category["category_name"]) + '.tv" ORDER BY bouquet\n'
 
-                # Free up memory once finished
-                cat_map.clear()
+                    if bouquet_filename:
+                        with open(bouquet_filename, "a+") as f:
+                            f.write(str(bouquet_tv_string))
 
+                        for category in self.live_categories:
+                            category_id = category.get("category_id", "")
+
+                            if not category_id or str(category_id) in live_categories_hidden or str(category_id) not in cat_map:
+                                continue
+
+                            bouquet_title = self.name + "_" + bmx.safeName(category["category_name"])
+                            self.total_count += 1
+                            output_string = ""
+
+                            if self.settings["prefix_name"] and not cfg.groups.value:
+                                output_string += "#NAME " + self.name + " - " + category["category_name"] + "\n"
+                            else:
+                                output_string += "#NAME " + category["category_name"] + "\n"
+
+                            for stream in cat_map[str(category_id)]:
+                                output_string += stream["bouquet_string"]
+
+                            if cfg.groups.value:
+                                bouquet_filename = "/etc/enigma2/subbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
+                            else:
+                                bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
+
+                            with open(bouquet_filename, "w+") as f:
+                                f.write(output_string)
         self.progress_value += 1
         self["progress"].setValue(self.progress_value)
 
@@ -1378,7 +1421,7 @@ class BmxBuildBouquets(Screen):
         message = ""
 
         if getattr(glob, "get_series_failed", False):
-            message += _("Series failed to download get.php file.\n\n")
+            message += _("Failed to download series get.php file.\n\n")
 
         message += str(self.total_count) + _(" IPTV Bouquets Created")
 
@@ -1411,5 +1454,5 @@ class BmxBuildBouquets(Screen):
                     self.playlists_all[index]["data"]["series_streams"] = []
                     break
 
-        with open(playlists_json, "w") as f:
+        with open(cfg.playlists_json.value, "w") as f:
             json.dump(self.playlists_all, f, indent=4)

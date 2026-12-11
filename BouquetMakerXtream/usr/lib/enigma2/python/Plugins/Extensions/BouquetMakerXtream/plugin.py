@@ -21,7 +21,7 @@ except:
 
 # Enigma2 components
 from Components.ActionMap import HelpableActionMap
-from Components.config import config, ConfigSubsection, ConfigSelection, ConfigDirectory, ConfigYesNo, ConfigSelectionNumber, ConfigClock, ConfigPIN, ConfigInteger, configfile
+from Components.config import config, ConfigSubsection, ConfigSelection, ConfigDirectory, ConfigYesNo, ConfigSelectionNumber, ConfigClock, ConfigPIN, ConfigInteger, ConfigText, configfile
 from enigma import addFont, eServiceReference, eTimer, getDesktop
 from Plugins.Plugin import PluginDescriptor
 from Screens.ChannelSelection import ChannelSelectionBase
@@ -30,6 +30,7 @@ from ServiceReference import ServiceReference
 # Local application/library-specific imports
 from . import _
 from . import bouquet_globals as glob
+from .playliststorage import playlist_json_path
 
 try:
     from multiprocessing.pool import ThreadPool
@@ -210,27 +211,91 @@ cfg.autoupdateprompt = ConfigYesNo(default=False)
 # vti picon symlink - ln -s /media/hdd/picon /usr/share/enigma2
 # newenigma2 symlink - # ln -s /data/picons /picons
 
-# Set default file paths
-playlist_file = os.path.join(dir_etc, "playlists.txt")
-playlists_json = os.path.join(dir_etc, "bmx_playlists.json")
+def get_playlist_choices(location=None):
+    """Return selectable text files from the configured playlist directory."""
+    location = location or cfg.location.value or dir_etc
+    filenames = []
+
+    try:
+        if os.path.isdir(location):
+            filenames = [
+                filename for filename in os.listdir(location)
+                if filename.lower().endswith(".txt") and
+                os.path.isfile(os.path.join(location, filename))
+            ]
+    except Exception:
+        filenames = []
+
+    filenames = sorted(set(filenames), key=lambda filename: filename.lower())
+    if "playlists.txt" in filenames:
+        filenames.remove("playlists.txt")
+    filenames.insert(0, "playlists.txt")
+
+    return [(filename, filename) for filename in filenames]
+
+
+cfg.playlist_name = ConfigSelection(default="playlists.txt", choices=get_playlist_choices())
+
+
+def refresh_playlist_choices(location=None):
+    """Refresh the filename selector while preserving a valid selection."""
+    choices = get_playlist_choices(location)
+    filenames = [choice[0] for choice in choices]
+    selected = os.path.basename(cfg.playlist_name.value or "playlists.txt")
+
+    if selected not in filenames:
+        selected = "playlists.txt"
+
+    cfg.playlist_name.setChoices(choices, default="playlists.txt")
+    cfg.playlist_name.setValue(selected)
+    return choices
+
+
+def refresh_playlist_paths(create_files=True):
+    """Update the active text and JSON paths without requiring a GUI restart."""
+    location = cfg.location.value or dir_etc
+
+    try:
+        if not os.path.isdir(location):
+            os.makedirs(location)
+        cfg.location_valid.setValue(True)
+    except Exception:
+        location = dir_etc
+        cfg.location.setValue(location)
+        cfg.location_valid.setValue(False)
+        if not os.path.isdir(location):
+            os.makedirs(location)
+
+    refresh_playlist_choices(location)
+    filename = os.path.basename(cfg.playlist_name.value or "playlists.txt")
+    if not filename.lower().endswith(".txt"):
+        filename = "playlists.txt"
+        cfg.playlist_name.setValue(filename)
+
+    playlist_file = os.path.join(location, filename)
+    playlists_json = playlist_json_path(dir_etc, filename)
+
+    cfg.playlist_file.setValue(playlist_file)
+    cfg.playlists_json.setValue(playlists_json)
+
+    if create_files:
+        if not os.path.isdir(dir_etc):
+            os.makedirs(dir_etc)
+        for path in (playlist_file, playlists_json):
+            if not os.path.isfile(path):
+                with open(path, "a"):
+                    pass
+
+    return playlist_file, playlists_json
+
+
+cfg.playlist_file = ConfigText(default=os.path.join(dir_etc, "playlists.txt"))
+cfg.playlists_json = ConfigText(default=os.path.join(dir_etc, "bmx_playlists.json"))
+refresh_playlist_paths()
 
 # Set skin and font paths
 skin_path = os.path.join(skin_directory, cfg.skin.value)
 common_path = os.path.join(skin_directory, "common/")
-
-location = cfg.location.value
-if location:
-    if os.path.exists(location):
-        playlist_file = os.path.join(cfg.location.value, "playlists.txt")
-        cfg.location_valid.setValue(True)
-    else:
-        os.makedirs(location)  # Create directory if it doesn't exist
-        playlist_file = os.path.join(location, "playlists.txt")
-
-        cfg.location_valid.setValue(True)
-else:
-    cfg.location.setValue(dir_etc)
-    cfg.location_valid.setValue(False)
 
 cfg.save()
 configfile.save()
@@ -252,16 +317,6 @@ if not os.path.exists(dir_etc):
 # delete temporary folder and contents
 if os.path.exists("/tmp/bouquetmakerxtream/"):
     shutil.rmtree("/tmp/bouquetmakerxtream/")
-
-# check if playlists.txt file exists in specified location
-if not os.path.isfile(playlist_file):
-    with open(playlist_file, "a") as f:
-        f.close()
-
-# check if playlists.json file exists in specified location
-if not os.path.isfile(playlists_json):
-    with open(playlists_json, "a") as f:
-        f.close()
 
 
 def main(session, **kwargs):

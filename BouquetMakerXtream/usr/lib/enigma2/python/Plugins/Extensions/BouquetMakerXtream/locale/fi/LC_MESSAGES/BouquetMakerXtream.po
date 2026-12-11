@@ -1,28 +1,28 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: BouquetMakerXtream\n"
-"POT-Creation-Date: 2025-12-11 12:23+0000\n"
-"PO-Revision-Date: 2025-12-11 12:24+0000\n"
+"POT-Creation-Date: 2026-12-11 14:39+0000\n"
+"PO-Revision-Date: 2026-12-11 14:39+0000\n"
 "Last-Translator: Orlandox\n"
 "Language-Team: Orlandox\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ../../..\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: about.py:24 mainmenu.py:107 mainmenu.py:119 mainmenu.py:123
+#: about.py:24 mainmenu.py:138 mainmenu.py:151 mainmenu.py:155
 msgid "About"
 msgstr "Tietoja"
 
-#: about.py:32 bouquetsettings.py:52 choosecategories.py:48 mainmenu.py:41
-#: piconsettings.py:44 playlists.py:60 server.py:59 settings.py:87
+#: about.py:32 bouquetsettings.py:52 choosecategories.py:55 mainmenu.py:44
+#: piconsettings.py:44 playlists.py:58 server.py:58 settings.py:87
 msgid "Back"
 msgstr "Takaisin"
 
-#: about.py:33 mainmenu.py:42 piconsettings.py:45 playlists.py:61
+#: about.py:33 mainmenu.py:45 piconsettings.py:45 playlists.py:59
 msgid "OK"
 msgstr "OK"
 
@@ -32,7 +32,7 @@ msgid ""
 "support.com\n"
 "\n"
 msgstr ""
-"Tämän lisäosan tuki ja uusimmat versiot löytyy osoitteesta https://linuxsat-"
+"Lisäosan tuki ja uusimmat versiot löytyvät osoitteesta https://linuxsat-"
 "support.com\n"
 "\n"
 
@@ -43,19 +43,18 @@ msgid ""
 "Play your files via your TV bouquets.\n"
 "\n"
 msgstr ""
-"Lisäosa mahdollistaa tavallisten Xtream-koodien/XUI One -suosikkilistojen, "
-"ulkoisten ja paikallisten m3u8-soittolistojen yksinkertaisen luomisen. \n"
-"Toista tiedostojasi TV-suosikkilistojen kautta.\n"
+"Lisäosa luo suosikkilistat helposti Xtream Codes/XUI One -palveluista sekä "
+"ulkoisista ja paikallisista m3u8-soittolistoista. \n"
+"Toista sisältöä TV:n suosikkilistoilta.\n"
 "\n"
 
 #: about.py:46
 msgid "Credits:\n"
-msgstr "Lopputekstit:\n"
+msgstr "Kiitokset:\n"
 
 #: about.py:47
 msgid "AutoBouquetsMaker, EpgImporter, AutoBackup (used as code reference).\n"
-msgstr ""
-"AutoBouquetsMaker, EpgImporter, AutoBackup (käytetään koodiviitteenä).\n"
+msgstr "AutoBouquetsMaker, EpgImporter, AutoBackup (koodin mallina).\n"
 
 #: about.py:48
 msgid ""
@@ -77,292 +76,297 @@ msgstr ""
 
 #: about.py:50
 msgid "Cheers - all donations are very much appreciated."
-msgstr "Terveisiä - kaikki lahjoitukset ovat erittäin arvostettuja."
+msgstr "Kiitos – kaikkia lahjoituksia arvostetaan suuresti."
 
 #: bouquetsettings.py:45
-msgid "Bouquets Settings"
-msgstr "Suosikkilistojen asetukset"
+msgid "Bouquet Settings"
+msgstr "Suosikkilista-asetukset"
 
 #: bouquetsettings.py:53
 msgid "Continue"
 msgstr "Jatka"
 
-#: bouquetsettings.py:135 bouquetsettings.py:136 bouquetsettings.py:137
-#: bouquetsettings.py:138
+#: bouquetsettings.py:136 bouquetsettings.py:137 bouquetsettings.py:139
+#: bouquetsettings.py:140
 msgid "Original Order"
 msgstr "Alkuperäinen järjestys"
 
-#: bouquetsettings.py:135 bouquetsettings.py:136 bouquetsettings.py:137
-#: bouquetsettings.py:138
+#: bouquetsettings.py:136 bouquetsettings.py:137 bouquetsettings.py:139
+#: bouquetsettings.py:140
 msgid "A-Z"
 msgstr "A-Z"
 
-#: bouquetsettings.py:136 bouquetsettings.py:138
+#: bouquetsettings.py:137 bouquetsettings.py:140
 msgid "Newest"
 msgstr "Uusin"
 
-#: bouquetsettings.py:151
+#: bouquetsettings.py:153
 msgid "Default"
-msgstr ""
+msgstr "Oletus"
 
-#: bouquetsettings.py:160 server.py:122 server.py:130
+#: bouquetsettings.py:162 server.py:121 server.py:129
 msgid "Short name or provider name:"
-msgstr "Lyhyt nimi tai palveluntarjoajan nimi:"
+msgstr "Lyhyt nimi tai tarjoajan nimi:"
 
-#: bouquetsettings.py:161
+#: bouquetsettings.py:163
 msgid "Use name as bouquet prefix"
-msgstr "Käytä nimeä suosikkilistan etuliitteenä"
+msgstr "Nimi suosikkilistan etuliitteeksi"
 
-#: bouquetsettings.py:164
+#: bouquetsettings.py:166
 msgid "Show LIVE category if available:"
 msgstr "Näytä LIVE-luokka, jos saatavilla:"
 
-#: bouquetsettings.py:166
+#: bouquetsettings.py:168
 msgid "Stream Type LIVE:"
-msgstr "Striimin tyyppi LIVE:"
+msgstr "LIVE-striimin tyyppi:"
 
-#: bouquetsettings.py:169
+#: bouquetsettings.py:171
+msgid "Combine selected LIVE categories into ALL bouquet:"
+msgstr "Yhdistä valitut LIVE-luokat KAIKKI-listaan:"
+
+#: bouquetsettings.py:172
 msgid "LIVE category bouquet order"
-msgstr "LIVE-luokan suosikkilistan järjestys"
-
-#: bouquetsettings.py:170
-msgid "LIVE stream bouquet order"
-msgstr "LIVE-striimin suosikkilistan järjestys"
+msgstr "LIVE-luokkien järjestys"
 
 #: bouquetsettings.py:173
+msgid "LIVE stream bouquet order"
+msgstr "LIVE-striimien järjestys"
+
+#: bouquetsettings.py:176
 msgid "Show VOD category if available:"
 msgstr "Näytä VOD-luokka, jos saatavilla:"
 
-#: bouquetsettings.py:176
+#: bouquetsettings.py:179
 msgid "Show SERIES category if available:"
 msgstr "Näytä SARJAT-luokka, jos saatavilla:"
 
-#: bouquetsettings.py:180
+#: bouquetsettings.py:183
 msgid "Stream Type VOD/SERIES:"
-msgstr "Striimin tyyppi VOD/SARJAT:"
+msgstr "VOD/SARJAT-striimityyppi:"
 
-#: bouquetsettings.py:181
+#: bouquetsettings.py:184
 msgid "VOD/SERIES category bouquet order"
-msgstr "VOD/SARJAT-luokan suosikkilistan järjestys"
+msgstr "VOD/SARJAT-luokkien järjestys"
 
-#: bouquetsettings.py:182
+#: bouquetsettings.py:185
 msgid "VOD/SERIES streams bouquet order"
-msgstr "VOD/SARJAT-striimien suosikkilistan järjestys"
+msgstr "VOD/SARJAT-striimien järjestys"
 
-#: bouquetsettings.py:185 server.py:128
+#: bouquetsettings.py:188 server.py:127
 msgid "Output:"
-msgstr "Tuotos:"
+msgstr "Tulostusmuoto:"
 
-#: bouquetsettings.py:188
-msgid "Max EPG days to download: (Use Default if EPG events is 0)"
-msgstr ""
-
-#: bouquetsettings.py:189
-msgid "EPG offset:"
-msgstr ""
-
-#: bouquetsettings.py:190
-msgid "Use alternative EPG url:"
-msgstr "Käytä vaihtoehtoista EPG:n URL-osoitetta:"
+#: bouquetsettings.py:191
+msgid "Max EPG days to download: (Use Default if EPG events are 0)"
+msgstr "EPG:n enimmäispäivät: (Oletus, jos EPG-tapahtumia on 0)"
 
 #: bouquetsettings.py:192
+msgid "EPG offset:"
+msgstr "EPG-aikasiirtymä:"
+
+#: bouquetsettings.py:193
+msgid "Use alternative EPG url:"
+msgstr "Käytä vaihtoehtoista EPG-URL:ia:"
+
+#: bouquetsettings.py:195
 msgid "Alternative EPG url:"
-msgstr "Vaihtoehtoinen EPG:n URL-osoite:"
+msgstr "Vaihtoehtoinen EPG-URL:"
 
-#: bouquetsettings.py:257
+#: bouquetsettings.py:260
 msgid "No bouquets selected."
-msgstr "Suosikkilistaa ei ole valittu."
+msgstr "Ei valittuja suosikkilistoja."
 
-#: bouquetsettings.py:265
+#: bouquetsettings.py:268
 msgid ""
 "Bouquet name cannot be blank. Please enter a unique bouquet name. Minimum 3 "
 "characters."
 msgstr ""
-"Suosikkilistan nimi ei voi olla tyhjä. Anna yksilöllinen suosikkilistan "
-"nimi. Vähintään 3 merkkiä."
+"Suosikkilistan nimi ei saa olla tyhjä. Anna yksilöllinen nimi. Väh. 3 "
+"merkkiä."
 
-#: bouquetsettings.py:273 server.py:240
+#: bouquetsettings.py:276 server.py:234
 msgid "Name already used. Please enter a unique name."
 msgstr "Nimi on jo käytössä. Anna yksilöllinen nimi."
 
-#: buildbouquets.py:46 update2.py:61
+#: buildbouquets.py:47 update2.py:70
 msgid "Building Bouquets"
-msgstr "Suosikkilistoja rakennetaan"
+msgstr "Luodaan suosikkilistoja"
 
-#: buildbouquets.py:54 update2.py:71
+#: buildbouquets.py:55 update2.py:80
 msgid "Building Bouquets..."
-msgstr "Suosikkilistoja rakennetaan..."
+msgstr "Luodaan suosikkilistoja..."
 
-#: buildbouquets.py:217 update2.py:215
+#: buildbouquets.py:230 update2.py:253
 msgid "Downloading live data..."
 msgstr "Ladataan live-dataa..."
 
-#: buildbouquets.py:221 buildbouquets.py:638 update2.py:217 update2.py:643
+#: buildbouquets.py:234 buildbouquets.py:695 update2.py:255
 msgid "Downloading VOD data..."
 msgstr "Ladataan VOD-dataa..."
 
-#: buildbouquets.py:225 buildbouquets.py:640 buildbouquets.py:793
-#: update2.py:219 update2.py:645 update2.py:798
+#: buildbouquets.py:238 buildbouquets.py:697 buildbouquets.py:851
+#: update2.py:257
 msgid "Downloading series data..."
-msgstr "Ladataan sarjat-dataa..."
+msgstr "Ladataan sarjatietoja..."
 
-#: buildbouquets.py:229 update2.py:223
+#: buildbouquets.py:242 update2.py:261
 msgid "Downloading external playlist..."
 msgstr "Ladataan ulkoista soittolistaa..."
 
-#: buildbouquets.py:233 update2.py:227
+#: buildbouquets.py:246 update2.py:265
 msgid "Loading local playlist..."
-msgstr ""
+msgstr "Ladataan paikallista listaa..."
 
-#: buildbouquets.py:278 update2.py:283
+#: buildbouquets.py:294 update2.py:321
 msgid "Processing live data..."
 msgstr "Käsitellään live-dataa..."
 
-#: buildbouquets.py:318 update2.py:323
+#: buildbouquets.py:334 update2.py:363
 msgid "Processing VOD data..."
 msgstr "Käsitellään VOD-dataa..."
 
-#: buildbouquets.py:356 update2.py:361
-msgid "Download series get.php file..."
-msgstr ""
+#: buildbouquets.py:372 update2.py:402
+msgid "Downloading series get.php file..."
+msgstr "Ladataan sarjojen get.php-tiedostoa..."
 
-#: buildbouquets.py:370 update2.py:375
+#: buildbouquets.py:386 update2.py:416
 msgid "Processing external data..."
-msgstr ""
+msgstr "Käsitellään ulkoisia tietoja..."
 
-#: buildbouquets.py:394 update2.py:399
+#: buildbouquets.py:410 update2.py:440
 msgid "Processing local data..."
-msgstr ""
+msgstr "Käsitellään paikallisia tietoja..."
 
-#: buildbouquets.py:649 update2.py:654
+#: buildbouquets.py:706
 msgid "Process VOD data..."
-msgstr "Käsittele VOD-dataa..."
+msgstr "Käsitellään VOD-dataa..."
 
-#: buildbouquets.py:651 buildbouquets.py:799 buildbouquets.py:842
-#: buildbouquets.py:848 update2.py:656 update2.py:804 update2.py:847
-#: update2.py:853
+#: buildbouquets.py:708 buildbouquets.py:857 buildbouquets.py:928
+#: buildbouquets.py:938
 msgid "Processing series data..."
-msgstr "Käsitellään sarjat-dataa..."
+msgstr "Käsitellään sarjatietoja..."
 
-#: buildbouquets.py:1153
+#: buildbouquets.py:1424
 msgid ""
-"Series failed to download get.php file.\n"
+"Failed to download series get.php file.\n"
 "\n"
 msgstr ""
+"Sarjojen get.php-tiedoston lataus epäonnistui.\n"
+"\n"
 
-#: buildbouquets.py:1155
+#: buildbouquets.py:1426
 msgid " IPTV Bouquets Created"
-msgstr " IPTV-suosikkilistat luotu"
+msgstr " IPTV-suosikkilistaa luotu"
 
-#: catchup.py:138
+#: catchup.py:137
 #, python-format
 msgid "TV Archive: %s"
 msgstr "TV-arkisto: %s"
 
-#: catchup.py:265
+#: catchup.py:264
 msgid "Catchup currently not available. Missing EPG data"
-msgstr "Catchup ei tällä hetkellä saatavilla. EPG-tiedot puuttuvat"
+msgstr "Catchup ei nyt käytettävissä. EPG-tiedot puuttuvat"
 
-#: choosecategories.py:45
+#: choosecategories.py:52
 msgid "Category"
-msgstr "Kategoria"
+msgstr "Luokka"
 
-#: choosecategories.py:46
+#: choosecategories.py:53
 msgid "Channel"
 msgstr "Kanava"
 
-#: choosecategories.py:50 deletebouquets.py:35
+#: choosecategories.py:57 deletebouquets.py:36
 msgid "Invert"
-msgstr "Invertoi"
+msgstr "Käännä valinta"
 
-#: choosecategories.py:51
+#: choosecategories.py:58
 msgid "Reset"
 msgstr "Nollaa"
 
-#: choosecategories.py:53
+#: choosecategories.py:60
 msgid "Show Streams"
 msgstr "Näytä striimit"
 
-#: choosecategories.py:405 choosecategories.py:677 choosecategories.py:699
-#: choosecategories.py:782 choosecategories.py:787
+#: choosecategories.py:422 choosecategories.py:694 choosecategories.py:716
+#: choosecategories.py:799 choosecategories.py:804
 msgid "Choose Live Categories"
-msgstr "Valitse Live-kategoriat"
+msgstr "Valitse LIVE-luokat"
 
-#: choosecategories.py:413 choosecategories.py:463
+#: choosecategories.py:430 choosecategories.py:480
 msgid "Next"
 msgstr "Seuraava"
 
-#: choosecategories.py:415 choosecategories.py:465 choosecategories.py:510
+#: choosecategories.py:432 choosecategories.py:482 choosecategories.py:527
 msgid "Create"
 msgstr "Luo"
 
-#: choosecategories.py:455 choosecategories.py:680 choosecategories.py:702
-#: choosecategories.py:766 choosecategories.py:807
+#: choosecategories.py:472 choosecategories.py:697 choosecategories.py:719
+#: choosecategories.py:783 choosecategories.py:824
 msgid "Choose VOD Categories"
-msgstr "Valitse VOD-kategoriat"
+msgstr "Valitse VOD-luokat"
 
-#: choosecategories.py:504 choosecategories.py:634 choosecategories.py:663
-#: choosecategories.py:683 choosecategories.py:705 choosecategories.py:709
-#: choosecategories.py:722 choosecategories.py:734 choosecategories.py:746
-#: choosecategories.py:823
+#: choosecategories.py:521 choosecategories.py:651 choosecategories.py:680
+#: choosecategories.py:700 choosecategories.py:722 choosecategories.py:726
+#: choosecategories.py:739 choosecategories.py:751 choosecategories.py:763
+#: choosecategories.py:840
 msgid "Choose Series Categories"
-msgstr "Valitse Sarjat-kategoriat"
+msgstr "Valitse sarjaluokat"
 
-#: deletebouquets.py:27 mainmenu.py:115
+#: deletebouquets.py:28 mainmenu.py:146
 msgid "Delete Bouquets"
 msgstr "Poista suosikkilistat"
 
-#: deletebouquets.py:33 picons.py:37
+#: deletebouquets.py:34 picons.py:37
 msgid "Cancel"
 msgstr "Peruuta"
 
-#: deletebouquets.py:34 playlists.py:62
+#: deletebouquets.py:35 playlists.py:60
 msgid "Delete"
 msgstr "Poista"
 
-#: deletebouquets.py:36
+#: deletebouquets.py:37
 msgid "Clear All"
 msgstr "Tyhjennä kaikki"
 
-#: downloadpicons.py:120
-msgid "Downloadng Picons"
+#: downloadpicons.py:45
+msgid "Downloading Picons"
 msgstr "Ladataan piconeja"
 
-#: downloadpicons.py:122
+#: downloadpicons.py:47
 msgid "Making BouquetMakerXtream Picons"
-msgstr "Tehdään BouquetMakerXtream-piconeja"
+msgstr "Luodaan BouquetMakerXtream-piconeja"
 
-#: downloadpicons.py:209
+#: downloadpicons.py:134
 msgid "No picons found."
 msgstr "Piconeja ei löydy."
 
-#: downloadpicons.py:303
+#: downloadpicons.py:228
 msgid "Invalid size: "
-msgstr ""
+msgstr "Virheellinen koko: "
 
-#: downloadpicons.py:303
+#: downloadpicons.py:228
 msgid "Invalid type: "
-msgstr ""
+msgstr "Virheellinen tyyppi: "
 
-#: downloadpicons.py:303
+#: downloadpicons.py:228
 msgid "Invalid source: "
-msgstr ""
+msgstr "Virheellinen lähde: "
 
-#: downloadpicons.py:303
+#: downloadpicons.py:228
 msgid "Already exists: "
-msgstr ""
+msgstr "On jo olemassa: "
 
-#: downloadpicons.py:303
+#: downloadpicons.py:228
 #, python-format
 msgid "Success: %s   "
-msgstr "Onnistuminen: %s   "
+msgstr "Onnistui: %s   "
 
-#: downloadpicons.py:304
+#: downloadpicons.py:229
 #, python-format
 msgid "Picon %d of %d"
-msgstr "Piconi %d %d:sta"
+msgstr "Picon %d / %d"
 
-#: downloadpicons.py:389
+#: downloadpicons.py:314
 msgid ""
 "Finished.\n"
 "\n"
@@ -370,77 +374,77 @@ msgstr ""
 "Valmis.\n"
 "\n"
 
-#: downloadpicons.py:390
+#: downloadpicons.py:315
 msgid "Success: "
-msgstr "Onnistuminen: "
+msgstr "Onnistui: "
 
-#: downloadpicons.py:391
+#: downloadpicons.py:316
 msgid "Bad size: "
-msgstr "Huono koko: "
+msgstr "Virheellinen koko: "
 
-#: downloadpicons.py:392
+#: downloadpicons.py:317
 msgid "Bad type: "
-msgstr ""
+msgstr "Virheellinen tyyppi: "
 
-#: downloadpicons.py:393
+#: downloadpicons.py:318
 msgid "Bad url: "
-msgstr ""
+msgstr "Virheellinen URL: "
 
-#: downloadpicons.py:394
+#: downloadpicons.py:319
 msgid "Exists: "
-msgstr "Olemassa: "
+msgstr "On olemassa: "
 
-#: downloadpicons.py:395
+#: downloadpicons.py:320
 msgid "Restart your GUI to refresh picons."
-msgstr "Päivitä piconit käynnistämällä Enigma2 uudelleen."
+msgstr "Päivitä piconit käynnistämällä GUI uudelleen."
 
-#: downloadpicons.py:396
+#: downloadpicons.py:321
 msgid "Your created picons can be found in"
-msgstr "Luomasi piconit löytyvät"
+msgstr "Luodut piconit löytyvät täältä:"
 
-#: downloadpicons.py:398
+#: downloadpicons.py:323
 msgid "Your failed picon list can be found in"
-msgstr "Epäonnistunut piconi-lista löytyy"
+msgstr "Epäonnistuneiden piconien lista:"
 
-#: downloadpicons.py:405
+#: downloadpicons.py:330
 msgid "Picon Error"
-msgstr "Piconi-virhe"
+msgstr "Picon-virhe"
 
-#: mainmenu.py:40
+#: mainmenu.py:43
 msgid "Main Menu"
 msgstr "Päävalikko"
 
-#: mainmenu.py:64
+#: mainmenu.py:69
 msgid "Playlists.txt location is invalid and has been reset."
-msgstr "Playlists.txt-tiedoston sijainti on virheellinen ja se on nollattu."
+msgstr "Playlists.txt-tiedoston polku on virheellinen. Palautettu oletuspolku."
 
-#: mainmenu.py:105 mainmenu.py:118 mainmenu.py:122 server.py:51
+#: mainmenu.py:136 mainmenu.py:150 mainmenu.py:154 server.py:50
 msgid "Add Playlist"
 msgstr "Lisää soittolista"
 
-#: mainmenu.py:106 mainmenu.py:113 mainmenu.py:121 settings.py:80
+#: mainmenu.py:137 mainmenu.py:144 mainmenu.py:153 settings.py:80
 msgid "Main Settings"
 msgstr "Pääasetukset"
 
-#: mainmenu.py:109
+#: mainmenu.py:141
 msgid "Playlists"
 msgstr "Soittolistat"
 
-#: mainmenu.py:114
+#: mainmenu.py:145
 msgid "Update Bouquets"
 msgstr "Päivitä suosikkilistat"
 
-#: mainmenu.py:116
+#: mainmenu.py:147
 msgid "Delete All BMX Bouquets"
-msgstr "Poista kaikki BMX-suosikkilistat"
+msgstr "Poista kaikki BMX-listat"
 
-#: mainmenu.py:117 picons.py:31
+#: mainmenu.py:149 picons.py:31
 msgid "Download Picons"
 msgstr "Lataa piconit"
 
-#: mainmenu.py:150
+#: mainmenu.py:182
 msgid "Delete all BMX created bouquets?"
-msgstr "Poista kaikki BMX:llä luodut suosikkilistat?"
+msgstr "Poistetaanko kaikki BMX:n luomat suosikkilistat?"
 
 #: parsem3u.py:91
 msgid "Stream"
@@ -452,23 +456,23 @@ msgstr "Lataa"
 
 #: piconsettings.py:37
 msgid "Picon Settings"
-msgstr "Piconi-asetukset"
+msgstr "Picon-asetukset"
 
-#: piconsettings.py:77 server.py:91 settings.py:120
+#: piconsettings.py:77 server.py:90 settings.py:120
 msgid "Really close without saving settings?"
 msgstr "Suljetaanko tallentamatta asetuksia?"
 
-#: piconsettings.py:100 settings.py:152
+#: piconsettings.py:100 settings.py:154
 msgid "You need to restart the GUI"
-msgstr "Sinun on käynnistettävä Enigma2 uudelleen"
+msgstr "GUI on käynnistettävä uudelleen"
 
-#: piconsettings.py:100 settings.py:152
+#: piconsettings.py:100 settings.py:154
 msgid "Do you want to restart now?"
-msgstr "Käynnistetäänkö uudelleen nyt?"
+msgstr "Käynnistetäänkö nyt uudelleen?"
 
 #: piconsettings.py:111
 msgid "Picon download location"
-msgstr "Piconien lataussijainti"
+msgstr "Piconien latauspolku"
 
 #: piconsettings.py:112
 msgid "Picon size"
@@ -484,266 +488,258 @@ msgstr "Korvaa samannimiset piconit"
 
 #: piconsettings.py:115
 msgid "Custom location. Manual symlink required"
-msgstr "Mukautettu sijainti. Manuaalinen symbolilinkki vaaditaan"
+msgstr "Oma polku. Symlink luotava käsin"
 
 #: piconsettings.py:116
 msgid ""
 "Max download threads. Increase for speed. Reduce if downloads are freezing"
 msgstr ""
-"Enimmäislatausketjut. Lisää nopeuttaaksesi. Vähennä, jos lataukset jäätyvät"
+"Lataussäikeiden enimmäismäärä. Lisää nopeutta varten, vähennä jos lataus "
+"jumittuu."
 
 #: piconsettings.py:117
 msgid "Max size of source picon"
-msgstr "Lähteen piconin enimmäiskoko"
+msgstr "Lähdepiconin enimmäiskoko"
 
 #: piconsettings.py:118
 msgid "Max width of source picon"
-msgstr "Lähteen piconin enimmäisleveys"
+msgstr "Lähdepiconin enimmäisleveys"
 
-#: piconsettings.py:201 settings.py:290
+#: piconsettings.py:201 settings.py:295
 msgid "Choose Directory:"
 msgstr "Valitse hakemisto:"
 
-#: piconsettings.py:202 settings.py:291
+#: piconsettings.py:202 settings.py:296
 msgid "Choose directory"
 msgstr "Valitse hakemisto"
 
-#: playlists.py:58
+#: playlists.py:56
 msgid "Select Playlist"
 msgstr "Valitse soittolista"
 
-#: playlists.py:63
+#: playlists.py:61
 msgid "Info"
 msgstr "Tiedot"
 
-#: playlists.py:101
-msgid "No internet."
-msgstr ""
-
-#: playlists.py:310 playlists.py:435
+#: playlists.py:304 playlists.py:429
 msgid "Server Not Responding"
 msgstr "Palvelin ei vastaa"
 
-#: playlists.py:330 playlists.py:437
+#: playlists.py:324 playlists.py:431
 msgid "Not Authorised"
-msgstr "Ei sallittu"
+msgstr "Ei valtuutettu"
 
-#: playlists.py:337 playlists.py:345 playlists.py:415
+#: playlists.py:331 playlists.py:339 playlists.py:409
 msgid "Active"
 msgstr "Aktiivinen"
 
-#: playlists.py:339 playlists.py:429
+#: playlists.py:333 playlists.py:423
 msgid "Banned"
-msgstr "Kielletty"
+msgstr "Estetty"
 
-#: playlists.py:341 playlists.py:433
+#: playlists.py:335 playlists.py:427
 msgid "Disabled"
 msgstr "Ei käytössä"
 
-#: playlists.py:343 playlists.py:431
+#: playlists.py:337 playlists.py:425
 msgid "Expired"
 msgstr "Vanhentunut"
 
-#: playlists.py:348 playlists.py:354
+#: playlists.py:342 playlists.py:348
 msgid "Expires: "
 msgstr "Vanhenee: "
 
-#: playlists.py:356
+#: playlists.py:350
 msgid "Active Conn:"
-msgstr "Aktiivinen yhteys:"
+msgstr "Aktiiv. yht.:"
 
-#: playlists.py:363
+#: playlists.py:357
 msgid "Max Conn:"
-msgstr "Maksimi yhteydet:"
+msgstr "Max. yht.:"
 
-#: playlists.py:380 playlists.py:415
+#: playlists.py:374 playlists.py:409
 msgid "Url OK"
-msgstr "Url OK"
+msgstr "URL OK"
 
-#: playlists.py:381
+#: playlists.py:375
 msgid "External playlist"
 msgstr "Ulkoinen soittolista"
 
-#: playlists.py:385
+#: playlists.py:379
 msgid "Local file"
 msgstr "Paikallinen tiedosto"
 
-#: playlists.py:452
+#: playlists.py:446
 msgid "Delete selected playlist?"
 msgstr "Poistetaanko valittu soittolista?"
 
-#: playlists.py:506
+#: playlists.py:500
 msgid "User Info only available for xtream/XUI One lines"
-msgstr "Käyttäjätiedot saatavilla vain xtream/XUI One -riveille"
+msgstr "Käyttäjätiedot vain Xtream/XUI One -tileille"
 
-#: playlists.py:513
+#: playlists.py:507
 msgid "Url is invalid or playlist/user no longer authorised!"
-msgstr ""
-"URL-osoite on virheellinen tai soittolista/käyttäjä ei ole enää valtuutettu!"
-
-#: plugin.py:150
-msgid "XPicons - 220x132 Pixel"
-msgstr "XPicons - 220x132 pikseliä"
+msgstr "Virheellinen URL tai soittolista/käyttäjä ei ole enää valtuutettu!"
 
 #: plugin.py:151
-msgid "ZZZPicons - 400x240 Pixel"
-msgstr "ZZZPicons - 400x240 pikseliä"
+msgid "XPicons - 220x132 Pixel"
+msgstr "XPicons - 220x132 px"
 
-#: plugin.py:178
+#: plugin.py:152
+msgid "ZZZPicons - 400x240 Pixel"
+msgstr "ZZZPicons - 400x240 px"
+
+#: plugin.py:179
 msgid "Bottom"
 msgstr "Alaosa"
 
-#: plugin.py:178
+#: plugin.py:179
 msgid "Top"
 msgstr "Yläosa"
 
-#: plugin.py:180
+#: plugin.py:181
 msgid "24 Bit"
-msgstr "24-bittinen"
+msgstr "24 bittiä"
 
-#: plugin.py:180
+#: plugin.py:181
 msgid "8 Bit"
-msgstr "8-bittinen"
+msgstr "8 bittiä"
 
-#: plugin.py:181
+#: plugin.py:182
 msgid "Service Reference Picons"
-msgstr "Kanavaviite-piconit (SRP)"
+msgstr "Kanavaviitepiconit (SRP)"
 
-#: plugin.py:181
+#: plugin.py:182
 msgid "Service Name Picons"
-msgstr "Kanavan nimi -piconit (SNP)"
+msgstr "Kanavanimipiconit (SNP)"
 
-#: plugin.py:186
+#: plugin.py:187
 msgid "100KB"
 msgstr "100 kt"
 
-#: plugin.py:186
+#: plugin.py:187
 msgid "200KB"
 msgstr "200 kt"
 
-#: plugin.py:186
+#: plugin.py:187
 msgid "300KB"
 msgstr "300 kt"
 
-#: plugin.py:186
+#: plugin.py:187
 msgid "400KB"
 msgstr "400 kt"
 
-#: plugin.py:186
+#: plugin.py:187
 msgid "500KB"
 msgstr "500 kt"
 
-#: plugin.py:186 plugin.py:187
+#: plugin.py:187 plugin.py:188
 msgid "No limit"
-msgstr "Ei rajoitusta"
+msgstr "Ei rajaa"
 
-#: plugin.py:187
+#: plugin.py:188
 msgid "480px"
-msgstr "480 pikseliä"
+msgstr "480px"
 
-#: plugin.py:187
+#: plugin.py:188
 msgid "728px"
-msgstr "728 pikseliä"
+msgstr "728px"
 
-#: plugin.py:187
+#: plugin.py:188
 msgid "1000px"
-msgstr "1000 pikseliä"
+msgstr "1000px"
 
-#: plugin.py:187
+#: plugin.py:188
 msgid "1280px"
-msgstr "1280 pikseliä"
+msgstr "1280px"
 
-#: plugin.py:187
+#: plugin.py:188
 msgid "1920px"
-msgstr "1920 pikseliä"
-
-#: plugin.py:204
-msgid "import after wake up"
-msgstr ""
+msgstr "1920px"
 
 #: plugin.py:205
-msgid "skip the import"
-msgstr ""
+msgid "import after wake up"
+msgstr "Tuo herätyksen jälkeen"
 
-#: plugin.py:275
+#: plugin.py:206
+msgid "skip the import"
+msgstr "Ohita tuonti"
+
+#: plugin.py:331
 msgid "Bouquet Maker Xtream"
 msgstr "Bouquet Maker Xtream"
 
-#: plugin.py:521
+#: plugin.py:619
 msgid "IPTV Bouquets Creator by KiddaC"
-msgstr "KiddaC:n IPTV Bouquets Creator"
+msgstr "IPTV-suosikkilistojen luonti, KiddaC"
 
-#: plugin.py:522
+#: plugin.py:620
 msgid "BouquetMakerXtream"
 msgstr "BouquetMakerXtream"
 
-#: server.py:60 settings.py:88
+#: server.py:59 settings.py:88
 msgid "Save"
 msgstr "Tallenna"
 
-#: server.py:61
-msgid ""
-"You can manually add playlist urls to /etc/enigma2/bouquetmakerxtream/"
-"playlists.txt file"
-msgstr ""
-"Voit lisätä soittolistan URL-osoitteita manuaalisesti /etc/enigma2/"
-"bouquetmakerxtream/playlists.txt-tiedostoon"
+#: server.py:60
+msgid "You can manually add playlist urls to the active playlist file"
+msgstr "Voit lisätä URL-osoitteita käsin aktiiviseen soittolistatiedostoon"
 
-#: server.py:106
+#: server.py:105
 msgid "Xtream codes / XUI ONE (get.php)"
 msgstr "Xtream-koodit / XUI ONE (get.php)"
 
-#: server.py:106
+#: server.py:105
 msgid "External #EXTM3U playlist"
 msgstr "Ulkoinen #EXTM3U-soittolista"
 
-#: server.py:120
+#: server.py:119
 msgid "Select playlist type:"
-msgstr "Valitse soittolistan tyyppi:"
+msgstr "Soittolistan tyyppi:"
 
-#: server.py:123 server.py:131
+#: server.py:122 server.py:130
 msgid "Protocol:"
 msgstr "Protokolla:"
 
+#: server.py:123
+msgid "Server URL: e.g. domain.xyz"
+msgstr "Palvelimen URL: esim. domain.xyz"
+
 #: server.py:124
-msgid "Server URL: i.e. domain.xyz"
-msgstr "Palvelimen URL-osoite: eli domain.xyz"
+msgid "Port: (optional) e.g. 8080"
+msgstr "Portti: (valinnainen) esim. 8080"
 
 #: server.py:125
-msgid "Port: (optional) i.e. 8080"
-msgstr "Portti: (valinnainen) eli 8080"
-
-#: server.py:126
 msgid "Username:"
 msgstr "Käyttäjätunnus:"
 
-#: server.py:127
+#: server.py:126
 msgid "Password:"
 msgstr "Salasana:"
 
-#: server.py:132
-msgid "External url: i.e pastebin.com/raw/blahblah"
-msgstr "Ulkoinen URL-osoite: eli pastebin.com/raw/blaablaa"
+#: server.py:131
+msgid "External URL: e.g. pastebin.com/raw/blahblah"
+msgstr "Ulkoinen URL: esim. pastebin.com/raw/blahblah"
 
-#: server.py:229
+#: server.py:223
 msgid "Details are not valid or unauthorised"
-msgstr "Tiedot eivät ole kelvollisia tai ovat luvattomia"
+msgstr "Virheelliset tiedot tai ei käyttöoikeutta"
 
-#: server.py:234
+#: server.py:228
 msgid ""
 "Bouquet name cannot be blank. Please enter a unique bouquet name. Minimum 2 "
 "characters."
 msgstr ""
-"Suosikkilistan nimi ei voi olla tyhjä. Anna yksilöllinen suosikkilistan "
-"nimi. Vähintään 2 merkkiä."
+"Suosikkilistan nimi ei saa olla tyhjä. Anna yksilöllinen nimi. Väh. 2 "
+"merkkiä."
 
-#: server.py:249
+#: server.py:243
 msgid "Playlist added successfully."
-msgstr "Soittolista lisätty onnistuneesti."
+msgstr "Soittolista lisätty."
 
 #: serverinfo.py:30
 msgid "User Information"
-msgstr "Käyttäjän tiedot"
+msgstr "Käyttäjätiedot"
 
 #: serverinfo.py:43
 msgid "Status:"
@@ -751,7 +747,7 @@ msgstr "Tila:"
 
 #: serverinfo.py:44
 msgid "Expiry Date:"
-msgstr "Päättymispäivä:"
+msgstr "Voimassa asti:"
 
 #: serverinfo.py:45
 msgid "Created At:"
@@ -759,7 +755,7 @@ msgstr "Luotu:"
 
 #: serverinfo.py:46
 msgid "Is Trial:"
-msgstr "On koekäyttö:"
+msgstr "Kokeilutili:"
 
 #: serverinfo.py:47
 msgid "Active Connections:"
@@ -767,15 +763,15 @@ msgstr "Aktiiviset yhteydet:"
 
 #: serverinfo.py:48
 msgid "Max Connections:"
-msgstr "Maksimi yhtrydet:"
+msgstr "Max. yhteydet:"
 
 #: serverinfo.py:49
 msgid "Allowed Output Formats:"
-msgstr "Sallitut tuotoksen formaatit:"
+msgstr "Sallitut tulostusmuodot:"
 
 #: serverinfo.py:50
 msgid "Real URL:"
-msgstr "Todellinen URL-osoite:"
+msgstr "Todellinen URL:"
 
 #: serverinfo.py:51
 msgid "Timezone:"
@@ -783,7 +779,7 @@ msgstr "Aikavyöhyke:"
 
 #: serverinfo.py:52
 msgid "Server Offset:"
-msgstr "Palvelinoffset:"
+msgstr "Palvelimen aikasiirtymä:"
 
 #: serverinfo.py:60
 msgid "Close"
@@ -791,113 +787,150 @@ msgstr "Sulje"
 
 #: settings.py:43
 msgid "Please enter the correct pin code"
-msgstr "Anna oikea pin-koodi"
+msgstr "Anna oikea PIN-koodi"
 
 #: settings.py:44
 msgid "Enter pin code"
-msgstr "Anna pin-koodi"
+msgstr "Anna PIN-koodi"
 
 #: settings.py:55
 msgid "The pin code you entered is wrong."
-msgstr "Antamasi pin-koodi on väärä."
+msgstr "Antamasi PIN-koodi on väärä."
 
-#: settings.py:132
+#: settings.py:134
 msgid ""
 "Please change default parental pin.\n"
 "\n"
 "Pin cannot be 0000, 1111 or 1234"
 msgstr ""
-"Vaihda oletus lapsilukituksen PIN-koodi. PIN-koodi ei voi olla 0000, 1111 "
-"tai 1234"
+"Vaihda lapsilukon oletus-PIN.\n"
+"\n"
+"PIN ei saa olla 0000, 1111 tai 1234"
 
-#: settings.py:162
+#: settings.py:165
 msgid "Select skin"
 msgstr "Valitse teema"
 
-#: settings.py:163
-msgid "Select fake web user-agent"
-msgstr ""
-
-#: settings.py:164
-msgid "playlists.txt location"
-msgstr "playlists.txt sijainti"
-
-#: settings.py:164 settings.py:165 settings.py:170 settings.py:175
-msgid " *Restart GUI Required"
-msgstr " *Enigma2:n uudelleenkäynnistys tarvitaan"
-
-#: settings.py:165
-msgid "Local M3U File location"
-msgstr "Paikallisen M3U-tiedoston sijainti"
-
 #: settings.py:166
+msgid "Select fake web user-agent"
+msgstr "Valitse vale-User-Agent"
+
+#: settings.py:167
+msgid "Playlist files location"
+msgstr "Soittolistatiedostojen polku"
+
+#: settings.py:168
+msgid "Active playlist file"
+msgstr "Aktiivinen soittolistatiedosto"
+
+#: settings.py:169
+msgid "Local M3U File location"
+msgstr "Paikallisen M3U-tiedoston polku"
+
+#: settings.py:169 settings.py:174 settings.py:179
+msgid " *Restart GUI Required"
+msgstr " *GUI:n uudelleenkäynnistys tarvitaan"
+
+#: settings.py:170
 msgid "Default LIVE stream type"
 msgstr "LIVE-striimin oletustyyppi"
 
-#: settings.py:167
+#: settings.py:171
 msgid "Default VOD/SERIES stream type"
 msgstr "VOD/SARJAT-striimin oletustyyppi"
 
-#: settings.py:168
+#: settings.py:172
 msgid "BouquetMakerXtream parental control"
-msgstr "BouquetMakerXtream lapsilukko"
+msgstr "BouquetMakerXtreamin lapsilukko"
 
-#: settings.py:169
+#: settings.py:173
 msgid "BouquetMakerXtream parental pin"
-msgstr "BouquetMakerXtream lapsilukon PIN"
+msgstr "BouquetMakerXtreamin lapsilukon PIN"
 
-#: settings.py:170
+#: settings.py:174
 msgid "Show in main menu"
 msgstr "Näytä päävalikossa"
 
-#: settings.py:171
-msgid "Skip playlist selection screen if only 1 playlist"
-msgstr "Ohita soittolistan valintanäyttö, jos vain yksi soittolista"
-
-#: settings.py:172
-msgid "Automatic live bouquet update"
-msgstr "Automaattinen live-suosikkilistan päivitys"
-
-#: settings.py:173
-msgid "Automatic live bouquet update time"
-msgstr "Automaattinen live-suosikkilistan päivitysaika"
-
-#: settings.py:174
-msgid "Run live bouquet update on boot"
-msgstr ""
-
 #: settings.py:175
-msgid "Embed Catchup player in channelselect screen"
-msgstr "Upota Catchup-soitin kanavanvalintanäyttöön"
+msgid "Skip playlist selection screen if only 1 playlist"
+msgstr "Ohita listavalinta, jos vain yksi soittolista"
 
 #: settings.py:176
+msgid "Automatic live bouquet update"
+msgstr "Autom. LIVE-listojen päivitys"
+
+#: settings.py:177
+msgid "Automatic live bouquet update time"
+msgstr "Autom. LIVE-listojen päivitysaika"
+
+#: settings.py:178
+msgid "Run live bouquet update on boot"
+msgstr "Päivitä LIVE-listat käynnistyessä"
+
+#: settings.py:179
+msgid "Embed Catchup player in channelselect screen"
+msgstr "Catchup-soitin kanavavalintaan"
+
+#: settings.py:180
 msgid "Prefix Catchup channels"
 msgstr "Etuliite Catchup-kanaville"
 
-#: settings.py:177
+#: settings.py:181
 msgid "Select Catchup prefix symbol"
-msgstr "Valitse Catchup-etuliitesymboli"
+msgstr "Catchup-etuliitteen merkki"
 
-#: settings.py:178
+#: settings.py:182
 msgid "Margin before Catchup (mins)"
-msgstr "Marginaali ennen Catchupia (minuuttia)"
+msgstr "Catchup-alkupuskuri (min)"
 
-#: settings.py:179
+#: settings.py:183
 msgid "Margin after Catchup (mins)"
-msgstr "Marginaali Catchupin jälkeen (minuuttia)"
+msgstr "Catchup-loppupuskuri (min)"
 
-#: settings.py:180
-msgid "Group bouquets into its own folder"
-msgstr "Ryhmittele suosikkilistat omaan kansioonsa"
+#: settings.py:184
+msgid "Group bouquets into their own folder"
+msgstr "Ryhmitä suosikkilistat omaan kansioon"
 
-#: update2.py:105
+#: settings.py:188
+msgid "Prompt if plugin update available"
+msgstr "Ilmoita lisäosan päivityksistä"
+
+#: update2.py:136
 msgid " Providers IPTV Updated"
-msgstr " Palveluntarjoajan IPTV päivitetty"
+msgstr " tarjoajan IPTV päivitetty"
 
-#: update2.py:152
+#: update2.py:185
 #, python-format
 msgid "Updating Playlist %d of %d"
 msgstr "Päivitetään soittolistaa %d / %d"
+
+#: updater.py:153
+msgid "New version"
+msgstr "Uusi versio"
+
+#: updater.py:155
+msgid "is available"
+msgstr "on saatavilla"
+
+#: updater.py:157
+msgid "Do you want to install it now? Your box will restart after install"
+msgstr "Asennetaanko nyt? Laite käynnistyy uudelleen asennuksen jälkeen"
+
+#: updater.py:174
+msgid "The update installer could not be downloaded."
+msgstr "Päivityksen asennusohjelman lataus epäonnistui."
+
+#: updater.py:190
+msgid "The update installer could not be saved."
+msgstr "Päivityksen asennusohjelman tallennus epäonnistui."
+
+#: updater.py:205
+msgid "Installing BouquetMakerXtream update"
+msgstr "Asennetaan BouquetMakerXtream-päivitystä"
+
+#: updater.py:222
+msgid "BouquetMakerXtream was updated successfully. Restart Enigma2 now?"
+msgstr "BouquetMakerXtream päivitetty. Käynnistetäänkö Enigma2 uudelleen?"
 
 #~ msgid ""
 #~ "Your provider does not have the 'simple' API call\n"

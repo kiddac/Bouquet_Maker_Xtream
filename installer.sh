@@ -3,7 +3,9 @@
 
 description="
 What is new:
-Fix for bad custom_sid provider data - that should never happen
+Updated all translation - AI used - might need human corrections
+New Main settings - Active playlist file
+New Bouquet settings - Combine selected LIVE categories into ALL bouquet
 "
 
 PLUGINPATH=/usr/lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream

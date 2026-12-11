@@ -33,7 +33,7 @@ from Tools.LoadPixmap import LoadPixmap
 from . import _
 from . import bouquet_globals as glob
 from . import globalfunctions as bmx
-from .plugin import cfg, common_path, hasConcurrent, hasMultiprocessing, playlist_file, playlists_json, skin_directory, version, epgimporter
+from .plugin import cfg, common_path, hasConcurrent, hasMultiprocessing, skin_directory, version, epgimporter
 from .bmxStaticText import StaticText
 
 hdr = {
@@ -101,15 +101,15 @@ class BmxPlaylists(Screen):
             self.epgimportcleanup()
 
         # check if playlists.json file exists in specified location
-        if os.path.isfile(playlists_json):
-            with open(playlists_json, "r") as f:
+        if os.path.isfile(cfg.playlists_json.value):
+            with open(cfg.playlists_json.value, "r") as f:
                 try:
                     self.playlists_all = json.load(f)
                     self.playlists_all.sort(key=lambda e: e["playlist_info"]["index"], reverse=False)
                 except:
-                    os.remove(playlists_json)
+                    os.remove(cfg.playlists_json.value)
 
-        if self.playlists_all and os.path.isfile(playlist_file) and os.path.getsize(playlist_file) > 0:
+        if self.playlists_all and os.path.isfile(cfg.playlist_file.value) and os.path.getsize(cfg.playlist_file.value) > 0:
             self.delayedDownload()
         else:
             self.close()
@@ -291,7 +291,7 @@ class BmxPlaylists(Screen):
         self.writeJsonFile()
 
     def writeJsonFile(self):
-        with open(playlists_json, "w") as f:
+        with open(cfg.playlists_json.value, "w") as f:
             json.dump(self.playlists_all, f, indent=4)
         self.createSetup()
 
@@ -451,7 +451,7 @@ class BmxPlaylists(Screen):
             full_url = str(self.current_playlist["playlist_info"]["full_url"])
 
             if playlist_type != "local":
-                with open(playlist_file, "r+") as f:
+                with open(cfg.playlist_file.value, "r+") as f:
                     lines = f.readlines()
                     f.seek(0)
                     f.truncate()
@@ -540,7 +540,7 @@ class BmxPlaylists(Screen):
 
     def epgimportcleanup(self):
         try:
-            with open(playlists_json, "r") as f:
+            with open(cfg.playlists_json.value, "r") as f:
                 self.playlists_all = json.load(f)
         except:
             self.playlists_all = []

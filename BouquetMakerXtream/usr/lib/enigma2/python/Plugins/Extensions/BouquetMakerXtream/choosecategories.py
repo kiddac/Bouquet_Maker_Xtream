@@ -6,7 +6,7 @@ from . import parsem3u
 from . import bouquet_globals as glob
 from . import globalfunctions as bmx
 from .bmxStaticText import StaticText
-from .plugin import cfg, common_path, playlists_json, skin_directory, debugs, dir_etc
+from .plugin import cfg, common_path, skin_directory, debugs, dir_etc
 
 from Components.ActionMap import ActionMap
 from Components.Pixmap import Pixmap
@@ -873,7 +873,7 @@ class BmxChooseCategories(Screen):
 
         self.clearCaches()
 
-        with open(playlists_json, "w") as f:
+        with open(cfg.playlists_json.value, "w") as f:
             json.dump(self.playlists_all, f, indent=4)
 
     def clearCaches(self):

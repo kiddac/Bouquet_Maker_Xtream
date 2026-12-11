@@ -1,28 +1,28 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2025-12-11 12:25+0000\n"
-"PO-Revision-Date: 2025-12-11 12:25+0000\n"
+"POT-Creation-Date: 2026-12-11 15:02+0000\n"
+"PO-Revision-Date: 2026-12-11 15:02+0000\n"
 "Last-Translator: airforce <kosmosspace@gmail.com>\n"
 "Language-Team: \n"
 "Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ../../..\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: about.py:24 mainmenu.py:107 mainmenu.py:119 mainmenu.py:123
+#: about.py:24 mainmenu.py:138 mainmenu.py:151 mainmenu.py:155
 msgid "About"
 msgstr "О плагине"
 
-#: about.py:32 bouquetsettings.py:52 choosecategories.py:48 mainmenu.py:41
-#: piconsettings.py:44 playlists.py:60 server.py:59 settings.py:87
+#: about.py:32 bouquetsettings.py:52 choosecategories.py:55 mainmenu.py:44
+#: piconsettings.py:44 playlists.py:58 server.py:58 settings.py:87
 msgid "Back"
 msgstr "Назад"
 
-#: about.py:33 mainmenu.py:42 piconsettings.py:45 playlists.py:61
+#: about.py:33 mainmenu.py:45 piconsettings.py:45 playlists.py:59
 msgid "OK"
 msgstr "OK"
 
@@ -32,8 +32,7 @@ msgid ""
 "support.com\n"
 "\n"
 msgstr ""
-"Поддержку этого плагина и последние версии можно найти на https://linuxsat-"
-"support.com\n"
+"Поддержка плагина и новые версии: https://linuxsat-support.com\n"
 "\n"
 
 #: about.py:45
@@ -43,20 +42,18 @@ msgid ""
 "Play your files via your TV bouquets.\n"
 "\n"
 msgstr ""
-"Плагин позволяет легко создавать букеты из стандартных кодов Xtream/XUI One, "
-"внешних и локальных плейлистов m3u8. \n"
-"Воспроизведение файлов через ТВ-букеты.\n"
+"Плагин создаёт букеты из плейлистов Xtream/XUI One, внешних и локальных "
+"m3u8. \n"
+"Воспроизводите файлы через ТВ-букеты.\n"
 "\n"
 
 #: about.py:46
 msgid "Credits:\n"
-msgstr "Кредиты:\n"
+msgstr "Благодарности:\n"
 
 #: about.py:47
 msgid "AutoBouquetsMaker, EpgImporter, AutoBackup (used as code reference).\n"
-msgstr ""
-"AutoBouquetsMaker, EpgImporter, AutoBackup (используется как ссылка на "
-"код).\n"
+msgstr "AutoBouquetsMaker, EpgImporter, AutoBackup (код взят за основу).\n"
 
 #: about.py:48
 msgid ""
@@ -73,375 +70,379 @@ msgid ""
 "If you would like to buy me a beer or a coffee: https://paypal.me/kiddac or "
 "https://ko-fi.com/kiddac\n"
 msgstr ""
-"Если хочете купить мне пива или кофе: https://paypal.me/kiddac или https://"
-"ko-fi.com/kiddac\n"
+"Если хотите угостить меня пивом или кофе: https://paypal.me/kiddac или "
+"https://ko-fi.com/kiddac\n"
 
 #: about.py:50
 msgid "Cheers - all donations are very much appreciated."
-msgstr "С уважением – все пожертвования очень ценны для нас."
+msgstr "Спасибо! Очень ценю любые пожертвования."
 
 #: bouquetsettings.py:45
-msgid "Bouquets Settings"
+msgid "Bouquet Settings"
 msgstr "Настройки букетов"
 
 #: bouquetsettings.py:53
 msgid "Continue"
 msgstr "Далее"
 
-#: bouquetsettings.py:135 bouquetsettings.py:136 bouquetsettings.py:137
-#: bouquetsettings.py:138
+#: bouquetsettings.py:136 bouquetsettings.py:137 bouquetsettings.py:139
+#: bouquetsettings.py:140
 msgid "Original Order"
 msgstr "Исходный порядок"
 
-#: bouquetsettings.py:135 bouquetsettings.py:136 bouquetsettings.py:137
-#: bouquetsettings.py:138
+#: bouquetsettings.py:136 bouquetsettings.py:137 bouquetsettings.py:139
+#: bouquetsettings.py:140
 msgid "A-Z"
 msgstr "A-Z"
 
-#: bouquetsettings.py:136 bouquetsettings.py:138
+#: bouquetsettings.py:137 bouquetsettings.py:140
 msgid "Newest"
-msgstr "Последний"
+msgstr "Сначала новые"
 
-#: bouquetsettings.py:151
+#: bouquetsettings.py:153
 msgid "Default"
 msgstr "По умолчанию"
 
-#: bouquetsettings.py:160 server.py:122 server.py:130
+#: bouquetsettings.py:162 server.py:121 server.py:129
 msgid "Short name or provider name:"
-msgstr "Краткое наименование или имя провайдера:"
+msgstr "Краткое имя или имя провайдера:"
 
-#: bouquetsettings.py:161
+#: bouquetsettings.py:163
 msgid "Use name as bouquet prefix"
-msgstr "Использовать имя в качестве префикса букета"
-
-#: bouquetsettings.py:164
-msgid "Show LIVE category if available:"
-msgstr "Показать категорию LIVE, если доступно:"
+msgstr "Имя как префикс букета"
 
 #: bouquetsettings.py:166
+msgid "Show LIVE category if available:"
+msgstr "Показать LIVE, если доступно:"
+
+#: bouquetsettings.py:168
 msgid "Stream Type LIVE:"
 msgstr "Тип потока LIVE:"
 
-#: bouquetsettings.py:169
-msgid "LIVE category bouquet order"
-msgstr "Порядок букета в категории LIVE"
+#: bouquetsettings.py:171
+msgid "Combine selected LIVE categories into ALL bouquet:"
+msgstr "Объединить выбранные LIVE-категории в букет ВСЕ:"
 
-#: bouquetsettings.py:170
-msgid "LIVE stream bouquet order"
-msgstr "Порядок прямой трансляции букета (LIVE)"
+#: bouquetsettings.py:172
+msgid "LIVE category bouquet order"
+msgstr "Порядок LIVE-категорий"
 
 #: bouquetsettings.py:173
-msgid "Show VOD category if available:"
-msgstr "Показать категорию VOD, если доступно:"
+msgid "LIVE stream bouquet order"
+msgstr "Порядок каналов LIVE"
 
 #: bouquetsettings.py:176
-msgid "Show SERIES category if available:"
-msgstr "Показать категорию SERIES, если доступно:"
+msgid "Show VOD category if available:"
+msgstr "Показать VOD, если доступно:"
 
-#: bouquetsettings.py:180
+#: bouquetsettings.py:179
+msgid "Show SERIES category if available:"
+msgstr "Показать SERIES, если доступно:"
+
+#: bouquetsettings.py:183
 msgid "Stream Type VOD/SERIES:"
 msgstr "Тип потока VOD/SERIES:"
 
-#: bouquetsettings.py:181
+#: bouquetsettings.py:184
 msgid "VOD/SERIES category bouquet order"
-msgstr "Порядок букета в категории VOD/SERIES"
+msgstr "Порядок категорий VOD/SERIES"
 
-#: bouquetsettings.py:182
+#: bouquetsettings.py:185
 msgid "VOD/SERIES streams bouquet order"
-msgstr "Порядок букетов в потоках VOD/SERIES"
+msgstr "Порядок потоков VOD/SERIES"
 
-#: bouquetsettings.py:185 server.py:128
+#: bouquetsettings.py:188 server.py:127
 msgid "Output:"
-msgstr "Выход:"
+msgstr "Формат:"
 
-#: bouquetsettings.py:188
-msgid "Max EPG days to download: (Use Default if EPG events is 0)"
-msgstr ""
-"Максимальное кол-во дней EPG для загрузки: (используйте по умолчанию, если "
-"событий EPG равно 0)"
-
-#: bouquetsettings.py:189
-msgid "EPG offset:"
-msgstr ""
-
-#: bouquetsettings.py:190
-msgid "Use alternative EPG url:"
-msgstr "Используйте альтернативный URL-адрес EPG:"
+#: bouquetsettings.py:191
+msgid "Max EPG days to download: (Use Default if EPG events are 0)"
+msgstr "Макс. дней EPG (по умолчанию при 0 событий EPG)"
 
 #: bouquetsettings.py:192
-msgid "Alternative EPG url:"
-msgstr "Альтернативный URL-адрес EPG:"
+msgid "EPG offset:"
+msgstr "Смещение EPG:"
 
-#: bouquetsettings.py:257
+#: bouquetsettings.py:193
+msgid "Use alternative EPG url:"
+msgstr "Использовать другой URL EPG:"
+
+#: bouquetsettings.py:195
+msgid "Alternative EPG url:"
+msgstr "Альтернативный URL EPG:"
+
+#: bouquetsettings.py:260
 msgid "No bouquets selected."
 msgstr "Букеты не выбраны."
 
-#: bouquetsettings.py:265
+#: bouquetsettings.py:268
 msgid ""
 "Bouquet name cannot be blank. Please enter a unique bouquet name. Minimum 3 "
 "characters."
 msgstr ""
-"Название букета не может быть пустым. Введите уникальное название "
-"букета.Минимум 3 знака."
+"Имя букета не может быть пустым. Введите уникальное имя. Мин. 3 символа."
 
-#: bouquetsettings.py:273 server.py:240
+#: bouquetsettings.py:276 server.py:234
 msgid "Name already used. Please enter a unique name."
 msgstr "Имя уже используется. Введите уникальное имя."
 
-#: buildbouquets.py:46 update2.py:61
+#: buildbouquets.py:47 update2.py:70
 msgid "Building Bouquets"
-msgstr "Создание Букетов"
+msgstr "Создание букетов"
 
-#: buildbouquets.py:54 update2.py:71
+#: buildbouquets.py:55 update2.py:80
 msgid "Building Bouquets..."
-msgstr "Создание Букетов..."
+msgstr "Создание букетов..."
 
-#: buildbouquets.py:217 update2.py:215
+#: buildbouquets.py:230 update2.py:253
 msgid "Downloading live data..."
-msgstr "Загрузка данных live..."
+msgstr "Загрузка данных LIVE..."
 
-#: buildbouquets.py:221 buildbouquets.py:638 update2.py:217 update2.py:643
+#: buildbouquets.py:234 buildbouquets.py:695 update2.py:255
 msgid "Downloading VOD data..."
 msgstr "Загрузка данных VOD..."
 
-#: buildbouquets.py:225 buildbouquets.py:640 buildbouquets.py:793
-#: update2.py:219 update2.py:645 update2.py:798
+#: buildbouquets.py:238 buildbouquets.py:697 buildbouquets.py:851
+#: update2.py:257
 msgid "Downloading series data..."
-msgstr "Загрузка данных Сериалы..."
+msgstr "Загрузка сериалов..."
 
-#: buildbouquets.py:229 update2.py:223
+#: buildbouquets.py:242 update2.py:261
 msgid "Downloading external playlist..."
 msgstr "Загрузка внешнего плейлиста..."
 
-#: buildbouquets.py:233 update2.py:227
+#: buildbouquets.py:246 update2.py:265
 msgid "Loading local playlist..."
 msgstr "Загрузка локального плейлиста..."
 
-#: buildbouquets.py:278 update2.py:283
+#: buildbouquets.py:294 update2.py:321
 msgid "Processing live data..."
-msgstr "Обработка данных live..."
+msgstr "Обработка данных LIVE..."
 
-#: buildbouquets.py:318 update2.py:323
+#: buildbouquets.py:334 update2.py:363
 msgid "Processing VOD data..."
 msgstr "Обработка данных VOD..."
 
-#: buildbouquets.py:356 update2.py:361
-msgid "Download series get.php file..."
-msgstr ""
+#: buildbouquets.py:372 update2.py:402
+msgid "Downloading series get.php file..."
+msgstr "Загрузка get.php для сериалов..."
 
-#: buildbouquets.py:370 update2.py:375
+#: buildbouquets.py:386 update2.py:416
 msgid "Processing external data..."
-msgstr ""
+msgstr "Обработка внешних данных..."
 
-#: buildbouquets.py:394 update2.py:399
+#: buildbouquets.py:410 update2.py:440
 msgid "Processing local data..."
-msgstr ""
+msgstr "Обработка локальных данных..."
 
-#: buildbouquets.py:649 update2.py:654
+#: buildbouquets.py:706
 msgid "Process VOD data..."
 msgstr "Обработка данных VOD..."
 
-#: buildbouquets.py:651 buildbouquets.py:799 buildbouquets.py:842
-#: buildbouquets.py:848 update2.py:656 update2.py:804 update2.py:847
-#: update2.py:853
+#: buildbouquets.py:708 buildbouquets.py:857 buildbouquets.py:928
+#: buildbouquets.py:938
 msgid "Processing series data..."
-msgstr "Обработка данных Сериалы..."
+msgstr "Обработка сериалов..."
 
-#: buildbouquets.py:1153
+#: buildbouquets.py:1424
 msgid ""
-"Series failed to download get.php file.\n"
+"Failed to download series get.php file.\n"
 "\n"
 msgstr ""
+"Не удалось загрузить get.php для сериалов.\n"
+"\n"
 
-#: buildbouquets.py:1155
+#: buildbouquets.py:1426
 msgid " IPTV Bouquets Created"
-msgstr " IPTV-букеты созданы "
+msgstr " IPTV-букетов создано"
 
-#: catchup.py:138
+#: catchup.py:137
 #, python-format
 msgid "TV Archive: %s"
 msgstr "Архив ТВ: %s"
 
-#: catchup.py:265
+#: catchup.py:264
 msgid "Catchup currently not available. Missing EPG data"
-msgstr "В настоящее время catchup недоступен. Отсутствуют данные EPG"
+msgstr "Catchup недоступен. Нет данных EPG"
 
-#: choosecategories.py:45
+#: choosecategories.py:52
 msgid "Category"
 msgstr "Категория"
 
-#: choosecategories.py:46
+#: choosecategories.py:53
 msgid "Channel"
 msgstr "Канал"
 
-#: choosecategories.py:50 deletebouquets.py:35
+#: choosecategories.py:57 deletebouquets.py:36
 msgid "Invert"
 msgstr "Инвертировать"
 
-#: choosecategories.py:51
+#: choosecategories.py:58
 msgid "Reset"
 msgstr "Сбросить"
 
-#: choosecategories.py:53
+#: choosecategories.py:60
 msgid "Show Streams"
-msgstr "Показать Стримы"
+msgstr "Показать потоки"
 
-#: choosecategories.py:405 choosecategories.py:677 choosecategories.py:699
-#: choosecategories.py:782 choosecategories.py:787
+#: choosecategories.py:422 choosecategories.py:694 choosecategories.py:716
+#: choosecategories.py:799 choosecategories.py:804
 msgid "Choose Live Categories"
-msgstr "Выберите категории Live"
+msgstr "Выбор категорий LIVE"
 
-#: choosecategories.py:413 choosecategories.py:463
+#: choosecategories.py:430 choosecategories.py:480
 msgid "Next"
-msgstr "Дальше"
+msgstr "Далее"
 
-#: choosecategories.py:415 choosecategories.py:465 choosecategories.py:510
+#: choosecategories.py:432 choosecategories.py:482 choosecategories.py:527
 msgid "Create"
 msgstr "Создать"
 
-#: choosecategories.py:455 choosecategories.py:680 choosecategories.py:702
-#: choosecategories.py:766 choosecategories.py:807
+#: choosecategories.py:472 choosecategories.py:697 choosecategories.py:719
+#: choosecategories.py:783 choosecategories.py:824
 msgid "Choose VOD Categories"
-msgstr "Выберите категории VOD"
+msgstr "Выбор категорий VOD"
 
-#: choosecategories.py:504 choosecategories.py:634 choosecategories.py:663
-#: choosecategories.py:683 choosecategories.py:705 choosecategories.py:709
-#: choosecategories.py:722 choosecategories.py:734 choosecategories.py:746
-#: choosecategories.py:823
+#: choosecategories.py:521 choosecategories.py:651 choosecategories.py:680
+#: choosecategories.py:700 choosecategories.py:722 choosecategories.py:726
+#: choosecategories.py:739 choosecategories.py:751 choosecategories.py:763
+#: choosecategories.py:840
 msgid "Choose Series Categories"
-msgstr "Выберите категории Сериалы"
+msgstr "Выбор категорий сериалов"
 
-#: deletebouquets.py:27 mainmenu.py:115
+#: deletebouquets.py:28 mainmenu.py:146
 msgid "Delete Bouquets"
-msgstr "Удалить Букеты"
+msgstr "Удалить букеты"
 
-#: deletebouquets.py:33 picons.py:37
+#: deletebouquets.py:34 picons.py:37
 msgid "Cancel"
 msgstr "Отмена"
 
-#: deletebouquets.py:34 playlists.py:62
+#: deletebouquets.py:35 playlists.py:60
 msgid "Delete"
 msgstr "Удалить"
 
-#: deletebouquets.py:36
+#: deletebouquets.py:37
 msgid "Clear All"
 msgstr "Очистить все"
 
-#: downloadpicons.py:120
-msgid "Downloadng Picons"
+#: downloadpicons.py:45
+msgid "Downloading Picons"
 msgstr "Загрузка пиконов"
 
-#: downloadpicons.py:122
+#: downloadpicons.py:47
 msgid "Making BouquetMakerXtream Picons"
-msgstr "Создание BouquetMakerXtream пиконов"
+msgstr "Создание пиконов BouquetMakerXtream"
 
-#: downloadpicons.py:209
+#: downloadpicons.py:134
 msgid "No picons found."
 msgstr "Пиконы не найдены."
 
-#: downloadpicons.py:303
+#: downloadpicons.py:228
 msgid "Invalid size: "
-msgstr ""
+msgstr "Неверный размер: "
 
-#: downloadpicons.py:303
+#: downloadpicons.py:228
 msgid "Invalid type: "
-msgstr ""
+msgstr "Неверный тип: "
 
-#: downloadpicons.py:303
+#: downloadpicons.py:228
 msgid "Invalid source: "
-msgstr ""
+msgstr "Неверный источник: "
 
-#: downloadpicons.py:303
+#: downloadpicons.py:228
 msgid "Already exists: "
-msgstr ""
+msgstr "Уже существует: "
 
-#: downloadpicons.py:303
+#: downloadpicons.py:228
 #, python-format
 msgid "Success: %s   "
-msgstr "Успешных: %s   "
+msgstr "Успешно: %s   "
 
-#: downloadpicons.py:304
+#: downloadpicons.py:229
 #, python-format
 msgid "Picon %d of %d"
-msgstr "Пикон %d of %d"
+msgstr "Пикон %d из %d"
 
-#: downloadpicons.py:389
+#: downloadpicons.py:314
 msgid ""
 "Finished.\n"
 "\n"
-msgstr "Закончена.\n"
+msgstr ""
+"Готово.\n"
+"\n"
 
-#: downloadpicons.py:390
+#: downloadpicons.py:315
 msgid "Success: "
 msgstr "Успешно: "
 
-#: downloadpicons.py:391
+#: downloadpicons.py:316
 msgid "Bad size: "
 msgstr "Неверный размер: "
 
-#: downloadpicons.py:392
+#: downloadpicons.py:317
 msgid "Bad type: "
-msgstr ""
+msgstr "Неверный тип: "
 
-#: downloadpicons.py:393
+#: downloadpicons.py:318
 msgid "Bad url: "
-msgstr ""
+msgstr "Неверный URL: "
 
-#: downloadpicons.py:394
+#: downloadpicons.py:319
 msgid "Exists: "
-msgstr "Доступные:"
+msgstr "Уже есть: "
 
-#: downloadpicons.py:395
+#: downloadpicons.py:320
 msgid "Restart your GUI to refresh picons."
-msgstr "Перезапустите графический интерфейс, чтобы обновить пиконы."
+msgstr "Перезапустите GUI для обновления пиконов."
 
-#: downloadpicons.py:396
+#: downloadpicons.py:321
 msgid "Your created picons can be found in"
-msgstr "Созданные вами пиконы можно найти в"
+msgstr "Созданные пиконы находятся в"
 
-#: downloadpicons.py:398
+#: downloadpicons.py:323
 msgid "Your failed picon list can be found in"
-msgstr "Список неудачных пиконов можно найти в"
+msgstr "Список ошибок пиконов находится в"
 
-#: downloadpicons.py:405
+#: downloadpicons.py:330
 msgid "Picon Error"
 msgstr "Ошибка пикона"
 
-#: mainmenu.py:40
+#: mainmenu.py:43
 msgid "Main Menu"
-msgstr "Главное Меню"
+msgstr "Главное меню"
 
-#: mainmenu.py:64
+#: mainmenu.py:69
 msgid "Playlists.txt location is invalid and has been reset."
-msgstr "Расположение Playlists.txt недействительно и было сброшено."
+msgstr "Неверный путь к Playlists.txt. Путь сброшен."
 
-#: mainmenu.py:105 mainmenu.py:118 mainmenu.py:122 server.py:51
+#: mainmenu.py:136 mainmenu.py:150 mainmenu.py:154 server.py:50
 msgid "Add Playlist"
 msgstr "Добавить плейлист"
 
-#: mainmenu.py:106 mainmenu.py:113 mainmenu.py:121 settings.py:80
+#: mainmenu.py:137 mainmenu.py:144 mainmenu.py:153 settings.py:80
 msgid "Main Settings"
 msgstr "Основные настройки"
 
-#: mainmenu.py:109
+#: mainmenu.py:141
 msgid "Playlists"
 msgstr "Плейлисты"
 
-#: mainmenu.py:114
+#: mainmenu.py:145
 msgid "Update Bouquets"
-msgstr "Обновление букетов"
+msgstr "Обновить букеты"
 
-#: mainmenu.py:116
+#: mainmenu.py:147
 msgid "Delete All BMX Bouquets"
-msgstr "Удалить все BMX букеты"
+msgstr "Удалить все букеты BMX"
 
-#: mainmenu.py:117 picons.py:31
+#: mainmenu.py:149 picons.py:31
 msgid "Download Picons"
-msgstr "Скачать Пиконы"
+msgstr "Скачать пиконы"
 
-#: mainmenu.py:150
+#: mainmenu.py:182
 msgid "Delete all BMX created bouquets?"
-msgstr "Удалить все созданные BMX букеты?"
+msgstr "Удалить все букеты, созданные BMX?"
 
 #: parsem3u.py:91
 msgid "Stream"
@@ -455,21 +456,21 @@ msgstr "Скачать"
 msgid "Picon Settings"
 msgstr "Настройки пиконов"
 
-#: piconsettings.py:77 server.py:91 settings.py:120
+#: piconsettings.py:77 server.py:90 settings.py:120
 msgid "Really close without saving settings?"
-msgstr "Действительно закрыть без сохранения настроек?"
+msgstr "Закрыть без сохранения настроек?"
 
-#: piconsettings.py:100 settings.py:152
+#: piconsettings.py:100 settings.py:154
 msgid "You need to restart the GUI"
-msgstr "Вам необходимо перезапустить графический интерфейс"
+msgstr "Требуется перезапуск GUI"
 
-#: piconsettings.py:100 settings.py:152
+#: piconsettings.py:100 settings.py:154
 msgid "Do you want to restart now?"
-msgstr "Хотите перезапустить сейчас?"
+msgstr "Перезапустить сейчас?"
 
 #: piconsettings.py:111
 msgid "Picon download location"
-msgstr "Каталог для загрузки пиконов"
+msgstr "Папка загрузки пиконов"
 
 #: piconsettings.py:112
 msgid "Picon size"
@@ -481,271 +482,259 @@ msgstr "Тип пикона"
 
 #: piconsettings.py:114
 msgid "Overwrite picons with the same name"
-msgstr "Перезаписать пиконы с тем же именем"
+msgstr "Заменять одноимённые пиконы"
 
 #: piconsettings.py:115
 msgid "Custom location. Manual symlink required"
-msgstr "Пользовательское местоположение. Требуется ввод symlink вручную"
+msgstr "Своя папка. Нужен ручной symlink"
 
 #: piconsettings.py:116
 msgid ""
 "Max download threads. Increase for speed. Reduce if downloads are freezing"
-msgstr ""
-"Максимальное количество потоков загрузки. Увеличить для скорости. Уменьшить, "
-"если загрузки зависают"
+msgstr "Макс. потоков загрузки. Больше для скорости, меньше при зависаниях."
 
 #: piconsettings.py:117
 msgid "Max size of source picon"
-msgstr "Максимальный размер исходного пикона"
+msgstr "Макс. размер исходного пикона"
 
 #: piconsettings.py:118
 msgid "Max width of source picon"
-msgstr "Максимальная ширина исходного пикона"
+msgstr "Макс. ширина исходного пикона"
 
-#: piconsettings.py:201 settings.py:290
+#: piconsettings.py:201 settings.py:295
 msgid "Choose Directory:"
-msgstr "Выберите каталог:"
+msgstr "Выбор каталога:"
 
-#: piconsettings.py:202 settings.py:291
+#: piconsettings.py:202 settings.py:296
 msgid "Choose directory"
-msgstr "Выберите каталог"
+msgstr "Выбор каталога"
 
-#: playlists.py:58
+#: playlists.py:56
 msgid "Select Playlist"
 msgstr "Выбрать плейлист"
 
-#: playlists.py:63
+#: playlists.py:61
 msgid "Info"
 msgstr "Инфо"
 
-#: playlists.py:101
-msgid "No internet."
-msgstr "Нет интернета."
-
-#: playlists.py:310 playlists.py:435
+#: playlists.py:304 playlists.py:429
 msgid "Server Not Responding"
 msgstr "Сервер не отвечает"
 
-#: playlists.py:330 playlists.py:437
+#: playlists.py:324 playlists.py:431
 msgid "Not Authorised"
-msgstr "Неавторизованный"
+msgstr "Нет доступа"
 
-#: playlists.py:337 playlists.py:345 playlists.py:415
+#: playlists.py:331 playlists.py:339 playlists.py:409
 msgid "Active"
-msgstr "Активный"
+msgstr "Активен"
 
-#: playlists.py:339 playlists.py:429
+#: playlists.py:333 playlists.py:423
 msgid "Banned"
-msgstr "Запрещено"
+msgstr "Заблокирован"
 
-#: playlists.py:341 playlists.py:433
+#: playlists.py:335 playlists.py:427
 msgid "Disabled"
-msgstr "Отключен"
+msgstr "Отключён"
 
-#: playlists.py:343 playlists.py:431
+#: playlists.py:337 playlists.py:425
 msgid "Expired"
-msgstr "Истек"
+msgstr "Истёк"
 
-#: playlists.py:348 playlists.py:354
+#: playlists.py:342 playlists.py:348
 msgid "Expires: "
 msgstr "Истекает: "
 
-#: playlists.py:356
+#: playlists.py:350
 msgid "Active Conn:"
-msgstr "Активное соединение:"
+msgstr "Акт. подкл.:"
 
-#: playlists.py:363
+#: playlists.py:357
 msgid "Max Conn:"
-msgstr "Макс. подключ:"
+msgstr "Макс. подкл.:"
 
-#: playlists.py:380 playlists.py:415
+#: playlists.py:374 playlists.py:409
 msgid "Url OK"
-msgstr "Url OK"
+msgstr "URL OK"
 
-#: playlists.py:381
+#: playlists.py:375
 msgid "External playlist"
 msgstr "Внешний плейлист"
 
-#: playlists.py:385
+#: playlists.py:379
 msgid "Local file"
 msgstr "Локальный файл"
 
-#: playlists.py:452
+#: playlists.py:446
 msgid "Delete selected playlist?"
 msgstr "Удалить выбранный плейлист?"
 
-#: playlists.py:506
+#: playlists.py:500
 msgid "User Info only available for xtream/XUI One lines"
-msgstr "Информация о пользователе доступна только для линий xtream/XUI One"
+msgstr "Данные пользователя только для Xtream/XUI One"
 
-#: playlists.py:513
+#: playlists.py:507
 msgid "Url is invalid or playlist/user no longer authorised!"
-msgstr ""
-"URL-адрес недействителен или плейлист/пользователь больше не авторизован!"
-
-#: plugin.py:150
-msgid "XPicons - 220x132 Pixel"
-msgstr "XPicons - 220x132 Pixel"
+msgstr "Неверный URL или нет доступа к плейлисту!"
 
 #: plugin.py:151
-msgid "ZZZPicons - 400x240 Pixel"
-msgstr "ZZZPicons - 400x240 Pixel"
+msgid "XPicons - 220x132 Pixel"
+msgstr "XPicons - 220x132 пикс."
 
-#: plugin.py:178
+#: plugin.py:152
+msgid "ZZZPicons - 400x240 Pixel"
+msgstr "ZZZPicons - 400x240 пикс."
+
+#: plugin.py:179
 msgid "Bottom"
 msgstr "Низ"
 
-#: plugin.py:178
+#: plugin.py:179
 msgid "Top"
 msgstr "Верх"
 
-#: plugin.py:180
+#: plugin.py:181
 msgid "24 Bit"
 msgstr "24 бит"
 
-#: plugin.py:180
+#: plugin.py:181
 msgid "8 Bit"
 msgstr "8 бит"
 
-#: plugin.py:181
+#: plugin.py:182
 msgid "Service Reference Picons"
 msgstr "Пиконы по референсам"
 
-#: plugin.py:181
+#: plugin.py:182
 msgid "Service Name Picons"
-msgstr "Пиконы по имени"
+msgstr "Пиконы по имени сервиса"
 
-#: plugin.py:186
+#: plugin.py:187
 msgid "100KB"
 msgstr "100KB"
 
-#: plugin.py:186
+#: plugin.py:187
 msgid "200KB"
 msgstr "200KB"
 
-#: plugin.py:186
+#: plugin.py:187
 msgid "300KB"
 msgstr "300KB"
 
-#: plugin.py:186
+#: plugin.py:187
 msgid "400KB"
 msgstr "400KB"
 
-#: plugin.py:186
+#: plugin.py:187
 msgid "500KB"
 msgstr "500KB"
 
-#: plugin.py:186 plugin.py:187
+#: plugin.py:187 plugin.py:188
 msgid "No limit"
 msgstr "Без ограничений"
 
-#: plugin.py:187
+#: plugin.py:188
 msgid "480px"
 msgstr "480px"
 
-#: plugin.py:187
+#: plugin.py:188
 msgid "728px"
 msgstr "728px"
 
-#: plugin.py:187
+#: plugin.py:188
 msgid "1000px"
 msgstr "1000px"
 
-#: plugin.py:187
+#: plugin.py:188
 msgid "1280px"
 msgstr "1280px"
 
-#: plugin.py:187
+#: plugin.py:188
 msgid "1920px"
 msgstr "1920px"
 
-#: plugin.py:204
-msgid "import after wake up"
-msgstr ""
-
 #: plugin.py:205
-msgid "skip the import"
-msgstr ""
+msgid "import after wake up"
+msgstr "Импорт после пробуждения"
 
-#: plugin.py:275
+#: plugin.py:206
+msgid "skip the import"
+msgstr "Пропустить импорт"
+
+#: plugin.py:331
 msgid "Bouquet Maker Xtream"
 msgstr "Bouquet Maker Xtream"
 
-#: plugin.py:521
+#: plugin.py:619
 msgid "IPTV Bouquets Creator by KiddaC"
-msgstr "Плагин для создания букетов IPTV от KiddaC"
+msgstr "Создание IPTV-букетов от KiddaC"
 
-#: plugin.py:522
+#: plugin.py:620
 msgid "BouquetMakerXtream"
 msgstr "BouquetMakerXtream"
 
-#: server.py:60 settings.py:88
+#: server.py:59 settings.py:88
 msgid "Save"
 msgstr "Сохранить"
 
-#: server.py:61
-msgid ""
-"You can manually add playlist urls to /etc/enigma2/bouquetmakerxtream/"
-"playlists.txt file"
-msgstr ""
-"Вы можете вручную добавить адрес плейлиста в /etc/enigma2/bouquetmakerxtream/"
-"playlists.txt файл"
+#: server.py:60
+msgid "You can manually add playlist urls to the active playlist file"
+msgstr "URL плейлистов можно добавить вручную в активный файл"
 
-#: server.py:106
+#: server.py:105
 msgid "Xtream codes / XUI ONE (get.php)"
-msgstr "Xstream коды / XUI ONE (get.php)"
+msgstr "Xtream Codes / XUI ONE (get.php)"
 
-#: server.py:106
+#: server.py:105
 msgid "External #EXTM3U playlist"
 msgstr "Внешний плейлист #EXTM3U"
 
-#: server.py:120
+#: server.py:119
 msgid "Select playlist type:"
-msgstr "Выберите тип плейлиста:"
+msgstr "Тип плейлиста:"
 
-#: server.py:123 server.py:131
+#: server.py:122 server.py:130
 msgid "Protocol:"
 msgstr "Протокол:"
 
+#: server.py:123
+msgid "Server URL: e.g. domain.xyz"
+msgstr "URL сервера: напр. domain.xyz"
+
 #: server.py:124
-msgid "Server URL: i.e. domain.xyz"
-msgstr "URL-адрес сервера: например, domain.xyz"
+msgid "Port: (optional) e.g. 8080"
+msgstr "Порт (необяз.): напр. 8080"
 
 #: server.py:125
-msgid "Port: (optional) i.e. 8080"
-msgstr "Порт: (необязательно) например, 8080"
+msgid "Username:"
+msgstr "Логин:"
 
 #: server.py:126
-msgid "Username:"
-msgstr "Имя пользователя:"
-
-#: server.py:127
 msgid "Password:"
 msgstr "Пароль:"
 
-#: server.py:132
-msgid "External url: i.e pastebin.com/raw/blahblah"
-msgstr "Внешний URL-адрес, например: pastebin.com/raw/blahblah"
+#: server.py:131
+msgid "External URL: e.g. pastebin.com/raw/blahblah"
+msgstr "Внешний URL: напр. pastebin.com/raw/blahblah"
 
-#: server.py:229
+#: server.py:223
 msgid "Details are not valid or unauthorised"
-msgstr "Данные недействительны или неавторизованы"
+msgstr "Неверные данные или нет доступа"
 
-#: server.py:234
+#: server.py:228
 msgid ""
 "Bouquet name cannot be blank. Please enter a unique bouquet name. Minimum 2 "
 "characters."
 msgstr ""
-"Название букета не может быть пустым. Введите уникальное название букета. "
-"Минимум 2 знака."
+"Имя букета не может быть пустым. Введите уникальное имя. Мин. 2 символа."
 
-#: server.py:249
+#: server.py:243
 msgid "Playlist added successfully."
-msgstr "Плейлист добавлен успешно."
+msgstr "Плейлист успешно добавлен."
 
 #: serverinfo.py:30
 msgid "User Information"
-msgstr "Информация о пользователе"
+msgstr "Данные пользователя"
 
 #: serverinfo.py:43
 msgid "Status:"
@@ -753,31 +742,31 @@ msgstr "Статус:"
 
 #: serverinfo.py:44
 msgid "Expiry Date:"
-msgstr "Дата истечения срока действия:"
+msgstr "Действует до:"
 
 #: serverinfo.py:45
 msgid "Created At:"
-msgstr "Создано в:"
+msgstr "Создан:"
 
 #: serverinfo.py:46
 msgid "Is Trial:"
-msgstr "Пробная версия:"
+msgstr "Тестовый доступ:"
 
 #: serverinfo.py:47
 msgid "Active Connections:"
-msgstr "Активные соединения:"
+msgstr "Активные подключения:"
 
 #: serverinfo.py:48
 msgid "Max Connections:"
-msgstr "Макс. кол-во подключений:"
+msgstr "Макс. подключений:"
 
 #: serverinfo.py:49
 msgid "Allowed Output Formats:"
-msgstr "Допустимые форматы вывода:"
+msgstr "Допустимые форматы:"
 
 #: serverinfo.py:50
 msgid "Real URL:"
-msgstr "Настоящий URL-адрес:"
+msgstr "Реальный URL:"
 
 #: serverinfo.py:51
 msgid "Timezone:"
@@ -793,114 +782,153 @@ msgstr "Закрыть"
 
 #: settings.py:43
 msgid "Please enter the correct pin code"
-msgstr "Пожалуйста, введите правильный пин-код"
+msgstr "Введите правильный PIN-код"
 
 #: settings.py:44
 msgid "Enter pin code"
-msgstr "Введите пин-код"
+msgstr "Введите PIN-код"
 
 #: settings.py:55
 msgid "The pin code you entered is wrong."
-msgstr "Введенный вами пин-код неверен."
+msgstr "Неверный PIN-код."
 
-#: settings.py:132
+#: settings.py:134
 msgid ""
 "Please change default parental pin.\n"
 "\n"
 "Pin cannot be 0000, 1111 or 1234"
 msgstr ""
-"Пожалуйста, измените родительский PIN-код по умолчанию.\n"
+"Смените стандартный PIN родительского контроля.\n"
 "\n"
-"PIN-код не может быть 0000, 1111 или 1234"
-
-#: settings.py:162
-msgid "Select skin"
-msgstr "Выберите скин"
-
-#: settings.py:163
-msgid "Select fake web user-agent"
-msgstr "Выберите сторонний web user-agent"
-
-#: settings.py:164
-msgid "playlists.txt location"
-msgstr "Локальный playlist.txt"
-
-#: settings.py:164 settings.py:165 settings.py:170 settings.py:175
-msgid " *Restart GUI Required"
-msgstr " *Требуется рестарт GUI"
+"PIN не может быть 0000, 1111 или 1234"
 
 #: settings.py:165
-msgid "Local M3U File location"
-msgstr "Локальное расположение файла M3U"
+msgid "Select skin"
+msgstr "Выбор скина"
 
 #: settings.py:166
-msgid "Default LIVE stream type"
-msgstr "Тип LIVE потока по умолчанию"
+msgid "Select fake web user-agent"
+msgstr "Подмена web user-agent"
 
 #: settings.py:167
-msgid "Default VOD/SERIES stream type"
-msgstr "Тип VOD/SERIES потока по умолчанию"
+msgid "Playlist files location"
+msgstr "Папка файлов плейлистов"
 
 #: settings.py:168
+msgid "Active playlist file"
+msgstr "Активный файл плейлистов"
+
+#: settings.py:169
+msgid "Local M3U File location"
+msgstr "Путь к локальному M3U"
+
+#: settings.py:169 settings.py:174 settings.py:179
+msgid " *Restart GUI Required"
+msgstr " *Требуется перезапуск GUI"
+
+#: settings.py:170
+msgid "Default LIVE stream type"
+msgstr "Тип потока LIVE по умолчанию"
+
+#: settings.py:171
+msgid "Default VOD/SERIES stream type"
+msgstr "Тип потока VOD/SERIES по умолчанию"
+
+#: settings.py:172
 msgid "BouquetMakerXtream parental control"
 msgstr "Родительский контроль BouquetMakerXtream"
 
-#: settings.py:169
+#: settings.py:173
 msgid "BouquetMakerXtream parental pin"
-msgstr "Родительский пин-код BouquetMakerXtream"
+msgstr "PIN родит. контроля BouquetMakerXtream"
 
-#: settings.py:170
+#: settings.py:174
 msgid "Show in main menu"
 msgstr "Показать в главном меню"
 
-#: settings.py:171
-msgid "Skip playlist selection screen if only 1 playlist"
-msgstr "Пропустить экран выбора плейлиста, если только 1 плейлист"
-
-#: settings.py:172
-msgid "Automatic live bouquet update"
-msgstr "Автоматическое обновление букета в реальном времени"
-
-#: settings.py:173
-msgid "Automatic live bouquet update time"
-msgstr "Время автоматического обновления букета в реальном времени"
-
-#: settings.py:174
-msgid "Run live bouquet update on boot"
-msgstr ""
-
 #: settings.py:175
-msgid "Embed Catchup player in channelselect screen"
-msgstr "Встроить проигрыватель Catchup в экран выбора каналов"
+msgid "Skip playlist selection screen if only 1 playlist"
+msgstr "Пропустить выбор при одном плейлисте"
 
 #: settings.py:176
-msgid "Prefix Catchup channels"
-msgstr "Префикс Catchup каналов"
+msgid "Automatic live bouquet update"
+msgstr "Автообновление LIVE-букетов"
 
 #: settings.py:177
-msgid "Select Catchup prefix symbol"
-msgstr "Выберите символ префикса Catchup"
+msgid "Automatic live bouquet update time"
+msgstr "Время автообновления LIVE-букетов"
 
 #: settings.py:178
-msgid "Margin before Catchup (mins)"
-msgstr "Допуск до Catchup (min)"
+msgid "Run live bouquet update on boot"
+msgstr "Обновлять LIVE-букеты при запуске"
 
 #: settings.py:179
-msgid "Margin after Catchup (mins)"
-msgstr "Допуск после Catchup (min)"
+msgid "Embed Catchup player in channelselect screen"
+msgstr "Плеер Catchup в списке каналов"
 
 #: settings.py:180
-msgid "Group bouquets into its own folder"
-msgstr "Группировать букеты в отдельную папку"
+msgid "Prefix Catchup channels"
+msgstr "Префикс каналов Catchup"
 
-#: update2.py:105
+#: settings.py:181
+msgid "Select Catchup prefix symbol"
+msgstr "Символ префикса Catchup"
+
+#: settings.py:182
+msgid "Margin before Catchup (mins)"
+msgstr "Запас до Catchup (мин)"
+
+#: settings.py:183
+msgid "Margin after Catchup (mins)"
+msgstr "Запас после Catchup (мин)"
+
+#: settings.py:184
+msgid "Group bouquets into their own folder"
+msgstr "Букеты в отдельной папке"
+
+#: settings.py:188
+msgid "Prompt if plugin update available"
+msgstr "Сообщать об обновлении плагина"
+
+#: update2.py:136
 msgid " Providers IPTV Updated"
-msgstr " Провайдеры IPTV обновлены"
+msgstr " IPTV-провайдеров обновлено"
 
-#: update2.py:152
+#: update2.py:185
 #, python-format
 msgid "Updating Playlist %d of %d"
-msgstr "Обновление плейлиста %d z %d"
+msgstr "Обновление плейлиста %d из %d"
+
+#: updater.py:153
+msgid "New version"
+msgstr "Новая версия"
+
+#: updater.py:155
+msgid "is available"
+msgstr "доступна"
+
+#: updater.py:157
+msgid "Do you want to install it now? Your box will restart after install"
+msgstr "Установить сейчас? Ресивер перезагрузится после установки"
+
+#: updater.py:174
+msgid "The update installer could not be downloaded."
+msgstr "Не удалось загрузить установщик обновления."
+
+#: updater.py:190
+msgid "The update installer could not be saved."
+msgstr "Не удалось сохранить установщик обновления."
+
+#: updater.py:205
+msgid "Installing BouquetMakerXtream update"
+msgstr "Установка обновления BouquetMakerXtream"
+
+#: updater.py:222
+msgid "BouquetMakerXtream was updated successfully. Restart Enigma2 now?"
+msgstr "BouquetMakerXtream обновлён. Перезапустить Enigma2?"
+
+#~ msgid "No internet."
+#~ msgstr "Нет интернета."
 
 #~ msgid "Size: "
 #~ msgstr "Размер"

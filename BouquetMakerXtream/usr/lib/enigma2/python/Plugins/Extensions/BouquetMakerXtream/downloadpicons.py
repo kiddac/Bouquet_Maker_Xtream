@@ -42,7 +42,7 @@ class BmxDownloadPicons(Screen):
         with open(skin, "r") as f:
             self.skin = f.read()
 
-        self.setup_title = _("Downloadng Picons")
+        self.setup_title = _("Downloading Picons")
 
         self["action"] = Label(_("Making BouquetMakerXtream Picons"))
         self["info"] = Label("")

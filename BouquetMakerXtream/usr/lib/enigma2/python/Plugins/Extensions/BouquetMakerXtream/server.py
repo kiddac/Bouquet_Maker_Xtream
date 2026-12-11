@@ -24,7 +24,7 @@ from Screens.Screen import Screen
 
 # Local application/library-specific imports
 from . import _
-from .plugin import skin_directory, playlist_file, cfg, playlists_json
+from .plugin import skin_directory, cfg
 from .bmxStaticText import StaticText
 
 hdr = {
@@ -57,7 +57,7 @@ class BmxAddServer(ConfigListScreen, Screen):
 
         self["key_red"] = StaticText(_("Back"))
         self["key_green"] = StaticText(_("Save"))
-        self["information"] = StaticText(_("You can manually add playlist urls to /etc/enigma2/bouquetmakerxtream/playlists.txt file"))
+        self["information"] = StaticText(_("You can manually add playlist urls to the active playlist file") + ": " + cfg.playlist_file.value)
 
         self["VKeyIcon"] = Pixmap()
         self["VKeyIcon"].hide()
@@ -120,15 +120,15 @@ class BmxAddServer(ConfigListScreen, Screen):
         if self.playlist_type_cfg.value == "standard":
             self.list.append(getConfigListEntry(_("Short name or provider name:"), self.nameCfg))
             self.list.append(getConfigListEntry(_("Protocol:"), self.protocolCfg))
-            self.list.append(getConfigListEntry(_("Server URL: i.e. domain.xyz"), self.serverCfg))
-            self.list.append(getConfigListEntry(_("Port: (optional) i.e. 8080"), self.portCfg))
+            self.list.append(getConfigListEntry(_("Server URL: e.g. domain.xyz"), self.serverCfg))
+            self.list.append(getConfigListEntry(_("Port: (optional) e.g. 8080"), self.portCfg))
             self.list.append(getConfigListEntry(_("Username:"), self.usernameCfg))
             self.list.append(getConfigListEntry(_("Password:"), self.passwordCfg))
             self.list.append(getConfigListEntry(_("Output:"), self.outputCfg))
         else:
             self.list.append(getConfigListEntry(_("Short name or provider name:"), self.nameCfg))
             self.list.append(getConfigListEntry(_("Protocol:"), self.protocolCfg))
-            self.list.append(getConfigListEntry(_("External url: i.e pastebin.com/raw/blahblah"), self.urlCfg))
+            self.list.append(getConfigListEntry(_("External URL: e.g. pastebin.com/raw/blahblah"), self.urlCfg))
 
         self["config"].list = self.list
         self["config"].l.setList(self.list)
@@ -176,13 +176,13 @@ class BmxAddServer(ConfigListScreen, Screen):
         playlists_all = []
 
         # Check if the playlist file exists and is not empty
-        if os.path.exists(playlists_json) and os.path.getsize(playlists_json) > 0:
+        if os.path.exists(cfg.playlists_json.value) and os.path.getsize(cfg.playlists_json.value) > 0:
             try:
-                with open(playlists_json) as f:
+                with open(cfg.playlists_json.value) as f:
                     playlists_all = json.load(f)
             except Exception as e:
                 print("Error loading playlist JSON:", e)
-                os.remove(playlists_json)
+                os.remove(cfg.playlists_json.value)
 
         return playlists_all
 
@@ -234,11 +234,11 @@ class BmxAddServer(ConfigListScreen, Screen):
             self.session.open(MessageBox, _("Name already used. Please enter a unique name."), MessageBox.TYPE_ERROR, timeout=10)
             return
 
-        if not os.path.exists(playlist_file):
-            with open(playlist_file, "a") as f:
+        if not os.path.exists(cfg.playlist_file.value):
+            with open(cfg.playlist_file.value, "a") as f:
                 pass
 
-        with open(playlist_file, "a") as f:
+        with open(cfg.playlist_file.value, "a") as f:
             f.write("\n{}\n".format(playlistline))
         self.session.open(MessageBox, _("Playlist added successfully."), type=MessageBox.TYPE_INFO, timeout=5)
         self.close()

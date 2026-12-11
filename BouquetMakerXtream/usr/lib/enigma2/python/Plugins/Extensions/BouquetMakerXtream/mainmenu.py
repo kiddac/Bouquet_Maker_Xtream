@@ -7,7 +7,8 @@ from . import bouquetorder
 from . import globalfunctions as bmx
 from . import processfiles as pfiles
 from .bmxStaticText import StaticText
-from .plugin import cfg, common_path, dir_etc, playlists_json, pythonFull, skin_directory, version
+from .plugin import cfg, common_path, dir_etc, pythonFull, skin_directory, version
+from .playliststorage import load_playlist_stores, write_playlist_json
 
 from Components.ActionMap import ActionMap
 from Components.Sources.List import List
@@ -16,7 +17,6 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Tools.LoadPixmap import LoadPixmap
 from Components.config import configfile
-import json
 import os
 
 
@@ -124,23 +124,29 @@ class BmxMainMenu(Screen):
             self.onlineUpdater.close()
 
     def createSetup(self):
-        self.bouquets_exist = False
+        active_bouquets_exist = any(playlist["playlist_info"].get("bouquet") for playlist in self.playlists_all)
+        self.bouquets_exist = any(
+            playlist["playlist_info"].get("bouquet")
+            for path, playlists in load_playlist_stores(dir_etc, cfg.playlists_json.value)
+            for playlist in playlists
+        )
         self.list = []
 
-        if not self.playlists_all:
+        if not self.playlists_all and not self.bouquets_exist:
             self.list.append([2, _("Add Playlist")])
             self.list.append([3, _("Main Settings")])
             self.list.append([7, _("About")])
         else:
-            self.list.append([1, _("Playlists")])
-            self.bouquets_exist = any(playlist["playlist_info"].get("bouquet") for playlist in self.playlists_all)
+            if self.playlists_all:
+                self.list.append([1, _("Playlists")])
 
             if self.bouquets_exist:
                 self.list.append([3, _("Main Settings")])
                 self.list.append([4, _("Update Bouquets")])
                 self.list.append([5, _("Delete Bouquets")])
                 self.list.append([6, _("Delete All BMX Bouquets")])
-                self.list.append([8, _("Download Picons")])
+                if active_bouquets_exist:
+                    self.list.append([8, _("Download Picons")])
                 self.list.append([2, _("Add Playlist")])
                 self.list.append([7, _("About")])
             else:
@@ -187,16 +193,12 @@ class BmxMainMenu(Screen):
 
             bmx.purge("/etc/epgimport", "bouquetmakerxtream")
 
-            self.playlists_all = bmx.getPlaylistJson()
-
-            for playlist in self.playlists_all:
-                playlist["playlist_info"]["bouquet"] = False
-
-            # delete leftover empty dicts
-            self.playlists_all = [_f for _f in self.playlists_all if _f]
-
-            with open(playlists_json, "w") as f:
-                json.dump(self.playlists_all, f, indent=4)
+            # Deleting all generated bouquets must also clear inactive stores;
+            # otherwise the next automatic update would recreate them.
+            for path, playlists in load_playlist_stores(dir_etc, cfg.playlists_json.value):
+                for playlist in playlists:
+                    playlist["playlist_info"]["bouquet"] = False
+                write_playlist_json(path, playlists)
 
             bouquetorder.clean_bouquet_order(dir_etc, remove_all=True)
             bmx.refreshBouquets()
