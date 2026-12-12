@@ -5,7 +5,7 @@ from . import _
 from . import bouquet_globals as glob
 from . import globalfunctions as bmx
 from .bmxStaticText import StaticText
-from .plugin import cfg, epgimporter, skin_directory, debugs
+from .plugin import cfg, epgimporter, playlist_file, playlists_json, skin_directory, debugs
 
 import json
 import os
@@ -118,8 +118,8 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
         show_vod = glob.current_playlist["settings"]["show_vod"]
         show_series = glob.current_playlist["settings"]["show_series"]
         live_category_order = glob.current_playlist["settings"]["live_category_order"]
-        live_stream_order = glob.current_playlist["settings"].get("live_stream_order", "original")
-        live_combine_categories = glob.current_playlist["settings"].get("live_combine_categories", False)
+        live_stream_order = glob.current_playlist["settings"]["live_stream_order"]
+        # live_combine_categories = glob.current_playlist["settings"]["live_combine_categories"]
         vod_category_order = glob.current_playlist["settings"]["vod_category_order"]
         vod_stream_order = glob.current_playlist["settings"]["vod_stream_order"]
 
@@ -135,7 +135,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
 
         self.live_category_order_cfg = NoSave(ConfigSelection(default=live_category_order, choices=[("original", _("Original Order")), ("alphabetical", _("A-Z"))]))
         self.live_stream_order_cfg = NoSave(ConfigSelection(default=live_stream_order, choices=[("original", _("Original Order")), ("alphabetical", _("A-Z")), ("added", _("Newest"))]))
-        self.live_combine_categories_cfg = NoSave(ConfigYesNo(default=live_combine_categories))
+        # self.live_combine_categories_cfg = NoSave(ConfigYesNo(default=live_combine_categories))
         self.vod_category_order_cfg = NoSave(ConfigSelection(default=vod_category_order, choices=[("original", _("Original Order")), ("alphabetical", _("A-Z"))]))
         self.vod_stream_order_cfg = NoSave(ConfigSelection(default=vod_stream_order, choices=[("original", _("Original Order")), ("alphabetical", _("A-Z")), ("added", _("Newest"))]))
 
@@ -166,9 +166,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
             self.list.append(getConfigListEntry(_("Show LIVE category if available:"), self.show_live_cfg))
             if self.show_live_cfg.value:
                 self.list.append(getConfigListEntry(_("Stream Type LIVE:"), self.live_type_cfg))
-
-            if self.show_live_cfg.value:
-                self.list.append(getConfigListEntry(_("Combine selected LIVE categories into ALL bouquet:"), self.live_combine_categories_cfg))
+                # self.list.append(getConfigListEntry(_("Combine selected LIVE categories into ALL bouquet:"), self.live_combine_categories_cfg))
                 self.list.append(getConfigListEntry(_("LIVE category bouquet order"), self.live_category_order_cfg))
                 self.list.append(getConfigListEntry(_("LIVE stream bouquet order"), self.live_stream_order_cfg))
 
@@ -270,6 +268,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
 
             # Check if the name already exists
             self.full_url = glob.current_playlist["playlist_info"]["full_url"]
+            self.original_full_url = self.full_url
 
             if self.playlists_all:
                 if any(playlists["playlist_info"]["name"] == iptvname and playlists["playlist_info"]["full_url"] != self.full_url for playlists in self.playlists_all):
@@ -309,7 +308,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
             vod_category_order = self.vod_category_order_cfg.value
             live_stream_order = self.live_stream_order_cfg.value
             vod_stream_order = self.vod_stream_order_cfg.value
-            live_combine_categories = self.live_combine_categories_cfg.value
+            # live_combine_categories = self.live_combine_categories_cfg.value
             prefix_name = self.prefix_name_cfg.value
 
             glob.current_playlist["playlist_info"]["name"] = iptvname
@@ -320,7 +319,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
             glob.current_playlist["settings"]["live_type"] = live_type
             glob.current_playlist["settings"]["vod_type"] = vod_type
             glob.current_playlist["settings"]["live_category_order"] = live_category_order
-            glob.current_playlist["settings"]["live_combine_categories"] = live_combine_categories
+            # glob.current_playlist["settings"]["live_combine_categories"] = live_combine_categories
             glob.current_playlist["settings"]["vod_category_order"] = vod_category_order
             glob.current_playlist["settings"]["live_stream_order"] = live_stream_order
             glob.current_playlist["settings"]["vod_stream_order"] = vod_stream_order
@@ -330,6 +329,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
                 output = self.output_cfg.value
                 if output == "m3u8" and live_type == "1":
                     live_type = "4097"
+                    glob.current_playlist["settings"]["live_type"] = live_type
                 epg_offset = int(self.epg_offset_cfg.value)
                 epg_alternative = self.epg_alternative_cfg.value
                 epg_alternative_url = self.epg_alternative_url_cfg.value
@@ -347,14 +347,16 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
 
                 if epg_alternative and epg_alternative_url:
                     glob.current_playlist["playlist_info"]["xmltv_api"] = epg_alternative_url
+                else:
+                    glob.current_playlist["playlist_info"]["xmltv_api"] = "%s/xmltv.php?username=%s&password=%s" % (host, username, password)
 
             if glob.current_playlist["playlist_info"]["playlist_type"] != "local":
                 # Update playlists.txt file
-                if not os.path.isfile(cfg.playlist_file.value):
-                    with open(cfg.playlist_file.value, "w+") as f:
+                if not os.path.isfile(playlist_file):
+                    with open(playlist_file, "w+") as f:
                         f.close()
 
-                with open(cfg.playlist_file.value, "r+") as f:
+                with open(playlist_file, "r+") as f:
                     lines = f.readlines()
                     f.seek(0)
                     f.truncate()
@@ -393,8 +395,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
 
         if self.playlists_all:
             for idx, playlists in enumerate(self.playlists_all):
-                if playlists["playlist_info"]["full_url"] == self.full_url:
-
+                if playlists["playlist_info"]["full_url"] == self.original_full_url:
                     self.playlists_all[idx]["playlist_info"]["name"] = glob.current_playlist["playlist_info"]["name"]
                     self.playlists_all[idx]["settings"]["prefix_name"] = glob.current_playlist["settings"]["prefix_name"]
                     self.playlists_all[idx]["settings"]["show_live"] = glob.current_playlist["settings"]["show_live"]
@@ -404,7 +405,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
                     self.playlists_all[idx]["settings"]["vod_type"] = glob.current_playlist["settings"]["vod_type"]
                     self.playlists_all[idx]["settings"]["live_category_order"] = glob.current_playlist["settings"]["live_category_order"]
                     self.playlists_all[idx]["settings"]["live_combine_categories"] = glob.current_playlist["settings"]["live_combine_categories"]
-                    self.playlists_all[idx]["settings"]["vod_category_order"] = glob.current_playlist["settings"]["vod_category_order"]
+                    # self.playlists_all[idx]["settings"]["vod_category_order"] = glob.current_playlist["settings"]["vod_category_order"]
                     self.playlists_all[idx]["settings"]["live_stream_order"] = glob.current_playlist["settings"]["live_stream_order"]
                     self.playlists_all[idx]["settings"]["vod_stream_order"] = glob.current_playlist["settings"]["vod_stream_order"]
 
@@ -424,7 +425,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
         if debugs:
             print("*** writeJsonFile ***")
 
-        with open(cfg.playlists_json.value, "w") as f:
+        with open(playlists_json, "w") as f:
             json.dump(self.playlists_all, f, indent=4)
         self.clearCaches()
 

@@ -6,14 +6,15 @@ from . import bouquet_globals as glob
 from . import bouquetorder
 from . import globalfunctions as bmx
 from .bmxStaticText import StaticText
-from .plugin import cfg, common_path, dir_etc, epgimporter, skin_directory, version
-from .playliststorage import load_playlist_stores, write_playlist_json
+from .plugin import cfg, common_path, dir_etc, epgimporter, playlists_json, skin_directory, version
+# from .playliststorage import load_playlist_stores, write_playlist_json
 
 from Components.ActionMap import ActionMap
 from Components.Sources.List import List
 from Screens.Screen import Screen
 from Tools.LoadPixmap import LoadPixmap
 
+import json
 import os
 
 
@@ -38,7 +39,8 @@ class BmxDeleteBouquets(Screen):
         self["key_info"] = StaticText("")
         self["version"] = StaticText("")
 
-        self.loadPlaylistStores()
+        self.playlists_all = bmx.getPlaylistJson()
+        # self.loadPlaylistStores()
 
         self.onLayoutFinish.append(self.__layoutFinished)
 
@@ -66,15 +68,21 @@ class BmxDeleteBouquets(Screen):
             pixmap = LoadPixmap(cached=True, path=os.path.join(common_path, "lock_off.png"))
         return (pixmap, str(name), index, selected)
 
+    """
     def loadPlaylistStores(self):
         self.playlist_stores = load_playlist_stores(dir_etc, cfg.playlists_json.value)
         self.playlists_all = [playlist for path, playlists in self.playlist_stores
                               for playlist in playlists]
+                              """
 
     def getStartList(self):
-        self.start_list = []
-        seen = set()
+        # self.start_list = []
+        # seen = set()
         for playlist in self.playlists_all:
+            if playlist["playlist_info"]["bouquet"]:
+                self.start_list.append([str(playlist["playlist_info"]["name"]), playlist["playlist_info"]["index"], False])
+
+            """
             if playlist["playlist_info"].get("bouquet"):
                 name = str(playlist["playlist_info"]["name"])
                 safe_name = bmx.safeName(name)
@@ -83,6 +91,7 @@ class BmxDeleteBouquets(Screen):
                 if safe_name not in seen:
                     seen.add(safe_name)
                     self.start_list.append([name, len(self.start_list), False])
+                    """
 
         self.draw_list = [self.buildListEntry(x[0], x[1], x[2]) for x in self.start_list]
         self["list"].setList(self.draw_list)
@@ -178,6 +187,17 @@ class BmxDeleteBouquets(Screen):
         self.close()
 
     def deleteBouquetFile(self, bouquet_name):
+        for playlist in self.playlists_all:
+            if playlist["playlist_info"]["name"] == bouquet_name:
+                playlist["playlist_info"]["bouquet"] = False
+
+        # delete leftover empty dicts
+        self.playlists_all = [_f for _f in self.playlists_all if _f]
+
+        with open(playlists_json, "w") as f:
+            json.dump(self.playlists_all, f, indent=4)
+
+        """
         safe_name = bmx.safeName(bouquet_name)
         for path, playlists in self.playlist_stores:
             changed = False
@@ -190,3 +210,4 @@ class BmxDeleteBouquets(Screen):
                 # Clear every owner of the deleted provider so an inactive
                 # playlist cannot recreate it on the next automatic update.
                 write_playlist_json(path, playlists)
+                """

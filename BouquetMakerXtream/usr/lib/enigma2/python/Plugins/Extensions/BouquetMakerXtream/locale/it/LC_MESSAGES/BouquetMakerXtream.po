@@ -3,8 +3,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: BouquetMakerXtream v1.18\n"
-"POT-Creation-Date: 2026-12-11 14:49+0000\n"
-"PO-Revision-Date: 2026-12-11 14:49+0000\n"
+"POT-Creation-Date: 2026-12-12 16:51+0000\n"
+"PO-Revision-Date: 2026-12-12 16:51+0000\n"
 "Last-Translator: Dario Croci <spaeleus@croci.org>\n"
 "Language-Team: Dario Croci <spaeleus@croci.org>\n"
 "Language: it_IT\n"
@@ -16,16 +16,16 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/about.py:24
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:138
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:151
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:155
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:142
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:165
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:169
 msgid "About"
 msgstr "Info"
 
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/about.py:32
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:52
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/choosecategories.py:55
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:44
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:45
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/piconsettings.py:44
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/playlists.py:58
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/server.py:58
@@ -34,7 +34,7 @@ msgid "Back"
 msgstr "Indietro"
 
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/about.py:33
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:45
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:46
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/piconsettings.py:45
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/playlists.py:59
 msgid "OK"
@@ -143,70 +143,66 @@ msgstr "Mostra categoria LIVE se disponibile:"
 msgid "Stream Type LIVE:"
 msgstr "Tipo stream LIVE:"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:171
-msgid "Combine selected LIVE categories into ALL bouquet:"
-msgstr "Unisci categorie LIVE scelte nel bouquet TUTTI:"
-
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:172
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:170
 msgid "LIVE category bouquet order"
 msgstr "Ordine bouquet categorie LIVE"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:173
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:171
 msgid "LIVE stream bouquet order"
 msgstr "Ordine bouquet stream LIVE"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:176
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:174
 msgid "Show VOD category if available:"
 msgstr "Mostra categoria VOD se disponibile:"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:179
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:177
 msgid "Show SERIES category if available:"
 msgstr "Mostra categoria SERIE se disponibile:"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:183
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:181
 msgid "Stream Type VOD/SERIES:"
 msgstr "Tipo stream VOD/SERIE:"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:184
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:182
 msgid "VOD/SERIES category bouquet order"
 msgstr "Ordine bouquet categorie VOD/SERIE"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:185
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:183
 msgid "VOD/SERIES streams bouquet order"
 msgstr "Ordine stream bouquet VOD/SERIE"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:188
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:186
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/server.py:127
 msgid "Output:"
 msgstr "Output:"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:191
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:189
 msgid "Max EPG days to download: (Use Default if EPG events are 0)"
 msgstr "Max giorni EPG: (Default se gli eventi EPG sono 0)"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:192
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:190
 msgid "EPG offset:"
 msgstr "Offset EPG:"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:193
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:191
 msgid "Use alternative EPG url:"
 msgstr "Usa URL EPG alternativo:"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:195
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:193
 msgid "Alternative EPG url:"
 msgstr "URL EPG alternativo:"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:260
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:258
 msgid "No bouquets selected."
 msgstr "Nessun bouquet selezionato."
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:268
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:266
 msgid ""
 "Bouquet name cannot be blank. Please enter a unique bouquet name. Minimum 3 "
 "characters."
 msgstr "Nome bouquet obbligatorio e univoco. Minimo 3 caratteri."
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:276
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/bouquetsettings.py:275
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/server.py:234
 msgid "Name already used. Please enter a unique name."
 msgstr "Nome già usato. Inserire un nome univoco."
@@ -222,70 +218,78 @@ msgid "Building Bouquets..."
 msgstr "Creazione bouquet..."
 
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:230
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:253
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:262
 msgid "Downloading live data..."
 msgstr "Download dati LIVE..."
 
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:234
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:695
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:255
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:748
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:264
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:694
 msgid "Downloading VOD data..."
 msgstr "Download dati VOD..."
 
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:238
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:697
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:851
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:257
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:750
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:904
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:266
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:696
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:850
 msgid "Downloading series data..."
 msgstr "Download dati serie..."
 
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:242
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:261
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:270
 msgid "Downloading external playlist..."
 msgstr "Download playlist esterna..."
 
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:246
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:265
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:274
 msgid "Loading local playlist..."
 msgstr "Caricamento playlist locale..."
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:294
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:321
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:296
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:330
 msgid "Processing live data..."
 msgstr "Elaborazione dati LIVE..."
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:334
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:363
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:336
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:372
 msgid "Processing VOD data..."
 msgstr "Elaborazione dati VOD..."
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:372
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:402
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:374
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:411
 msgid "Downloading series get.php file..."
 msgstr "Download file get.php serie..."
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:386
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:416
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:388
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:425
 msgid "Processing external data..."
 msgstr "Elaborazione dati esterni..."
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:410
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:440
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:412
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:449
 msgid "Processing local data..."
 msgstr "Elaborazione dati locali..."
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:706
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:759
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:705
 msgid "Process VOD data..."
 msgstr "Elaborazione dati VOD..."
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:708
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:857
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:928
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:938
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:761
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:910
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:981
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:991
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:707
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:856
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:976
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:986
 msgid "Processing series data..."
 msgstr "Elaborazione dati serie..."
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:1424
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:1477
 msgid ""
 "Failed to download series get.php file.\n"
 "\n"
@@ -293,7 +297,7 @@ msgstr ""
 "Download file get.php serie fallito.\n"
 "\n"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:1426
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/buildbouquets.py:1479
 msgid " IPTV Bouquets Created"
 msgstr " Bouquet IPTV creati"
 
@@ -315,7 +319,7 @@ msgid "Channel"
 msgstr "Canale"
 
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/choosecategories.py:57
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/deletebouquets.py:36
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/deletebouquets.py:37
 msgid "Invert"
 msgstr "Inverti"
 
@@ -367,22 +371,22 @@ msgstr "Scegli categorie VOD"
 msgid "Choose Series Categories"
 msgstr "Scegli categorie serie"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/deletebouquets.py:28
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:146
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/deletebouquets.py:29
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:155
 msgid "Delete Bouquets"
 msgstr "Elimina bouquet"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/deletebouquets.py:34
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/deletebouquets.py:35
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/picons.py:37
 msgid "Cancel"
 msgstr "Annulla"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/deletebouquets.py:35
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/deletebouquets.py:36
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/playlists.py:60
 msgid "Delete"
 msgstr "Elimina"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/deletebouquets.py:37
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/deletebouquets.py:38
 msgid "Clear All"
 msgstr "Deseleziona tutto"
 
@@ -468,46 +472,46 @@ msgstr "Elenco dei picon non riusciti in"
 msgid "Picon Error"
 msgstr "Errore picon"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:43
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:44
 msgid "Main Menu"
 msgstr "Menu principale"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:69
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:70
 msgid "Playlists.txt location is invalid and has been reset."
 msgstr "Percorso Playlists.txt non valido: resettato."
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:136
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:150
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:154
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:140
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:164
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:168
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/server.py:50
 msgid "Add Playlist"
 msgstr "Aggiungi playlist"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:137
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:144
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:141
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:153
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:167
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/settings.py:80
 msgid "Main Settings"
 msgstr "Impostazioni generali"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:141
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:144
 msgid "Playlists"
 msgstr "Playlist"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:145
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:154
 msgid "Update Bouquets"
 msgstr "Aggiorna bouquet"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:147
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:156
 msgid "Delete All BMX Bouquets"
 msgstr "Elimina tutti i bouquet BMX"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:149
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:157
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/picons.py:31
 msgid "Download Picons"
 msgstr "Scarica picon"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:182
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/mainmenu.py:196
 msgid "Delete all BMX created bouquets?"
 msgstr "Eliminare tutti i bouquet BMX?"
 
@@ -660,100 +664,100 @@ msgstr "Info utente solo per linee Xtream/XUI One"
 msgid "Url is invalid or playlist/user no longer authorised!"
 msgstr "URL non valido o playlist/utente non più autorizzati!"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:151
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:150
 msgid "XPicons - 220x132 Pixel"
 msgstr "XPicons - 220x132 pixel"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:152
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:151
 msgid "ZZZPicons - 400x240 Pixel"
 msgstr "ZZZPicons - 400x240 pixel"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:179
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:178
 msgid "Bottom"
 msgstr "In basso"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:179
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:178
 msgid "Top"
 msgstr "In alto"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:181
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:180
 msgid "24 Bit"
 msgstr "24 Bit"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:181
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:180
 msgid "8 Bit"
 msgstr "8 Bit"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:182
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:181
 msgid "Service Reference Picons"
 msgstr "Picon Service Reference"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:182
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:181
 msgid "Service Name Picons"
 msgstr "Picon Service Name"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:187
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:186
 msgid "100KB"
 msgstr "100KB"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:187
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:186
 msgid "200KB"
 msgstr "200KB"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:187
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:186
 msgid "300KB"
 msgstr "300KB"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:187
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:186
 msgid "400KB"
 msgstr "400KB"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:187
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:186
 msgid "500KB"
 msgstr "500KB"
 
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:186
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:187
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:188
 msgid "No limit"
 msgstr "Nessun limite"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:188
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:187
 msgid "480px"
 msgstr "480px"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:188
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:187
 msgid "728px"
 msgstr "728px"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:188
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:187
 msgid "1000px"
 msgstr "1000px"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:188
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:187
 msgid "1280px"
 msgstr "1280px"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:188
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:187
 msgid "1920px"
 msgstr "1920px"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:205
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:204
 msgid "import after wake up"
 msgstr "Importa al risveglio"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:206
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:205
 msgid "skip the import"
 msgstr "Salta importazione"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:331
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:276
 msgid "Bouquet Maker Xtream"
 msgstr "Bouquet Maker Xtream"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:619
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:564
 msgid "IPTV Bouquets Creator by KiddaC"
 msgstr "Creatore bouquet IPTV di KiddaC"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:620
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/plugin.py:565
 msgid "BouquetMakerXtream"
 msgstr "BouquetMakerXtream"
 
@@ -763,8 +767,10 @@ msgid "Save"
 msgstr "Salva"
 
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/server.py:60
-msgid "You can manually add playlist urls to the active playlist file"
-msgstr "Puoi aggiungere URL playlist al file playlist attivo"
+msgid ""
+"You can manually add playlist urls to /etc/enigma2/bouquetmakerxtream/"
+"playlists.txt file"
+msgstr ""
 
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/server.py:105
 msgid "Xtream codes / XUI ONE (get.php)"
@@ -977,11 +983,11 @@ msgstr "Raggruppa bouquet in una cartella propria"
 msgid "Prompt if plugin update available"
 msgstr "Avvisa se disponibile un aggiornamento"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:136
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:143
 msgid " Providers IPTV Updated"
 msgstr " Provider IPTV aggiornati"
 
-#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:185
+#: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/update2.py:192
 #, python-format
 msgid "Updating Playlist %d of %d"
 msgstr "Aggiornamento playlist %d di %d"
@@ -1013,6 +1019,9 @@ msgstr "Installazione aggiornamento BouquetMakerXtream"
 #: lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream/updater.py:222
 msgid "BouquetMakerXtream was updated successfully. Restart Enigma2 now?"
 msgstr "BouquetMakerXtream aggiornato. Riavviare Enigma2 ora?"
+
+#~ msgid "Combine selected LIVE categories into ALL bouquet:"
+#~ msgstr "Unisci categorie LIVE scelte nel bouquet TUTTI:"
 
 #~ msgid ""
 #~ "Your provider does not have the 'simple' API call\n"

@@ -12,7 +12,7 @@ except ImportError:
     from urlparse import urlparse, parse_qs
 
 # Local application/library-specific imports
-from .plugin import cfg, debugs
+from .plugin import cfg, playlist_file, playlists_json, debugs
 
 
 def processFiles():
@@ -20,13 +20,13 @@ def processFiles():
         print("*** processFiles ***")
 
     # Check if playlists.txt file exists in specified location
-    if not os.path.isfile(cfg.playlist_file.value):
-        with open(cfg.playlist_file.value, "a"):
+    if not os.path.isfile(playlist_file):
+        with open(playlist_file, "a"):
             pass
 
     # Check if x-playlists.json file exists in specified location
-    if not os.path.isfile(cfg.playlists_json.value):
-        with open(cfg.playlists_json.value, "a"):
+    if not os.path.isfile(playlists_json):
+        with open(playlists_json, "a"):
             pass
 
     playlists_all = []
@@ -35,7 +35,6 @@ def processFiles():
     show_vod = False
     show_series = False
     live_category_order = "original"
-    live_combine_categories = False
     live_stream_order = "original"
     vod_category_order = "original"
     vod_stream_order = "original"
@@ -44,23 +43,23 @@ def processFiles():
     epg_alternative_url = ""
     next_days = "0"
 
-    if os.path.isfile(cfg.playlists_json.value):
-        with open(cfg.playlists_json.value, "r") as f:
+    if os.path.isfile(playlists_json):
+        with open(playlists_json, "r") as f:
             try:
                 playlists_all = json.load(f)
             except ValueError:
-                os.remove(cfg.playlists_json.value)
+                os.remove(playlists_json)
                 playlists_all = []
     else:
-        with open(cfg.playlists_json.value, "w") as f:
+        with open(playlists_json, "w") as f:
             playlists_all = []
             json.dump(playlists_all, f, indent=4)
 
     # Check playlist.txt entries are valid
-    with open(cfg.playlist_file.value, "r+") as f:
+    with open(playlist_file, "r+") as f:
         lines = f.readlines()
 
-    with open(cfg.playlist_file.value, "w") as f:
+    with open(playlist_file, "w") as f:
         for line in lines:
             line = re.sub(" +", " ", line)
             line = line.strip(" ")
@@ -222,9 +221,6 @@ def processFiles():
                                 if "live_category_order" not in playlist["settings"]:
                                     playlist["settings"]["live_category_order"] = live_category_order
 
-                                if "live_combine_categories" not in playlist["settings"]:
-                                    playlist["settings"]["live_combine_categories"] = live_combine_categories
-
                                 if "live_stream_order" not in playlist["settings"]:
                                     playlist["settings"]["live_stream_order"] = live_stream_order
 
@@ -286,7 +282,6 @@ def processFiles():
                                 ("live_type", live_type),
                                 ("vod_type", vod_type),
                                 ("live_category_order", live_category_order),
-                                ("live_combine_categories", live_combine_categories),
                                 ("live_stream_order", live_stream_order),
                                 ("vod_category_order", vod_category_order),
                                 ("vod_stream_order", vod_stream_order),
@@ -364,7 +359,6 @@ def processFiles():
                                 ("live_type", live_type),
                                 ("vod_type", vod_type),
                                 ("live_category_order", live_category_order),
-                                ("live_combine_categories", live_combine_categories),
                                 ("live_stream_order", live_stream_order),
                                 ("vod_category_order", vod_category_order),
                                 ("vod_stream_order", vod_stream_order)
@@ -413,9 +407,6 @@ def processFiles():
     filename = ""
 
     for filename in os.listdir(cfg.local_location.value):
-        # Do not rename selectable text files or their per-file JSON caches.
-        if not filename.endswith((".m3u", ".m3u8")):
-            continue
         safe_name = re.sub(r'[\'\<\>\:\"\/\\\|\?\*\(\)\[\]]', "_", str(filename))
         safe_name = re.sub(r" ", "_", safe_name)
         safe_name = re.sub(r"_+", "_", safe_name)
@@ -432,9 +423,6 @@ def processFiles():
 
                         if "live_category_order" not in playlist["settings"]:
                             playlist["settings"]["live_category_order"] = live_category_order
-
-                        if "live_combine_categories" not in playlist["settings"]:
-                            playlist["settings"]["live_combine_categories"] = live_combine_categories
 
                         if "live_stream_order" not in playlist["settings"]:
                             playlist["settings"]["live_stream_order"] = live_stream_order
@@ -471,7 +459,6 @@ def processFiles():
                         ("live_type", live_type),
                         ("vod_type", vod_type),
                         ("live_category_order", live_category_order),
-                        ("live_combine_categories", live_combine_categories),
                         ("live_stream_order", live_stream_order),
                         ("vod_category_order", vod_category_order),
                         ("vod_stream_order", vod_stream_order)
@@ -494,7 +481,7 @@ def processFiles():
                 index += 1
 
     # Write new x-playlists.json file
-    with open(cfg.playlists_json.value, "w") as f:
+    with open(playlists_json, "w") as f:
         json.dump(playlists_all, f, indent=4)
 
     return playlists_all

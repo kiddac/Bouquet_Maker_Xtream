@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-11 14:45+0000\n"
-"PO-Revision-Date: 2026-12-11 14:45+0000\n"
+"POT-Creation-Date: 2026-12-12 16:50+0000\n"
+"PO-Revision-Date: 2026-12-12 16:50+0000\n"
 "Last-Translator: Sólyom Balázs <balazs@solyom.online>\n"
 "Language-Team: \n"
 "Language: hu\n"
@@ -13,16 +13,16 @@ msgstr ""
 "X-Poedit-Basepath: ../../..\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: about.py:24 mainmenu.py:138 mainmenu.py:151 mainmenu.py:155
+#: about.py:24 mainmenu.py:142 mainmenu.py:165 mainmenu.py:169
 msgid "About"
 msgstr "Névjegy"
 
-#: about.py:32 bouquetsettings.py:52 choosecategories.py:55 mainmenu.py:44
+#: about.py:32 bouquetsettings.py:52 choosecategories.py:55 mainmenu.py:45
 #: piconsettings.py:44 playlists.py:58 server.py:58 settings.py:87
 msgid "Back"
 msgstr "Vissza"
 
-#: about.py:33 mainmenu.py:45 piconsettings.py:45 playlists.py:59
+#: about.py:33 mainmenu.py:46 piconsettings.py:45 playlists.py:59
 msgid "OK"
 msgstr "OK"
 
@@ -120,69 +120,65 @@ msgstr "LIVE kategória, ha elérhető:"
 msgid "Stream Type LIVE:"
 msgstr "LIVE streamtípus:"
 
-#: bouquetsettings.py:171
-msgid "Combine selected LIVE categories into ALL bouquet:"
-msgstr "Kijelölt LIVE kategóriák egy közös bouquetbe:"
-
-#: bouquetsettings.py:172
+#: bouquetsettings.py:170
 msgid "LIVE category bouquet order"
 msgstr "LIVE kategóriák sorrendje"
 
-#: bouquetsettings.py:173
+#: bouquetsettings.py:171
 msgid "LIVE stream bouquet order"
 msgstr "LIVE streamek sorrendje"
 
-#: bouquetsettings.py:176
+#: bouquetsettings.py:174
 msgid "Show VOD category if available:"
 msgstr "VOD kategória, ha elérhető:"
 
-#: bouquetsettings.py:179
+#: bouquetsettings.py:177
 msgid "Show SERIES category if available:"
 msgstr "SERIES kategória, ha elérhető:"
 
-#: bouquetsettings.py:183
+#: bouquetsettings.py:181
 msgid "Stream Type VOD/SERIES:"
 msgstr "VOD/SERIES streamtípus:"
 
-#: bouquetsettings.py:184
+#: bouquetsettings.py:182
 msgid "VOD/SERIES category bouquet order"
 msgstr "VOD/SERIES kategóriák sorrendje"
 
-#: bouquetsettings.py:185
+#: bouquetsettings.py:183
 msgid "VOD/SERIES streams bouquet order"
 msgstr "VOD/SERIES streamek sorrendje"
 
-#: bouquetsettings.py:188 server.py:127
+#: bouquetsettings.py:186 server.py:127
 msgid "Output:"
 msgstr "Formátum:"
 
-#: bouquetsettings.py:191
+#: bouquetsettings.py:189
 msgid "Max EPG days to download: (Use Default if EPG events are 0)"
 msgstr "Max. EPG-napok (0 eseménynél alapérték)"
 
-#: bouquetsettings.py:192
+#: bouquetsettings.py:190
 msgid "EPG offset:"
 msgstr "EPG-eltolás:"
 
-#: bouquetsettings.py:193
+#: bouquetsettings.py:191
 msgid "Use alternative EPG url:"
 msgstr "Alternatív EPG URL használata:"
 
-#: bouquetsettings.py:195
+#: bouquetsettings.py:193
 msgid "Alternative EPG url:"
 msgstr "Alternatív EPG URL:"
 
-#: bouquetsettings.py:260
+#: bouquetsettings.py:258
 msgid "No bouquets selected."
 msgstr "Nincs bouquet kiválasztva."
 
-#: bouquetsettings.py:268
+#: bouquetsettings.py:266
 msgid ""
 "Bouquet name cannot be blank. Please enter a unique bouquet name. Minimum 3 "
 "characters."
 msgstr "A bouquet neve nem lehet üres. Egyedi név szükséges, min. 3 karakter."
 
-#: bouquetsettings.py:276 server.py:234
+#: bouquetsettings.py:275 server.py:234
 msgid "Name already used. Please enter a unique name."
 msgstr "A név már foglalt. Adjon meg másik nevet."
 
@@ -194,57 +190,58 @@ msgstr "Bouquetek létrehozása"
 msgid "Building Bouquets..."
 msgstr "Bouquetek létrehozása..."
 
-#: buildbouquets.py:230 update2.py:253
+#: buildbouquets.py:230 update2.py:262
 msgid "Downloading live data..."
 msgstr "LIVE adatok letöltése..."
 
-#: buildbouquets.py:234 buildbouquets.py:695 update2.py:255
+#: buildbouquets.py:234 buildbouquets.py:748 update2.py:264 update2.py:694
 msgid "Downloading VOD data..."
 msgstr "VOD adatok letöltése..."
 
-#: buildbouquets.py:238 buildbouquets.py:697 buildbouquets.py:851
-#: update2.py:257
+#: buildbouquets.py:238 buildbouquets.py:750 buildbouquets.py:904
+#: update2.py:266 update2.py:696 update2.py:850
 msgid "Downloading series data..."
 msgstr "Sorozatadatok letöltése..."
 
-#: buildbouquets.py:242 update2.py:261
+#: buildbouquets.py:242 update2.py:270
 msgid "Downloading external playlist..."
 msgstr "Külső playlist letöltése..."
 
-#: buildbouquets.py:246 update2.py:265
+#: buildbouquets.py:246 update2.py:274
 msgid "Loading local playlist..."
 msgstr "Helyi playlist betöltése..."
 
-#: buildbouquets.py:294 update2.py:321
+#: buildbouquets.py:296 update2.py:330
 msgid "Processing live data..."
 msgstr "LIVE adatok feldolgozása..."
 
-#: buildbouquets.py:334 update2.py:363
+#: buildbouquets.py:336 update2.py:372
 msgid "Processing VOD data..."
 msgstr "VOD adatok feldolgozása..."
 
-#: buildbouquets.py:372 update2.py:402
+#: buildbouquets.py:374 update2.py:411
 msgid "Downloading series get.php file..."
 msgstr "Sorozatok get.php letöltése..."
 
-#: buildbouquets.py:386 update2.py:416
+#: buildbouquets.py:388 update2.py:425
 msgid "Processing external data..."
 msgstr "Külső adatok feldolgozása..."
 
-#: buildbouquets.py:410 update2.py:440
+#: buildbouquets.py:412 update2.py:449
 msgid "Processing local data..."
 msgstr "Helyi adatok feldolgozása..."
 
-#: buildbouquets.py:706
+#: buildbouquets.py:759 update2.py:705
 msgid "Process VOD data..."
 msgstr "VOD adatok feldolgozása..."
 
-#: buildbouquets.py:708 buildbouquets.py:857 buildbouquets.py:928
-#: buildbouquets.py:938
+#: buildbouquets.py:761 buildbouquets.py:910 buildbouquets.py:981
+#: buildbouquets.py:991 update2.py:707 update2.py:856 update2.py:976
+#: update2.py:986
 msgid "Processing series data..."
 msgstr "Sorozatadatok feldolgozása..."
 
-#: buildbouquets.py:1424
+#: buildbouquets.py:1477
 msgid ""
 "Failed to download series get.php file.\n"
 "\n"
@@ -252,7 +249,7 @@ msgstr ""
 "A sorozatok get.php letöltése sikertelen.\n"
 "\n"
 
-#: buildbouquets.py:1426
+#: buildbouquets.py:1479
 msgid " IPTV Bouquets Created"
 msgstr " IPTV bouquet készült"
 
@@ -273,7 +270,7 @@ msgstr "Kategória"
 msgid "Channel"
 msgstr "Csatorna"
 
-#: choosecategories.py:57 deletebouquets.py:36
+#: choosecategories.py:57 deletebouquets.py:37
 msgid "Invert"
 msgstr "Kijelölés megfordítása"
 
@@ -310,19 +307,19 @@ msgstr "VOD kategóriák választása"
 msgid "Choose Series Categories"
 msgstr "Sorozatkategóriák választása"
 
-#: deletebouquets.py:28 mainmenu.py:146
+#: deletebouquets.py:29 mainmenu.py:155
 msgid "Delete Bouquets"
 msgstr "Bouquetek törlése"
 
-#: deletebouquets.py:34 picons.py:37
+#: deletebouquets.py:35 picons.py:37
 msgid "Cancel"
 msgstr "Mégse"
 
-#: deletebouquets.py:35 playlists.py:60
+#: deletebouquets.py:36 playlists.py:60
 msgid "Delete"
 msgstr "Törlés"
 
-#: deletebouquets.py:37
+#: deletebouquets.py:38
 msgid "Clear All"
 msgstr "Összes törlése"
 
@@ -408,39 +405,39 @@ msgstr "A sikertelen pikonok listája itt található:"
 msgid "Picon Error"
 msgstr "Pikonhiba"
 
-#: mainmenu.py:43
+#: mainmenu.py:44
 msgid "Main Menu"
 msgstr "Főmenü"
 
-#: mainmenu.py:69
+#: mainmenu.py:70
 msgid "Playlists.txt location is invalid and has been reset."
 msgstr "A playlists.txt útvonala érvénytelen, visszaállítva."
 
-#: mainmenu.py:136 mainmenu.py:150 mainmenu.py:154 server.py:50
+#: mainmenu.py:140 mainmenu.py:164 mainmenu.py:168 server.py:50
 msgid "Add Playlist"
 msgstr "Playlist hozzáadása"
 
-#: mainmenu.py:137 mainmenu.py:144 mainmenu.py:153 settings.py:80
+#: mainmenu.py:141 mainmenu.py:153 mainmenu.py:167 settings.py:80
 msgid "Main Settings"
 msgstr "Alapbeállítások"
 
-#: mainmenu.py:141
+#: mainmenu.py:144
 msgid "Playlists"
 msgstr "Playlistek"
 
-#: mainmenu.py:145
+#: mainmenu.py:154
 msgid "Update Bouquets"
 msgstr "Bouquetek frissítése"
 
-#: mainmenu.py:147
+#: mainmenu.py:156
 msgid "Delete All BMX Bouquets"
 msgstr "Minden BMX bouquet törlése"
 
-#: mainmenu.py:149 picons.py:31
+#: mainmenu.py:157 picons.py:31
 msgid "Download Picons"
 msgstr "Pikonok letöltése"
 
-#: mainmenu.py:182
+#: mainmenu.py:196
 msgid "Delete all BMX created bouquets?"
 msgstr "Törli az összes BMX bouquetet?"
 
@@ -577,99 +574,99 @@ msgstr "Felhasználói infó csak Xtream/XUI One esetén érhető el"
 msgid "Url is invalid or playlist/user no longer authorised!"
 msgstr "Érvénytelen URL vagy már nincs jogosultság a playlisthez!"
 
-#: plugin.py:151
+#: plugin.py:150
 msgid "XPicons - 220x132 Pixel"
 msgstr "XPiconok - 220x132 képpont"
 
-#: plugin.py:152
+#: plugin.py:151
 msgid "ZZZPicons - 400x240 Pixel"
 msgstr "ZZZPiconok - 400x240 képpont"
 
-#: plugin.py:179
+#: plugin.py:178
 msgid "Bottom"
 msgstr "Lent"
 
-#: plugin.py:179
+#: plugin.py:178
 msgid "Top"
 msgstr "Fent"
 
-#: plugin.py:181
+#: plugin.py:180
 msgid "24 Bit"
 msgstr "24 bites"
 
-#: plugin.py:181
+#: plugin.py:180
 msgid "8 Bit"
 msgstr "8 bites"
 
-#: plugin.py:182
+#: plugin.py:181
 msgid "Service Reference Picons"
 msgstr "Szolgáltatásazonosító-pikonok"
 
-#: plugin.py:182
+#: plugin.py:181
 msgid "Service Name Picons"
 msgstr "Szolgáltatásnév-pikonok"
 
-#: plugin.py:187
+#: plugin.py:186
 msgid "100KB"
 msgstr "100 kB"
 
-#: plugin.py:187
+#: plugin.py:186
 msgid "200KB"
 msgstr "200 kB"
 
-#: plugin.py:187
+#: plugin.py:186
 msgid "300KB"
 msgstr "300 kB"
 
-#: plugin.py:187
+#: plugin.py:186
 msgid "400KB"
 msgstr "400 kB"
 
-#: plugin.py:187
+#: plugin.py:186
 msgid "500KB"
 msgstr "500 kB"
 
-#: plugin.py:187 plugin.py:188
+#: plugin.py:186 plugin.py:187
 msgid "No limit"
 msgstr "Nincs korlátozás"
 
-#: plugin.py:188
+#: plugin.py:187
 msgid "480px"
 msgstr "480 px"
 
-#: plugin.py:188
+#: plugin.py:187
 msgid "728px"
 msgstr "728 px"
 
-#: plugin.py:188
+#: plugin.py:187
 msgid "1000px"
 msgstr "1000 px"
 
-#: plugin.py:188
+#: plugin.py:187
 msgid "1280px"
 msgstr "1280 px"
 
-#: plugin.py:188
+#: plugin.py:187
 msgid "1920px"
 msgstr "1920 px"
 
-#: plugin.py:205
+#: plugin.py:204
 msgid "import after wake up"
 msgstr "importálás ébredés után"
 
-#: plugin.py:206
+#: plugin.py:205
 msgid "skip the import"
 msgstr "importálás kihagyása"
 
-#: plugin.py:331
+#: plugin.py:276
 msgid "Bouquet Maker Xtream"
 msgstr "Bouquet Maker Xtream"
 
-#: plugin.py:619
+#: plugin.py:564
 msgid "IPTV Bouquets Creator by KiddaC"
 msgstr "IPTV bouquet-készítő – KiddaC"
 
-#: plugin.py:620
+#: plugin.py:565
 msgid "BouquetMakerXtream"
 msgstr "BouquetMakerXtream"
 
@@ -678,8 +675,10 @@ msgid "Save"
 msgstr "Mentés"
 
 #: server.py:60
-msgid "You can manually add playlist urls to the active playlist file"
-msgstr "A playlist URL-ek kézzel is hozzáadhatók az aktív fájlhoz"
+msgid ""
+"You can manually add playlist urls to /etc/enigma2/bouquetmakerxtream/"
+"playlists.txt file"
+msgstr ""
 
 #: server.py:105
 msgid "Xtream codes / XUI ONE (get.php)"
@@ -889,11 +888,11 @@ msgstr "Bouquetek külön mappába"
 msgid "Prompt if plugin update available"
 msgstr "Értesítés elérhető frissítésről"
 
-#: update2.py:136
+#: update2.py:143
 msgid " Providers IPTV Updated"
 msgstr " IPTV szolgáltatók frissítve"
 
-#: update2.py:185
+#: update2.py:192
 #, python-format
 msgid "Updating Playlist %d of %d"
 msgstr "Playlist frissítése: %d / %d"
@@ -925,6 +924,9 @@ msgstr "BouquetMakerXtream frissítés telepítése"
 #: updater.py:222
 msgid "BouquetMakerXtream was updated successfully. Restart Enigma2 now?"
 msgstr "BouquetMakerXtream sikeresen frissült. Újraindítja az Enigma2-t?"
+
+#~ msgid "Combine selected LIVE categories into ALL bouquet:"
+#~ msgstr "Kijelölt LIVE kategóriák egy közös bouquetbe:"
 
 #~ msgid "No internet."
 #~ msgstr "Nincs internetkapcsolat."

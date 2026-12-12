@@ -6,9 +6,8 @@ from . import parsem3u
 from . import seriesparsem3u
 from . import bouquet_globals as glob
 from . import bouquetorder
-from .playliststorage import load_playlist_stores, write_playlist_json
 from . import globalfunctions as bmx
-from .plugin import epgimporter, screenwidth, cfg, skin_directory, dir_etc, debugs
+from .plugin import epgimporter, screenwidth, cfg, playlists_json, skin_directory, dir_etc, debugs
 
 from Components.ActionMap import ActionMap
 from Components.Label import Label
@@ -17,6 +16,7 @@ from enigma import eTimer
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
+import json
 import os
 
 
@@ -84,11 +84,16 @@ class BmxUpdate(Screen):
             "cancel": self.void,
         }, -2)
 
-        self.loadPlaylistStores()
+        self.playlists_all = bmx.getPlaylistJson()
 
-        # Also validate the active store: the update loader may have skipped it
-        # if corrupt, which must not make its bouquets look deleted.
-        bmx.reconcileGeneratedArtifacts(self.playlists_all, include_active_store=True)
+        bmx.reconcileGeneratedArtifacts(self.playlists_all)
+
+        if self.playlists_all:
+            self.bouquets = [item for item in self.playlists_all if item["playlist_info"]["bouquet"] is True]
+            self.bouquets_len = len(self.bouquets)
+        else:
+            self.bouquets = []
+            self.bouquets_len = 0
 
         if self.bouquets:
             grouped_bouquets = []
@@ -110,6 +115,7 @@ class BmxUpdate(Screen):
         else:
             self.close()
 
+    """
     def loadPlaylistStores(self):
         # Keep ownership outside playlist dictionaries so no bookkeeping is
         # written to disk, and identical URLs in different stores stay separate.
@@ -123,6 +129,7 @@ class BmxUpdate(Screen):
         self.bouquets = [playlist for playlist in self.playlists_all
                          if playlist["playlist_info"].get("bouquet") is True]
         self.bouquets_len = len(self.bouquets)
+        """
 
     def void(self):
         pass
@@ -244,10 +251,12 @@ class BmxUpdate(Screen):
             self.vod_streams_api = self.player_api + "&action=get_vod_streams"
             self.series_streams_api = self.player_api + "&action=get_series"
 
+            """
             self.url_list = [[self.live_categories_api, 0], [self.live_streams_api, 3]]
 
             if self.settings.get("live_combine_categories", False):
                 self.url_list = [[self.live_categories_api, 0], [self.live_streams_api + "&category_id=0", 3]]
+                """
 
             if self.settings["show_live"]:
                 self.nextJob(_("Downloading live data..."), self.downloadXtreamLive)
@@ -622,92 +631,857 @@ class BmxUpdate(Screen):
                         cat_map[cat_id] = []
                     cat_map[cat_id].append(stream)
 
-                if self.settings.get("live_combine_categories", False):
-                    selected_category_ids = set()
-                    for category in self.live_categories:
-                        category_id = str(category.get("category_id", ""))
-                        if category_id and category_id not in live_categories_hidden and category_id in cat_map:
-                            selected_category_ids.add(category_id)
+                for category in self.live_categories:
+                    category_id = category.get("category_id", "")
 
-                    all_streams = []
-                    for stream in self.live_stream_data:
-                        if stream["category_id"] in selected_category_ids:
-                            all_streams.append(stream)
+                    if not category_id or str(category_id) in live_categories_hidden or str(category_id) not in cat_map:
+                        continue
 
-                    if all_streams:
-                        if cfg.groups.value:
-                            bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_" + str(self.name) + ".tv"
-                            bouquet = "subbouquet"
-                            self.userbouquet = True
-                        else:
-                            bouquet_filename = "/etc/enigma2/bouquets.tv"
-                            bouquet = "userbouquet"
+                    if cfg.groups.value:
+                        bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_" + str(self.name) + ".tv"
+                        bouquet = "subbouquet"
+                        self.userbouquet = True
+                    else:
+                        bouquet_filename = "/etc/enigma2/bouquets.tv"
+                        bouquet = "userbouquet"
 
-                        bouquet_tv_string += '#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "' + bouquet + ".bouquetmakerxtream_live_" + str(self.name) + "_ALL.tv\" ORDER BY bouquet\n"
+                    bouquet_tv_string += '#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "' + bouquet + ".bouquetmakerxtream_live_" + str(self.name) + "_" + bmx.safeName(category["category_name"]) + '.tv" ORDER BY bouquet\n'
 
-                        with open(bouquet_filename, "a+") as f:
-                            f.write(str(bouquet_tv_string))
+                if bouquet_filename:
+                    with open(bouquet_filename, "a+") as f:
+                        f.write(str(bouquet_tv_string))
 
-                        bouquet_title = self.name + "_ALL"
-                        self.total_count += 1
-                        if self.settings["prefix_name"] and not cfg.groups.value:
-                            output_string = "#NAME " + self.name + " - Live All\n"
-                        else:
-                            output_string = "#NAME Live All\n"
-
-                        for stream in all_streams:
-                            output_string += stream["bouquet_string"]
-
-                        if cfg.groups.value:
-                            combined_filename = "/etc/enigma2/subbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
-                        else:
-                            combined_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
-
-                        with open(combined_filename, "w+") as f:
-                            f.write(output_string)
-                else:
                     for category in self.live_categories:
                         category_id = category.get("category_id", "")
 
                         if not category_id or str(category_id) in live_categories_hidden or str(category_id) not in cat_map:
                             continue
 
-                        if cfg.groups.value:
-                            bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_" + str(self.name) + ".tv"
-                            bouquet = "subbouquet"
-                            self.userbouquet = True
+                        bouquet_title = self.name + "_" + bmx.safeName(category["category_name"])
+                        self.total_count += 1
+                        output_string = ""
+
+                        if self.settings["prefix_name"] and not cfg.groups.value:
+                            output_string += "#NAME " + self.name + " - " + category["category_name"] + "\n"
                         else:
-                            bouquet_filename = "/etc/enigma2/bouquets.tv"
-                            bouquet = "userbouquet"
+                            output_string += "#NAME " + category["category_name"] + "\n"
 
-                        bouquet_tv_string += '#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "' + bouquet + ".bouquetmakerxtream_live_" + str(self.name) + "_" + bmx.safeName(category["category_name"]) + '.tv" ORDER BY bouquet\n'
+                        for stream in cat_map[str(category_id)]:
+                            output_string += stream["bouquet_string"]
 
-                    if bouquet_filename:
-                        with open(bouquet_filename, "a+") as f:
-                            f.write(str(bouquet_tv_string))
+                        if cfg.groups.value:
+                            bouquet_filename = "/etc/enigma2/subbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
+                        else:
+                            bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
 
-                        for category in self.live_categories:
-                            category_id = category.get("category_id", "")
+                        with open(bouquet_filename, "w+") as f:
+                            f.write(output_string)
 
-                            if not category_id or str(category_id) in live_categories_hidden or str(category_id) not in cat_map:
-                                continue
+                # Free up memory once finished
+                cat_map.clear()
 
-                            bouquet_title = self.name + "_" + bmx.safeName(category["category_name"])
-                            self.total_count += 1
-                            output_string = ""
+        self.progress_value += 1
+        self["progress"].setValue(self.progress_value)
 
-                            if self.settings["prefix_name"] and not cfg.groups.value:
-                                output_string += "#NAME " + self.name + " - " + category["category_name"] + "\n"
-                            else:
-                                output_string += "#NAME " + category["category_name"] + "\n"
+        # Continue to next section
+        if self.playlist_info["playlist_type"] == "xtream":
+            if self.live_categories and epgimporter and self.live_stream_data:
+                self.buildXmltvSource()
+            self.live_categories = []
+            self.live_streams = []
+            self.live_stream_data = []
+            if self.settings["show_vod"]:
+                self.nextJob(_("Downloading VOD data..."), self.downloadXtreamVod)
+            elif self.settings["show_series"]:
+                self.nextJob(_("Downloading series data..."), self.downloadXtreamSeries)
+            else:
+                self.finished()
+                return
+        else:
+            self.live_categories = []
+            self.live_streams = []
+            self.live_stream_data = []
+            if self.settings["show_vod"]:
+                self.nextJob(_("Process VOD data..."), self.loadVod)
+            elif self.settings["show_series"]:
+                self.nextJob(_("Processing series data..."), self.loadSeries)
+            else:
+                self.finished()
+                return
 
-                            for stream in cat_map[str(category_id)]:
-                                output_string += stream["bouquet_string"]
+    def loadVod(self):
+        if debugs:
+            print("*** loadVod ***")
 
-                            if cfg.groups.value:
-                                bouquet_filename = "/etc/enigma2/subbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
-                            else:
-                                bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_live_" + str(bouquet_title) + ".tv"
+        self.vod_stream_data = []
 
-                            with open(bouquet_filename, "w+") as f:
-                                f.write(output_string)
+        if glob.current_playlist["settings"]["show_vod"] and self.vod_categories and self.vod_streams:
+
+            self.clearCaches()
+            stream_type = self.settings["vod_type"]
+
+            if self.settings["vod_category_order"] == "alphabetical":
+                self.vod_categories.sort(key=lambda k: k["category_name"].lower())
+
+            if self.settings["vod_stream_order"] == "alphabetical":
+                self.vod_streams.sort(key=lambda x: x["name"].lower())
+
+            elif self.settings["vod_stream_order"] == "added":
+                self.vod_streams.sort(key=lambda x: _safe_int(x.get("added"), 0), reverse=True)
+
+            # Convert to sets for faster membership testing
+            vod_categories_hidden = set(self.data["vod_categories_hidden"])
+            vod_streams_hidden = set(self.data["vod_streams_hidden"])
+
+            for channel in self.vod_streams:
+                category_id = str(channel.get("category_id") or "")
+                name = channel.get("name") or ""
+                name = name.replace(":", "").replace('"', "").replace('•', "-").strip("- ").strip()
+                stream_id = str(channel.get("stream_id") or "")
+
+                if str(category_id) in vod_categories_hidden or str(stream_id) in vod_streams_hidden:
+                    continue
+
+                try:
+                    stream_id = int(stream_id)
+                except:
+                    continue
+
+                try:
+                    bouquet_id1 = int(stream_id) // 65535
+                    bouquet_id2 = int(stream_id) - int(bouquet_id1 * 65535)
+                except:
+                    continue
+
+                custom_sid = ":0:1:" + str(format(bouquet_id1, "x")) + ":" + str(format(bouquet_id2, "x")) + ":" + str(format(self.unique_ref, "x")) + ":0:0:0:0:"
+                bouquet_string = ""
+
+                if self.playlist_info["playlist_type"] == "xtream":
+                    extension = channel["container_extension"]
+                    bouquet_string += "#SERVICE " + str(stream_type) + str(custom_sid) + str(self.host_encoded) + "/movie/" + str(self.username) + "/" + str(self.password) + "/" + str(stream_id) + "." + str(extension) + ":" + str(name) + "\n"
+                else:
+                    source = quote(channel.get("source", ""))
+                    bouquet_string += "#SERVICE " + str(stream_type) + str(custom_sid) + str(source) + ":" + str(name) + "\n"
+
+                self.vod_stream_data.append({
+                    "category_id": str(category_id),
+                    "bouquet_string": bouquet_string,
+                    "name": str(name),
+                    "added": _safe_int(channel.get("added"), 0)
+                })
+
+            if self.vod_stream_data:
+
+                if cfg.groups.value and not self.bouquet_tv:
+                    self.buildBouquetTvGroupedFile()
+
+                bouquet_tv_string = ""
+
+                if cfg.groups.value and not self.userbouquet:
+                    bouquet_tv_string += "#NAME " + str(self.playlist_info["name"]) + "\n"
+
+                bouquet_filename = ""
+
+                # Create dictionary for faster category lookups (reduces repeated scans)
+                cat_map = {}
+                for stream in self.vod_stream_data:
+                    cat_id = stream["category_id"]
+                    if cat_id not in cat_map:
+                        cat_map[cat_id] = []
+                    cat_map[cat_id].append(stream)
+
+                for category in self.vod_categories:
+                    category_id = category.get("category_id", "")
+
+                    if not category_id or str(category_id) in vod_categories_hidden or str(category_id) not in cat_map:
+                        continue
+
+                    if cfg.groups.value:
+                        bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_" + str(self.name) + ".tv"
+                        bouquet = "subbouquet"
+                        self.userbouquet = True
+                    else:
+                        bouquet_filename = "/etc/enigma2/bouquets.tv"
+                        bouquet = "userbouquet"
+
+                    bouquet_tv_string += '#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "' + bouquet + ".bouquetmakerxtream_vod_" + str(self.name) + "_" + bmx.safeName(category["category_name"]) + '.tv" ORDER BY bouquet\n'
+
+                if bouquet_filename:
+                    with open(bouquet_filename, "a+") as f:
+                        f.write(str(bouquet_tv_string))
+
+                    for category in self.vod_categories:
+                        category_id = category.get("category_id", "")
+
+                        if not category_id or str(category_id) in vod_categories_hidden or str(category_id) not in cat_map:
+                            continue
+
+                        bouquet_title = self.name + "_" + bmx.safeName(category["category_name"])
+                        self.total_count += 1
+                        output_string = ""
+
+                        if self.settings["prefix_name"] and not cfg.groups.value:
+                            output_string += "#NAME " + self.name + " VOD - " + category["category_name"] + "\n"
+                        else:
+                            output_string += "#NAME " + "VOD - " + category["category_name"] + "\n"
+
+                        for stream in cat_map[str(category_id)]:
+                            output_string += stream["bouquet_string"]
+
+                        if cfg.groups.value:
+                            bouquet_filename = "/etc/enigma2/subbouquet.bouquetmakerxtream_vod_" + str(bouquet_title) + ".tv"
+                        else:
+                            bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_vod_" + str(bouquet_title) + ".tv"
+
+                        with open(bouquet_filename, "w+") as f:
+                            f.write(output_string)
+
+                # Free up memory once finished
+                self.vod_categories = []
+                self.vod_streams = []
+                self.vod_stream_data = []
+                cat_map.clear()
+
+        self.progress_value += 1
+        self["progress"].setValue(self.progress_value)
+
+        if self.playlist_info["playlist_type"] == "xtream":
+            if self.settings["show_series"]:
+                self.nextJob(_("Downloading series data..."), self.downloadXtreamSeries)
+            else:
+                self.finished()
+                return
+        else:
+            if self.settings["show_series"]:
+                self.nextJob(_("Processing series data..."), self.loadSeries)
+            else:
+                self.finished()
+                return
+
+    """
+    def loadSeries(self):
+        if debugs:
+            print("*** loadSeries ***")
+
+        self.series_stream_data = []
+
+        if glob.current_playlist["settings"]["show_series"] and self.series_categories and self.series_streams:
+            self.clearCaches()
+            # stream_type = self.settings["vod_type"]
+
+            if self.settings["vod_category_order"] == "alphabetical":
+                self.series_categories.sort(key=lambda k: k["category_name"].lower())
+
+            # Convert to sets for faster membership testing
+            series_categories_hidden = set(self.data["series_categories_hidden"])
+
+            for category in self.series_categories:
+                category_id = category.get("category_id", "")
+                name = category.get("category_name", "")
+
+                if not category_id or not name or str(category_id) in series_categories_hidden:
+                    continue
+
+        self.progress_value += 1
+        self["progress"].setValue(self.progress_value)
+
+        if self.playlist_info["playlist_type"] == "xtream":
+            geturl = str(self.host) + "/get.php?username=" + str(self.username) + "&password=" + str(self.password) + "&type=m3u_plus&output=" + str(self.output)
+
+            response = bmx.downloadM3U8File(geturl)
+
+            if not response:
+                glob.get_series_failed = True
+                self.finished()
+                return
+
+            if response:
+                self.series_streams = seriesparsem3u.parseM3u8Playlist(response)
+                response = None
+                self.nextJob(_("Processing series data..."), self.processSeries)
+            else:
+                print("***  xtream series failed ***")
+                self.finished()
+                return
+        else:
+            self.nextJob(_("Processing series data..."), self.processSeries)
+            """
+
+    def loadSeries(self):
+        if debugs:
+            print("*** loadSeries ***")
+
+        if not (glob.current_playlist["settings"]["show_series"] and self.series_categories):
+            self.finished()
+            return
+
+        self.clearCaches()
+
+        # sort like original
+        if self.settings["vod_category_order"] == "alphabetical":
+            self.series_categories.sort(key=lambda k: k["category_name"].lower())
+
+        # normalised hidden category names
+        self.series_categories_hidden = set(
+            str(x).strip().lower() for x in self.data.get("series_categories_hidden", [])
+        )
+
+        # hidden streams
+        self.series_streams_hidden = set(self.data.get("series_streams_hidden", []))
+
+        # track used categories (store original name)
+        self.used_series_categories = set()
+
+        if self.playlist_info["playlist_type"] == "xtream":
+
+            geturl = str(self.host) + "/get.php?username=" + str(self.username) + "&password=" + str(self.password) + "&type=m3u_plus&output=" + str(self.output)
+
+            lines = bmx.downloadM3U8Lines(geturl)
+
+            if not lines:
+                glob.get_series_failed = True
+                self.finished()
+                return
+
+            try:
+                first_item = next(lines)
+
+            except StopIteration:
+                # empty playlist
+                if debugs:
+                    print("*** Series empty response ***")
+                glob.get_series_failed = True
+                self.finished()
+                return
+
+            except Exception as e:
+                if debugs:
+                    print("Series load failed:", e)
+                glob.get_series_failed = True
+                self.finished()
+                return
+
+            def chain_first(first, rest):
+                yield first
+                for item in rest:
+                    yield item
+
+            try:
+                self.series_generator = seriesparsem3u.parseM3u8Stream(
+                    chain_first(first_item, lines)
+                )
+                self.series_cat_buffers = {}
+                self.series_count = 0
+
+                self.nextJob(_("Processing series data..."), self.processSeriesChunk)
+
+            except Exception as e:
+                if debugs:
+                    print("Series parsing failed:", e)
+                glob.get_series_failed = True
+                self.finished()
+                return
+
+        else:
+            self.nextJob(_("Processing series data..."), self.processSeries)
+
+    def processSeriesChunk(self):
+        if debugs:
+            print("*** processSeriesChunk ***")
+
+        stream_type = self.settings["vod_type"]
+
+        CHUNK_SIZE = 250
+        processed = 0
+
+        try:
+            while processed < CHUNK_SIZE:
+
+                channel = next(self.series_generator)
+
+                # Cooperative yield marker from the streaming parser.
+                if channel is None:
+                    self._scheduleSeriesChunk()
+                    return
+
+                self.series_count += 1
+                processed += 1
+
+                category_name = str(channel.get("category_id", "")).strip()
+                category_key = category_name.lower()
+
+                name = channel.get("name") or ""
+                source = channel.get("source", "")
+
+                # correct filtering (name-based)
+                if not category_name:
+                    continue
+
+                if category_key in self.series_categories_hidden:
+                    continue
+
+                if not name or not source:
+                    continue
+
+                if source in self.series_streams_hidden:
+                    continue
+
+                name = name.replace(":", "").replace('"', "").replace('•', "-").strip("- ").strip()
+
+                try:
+                    stream_id = abs(hash(source))
+                    bouquet_id1 = stream_id // 65535
+                    bouquet_id2 = stream_id - int(bouquet_id1 * 65535)
+                except:
+                    continue
+
+                custom_sid = ":0:1:%x:%x:%x:0:0:0:0:" % (
+                    bouquet_id1,
+                    bouquet_id2,
+                    self.unique_ref
+                )
+
+                bouquet_string = "#SERVICE %s%s%s:%s\n" % (
+                    stream_type,
+                    custom_sid,
+                    quote(source),
+                    name
+                )
+
+                # track used category (original name)
+                self.used_series_categories.add(category_name)
+
+                if category_name not in self.series_cat_buffers:
+                    self.series_cat_buffers[category_name] = []
+
+                self.series_cat_buffers[category_name].append(bouquet_string)
+
+                # flush buffer
+                if len(self.series_cat_buffers[category_name]) >= 2000:
+                    self._writeSeriesCategory(category_name, self.series_cat_buffers[category_name])
+                    self.series_cat_buffers[category_name] = []
+
+            self._scheduleSeriesChunk()
+
+        except StopIteration:
+
+            # flush remaining
+            for category_name, buffer in self.series_cat_buffers.items():
+                if buffer:
+                    self._writeSeriesCategory(category_name, buffer)
+
+            self._finaliseSeriesFiles()
+
+    def _scheduleSeriesChunk(self):
+        """Return control to the UI before processing the next series chunk."""
+        self["action"].setText("Processing series: %d" % self.series_count)
+        self.timer = eTimer()
+        try:
+            self.timer_conn = self.timer.timeout.connect(self.processSeriesChunk)
+        except:
+            self.timer.callback.append(self.processSeriesChunk)
+        self.timer.start(5, True)
+
+    def _writeSeriesCategory(self, category_name, buffer):
+        safe_cat = bmx.safeName(category_name)
+        bouquet_title = self.name + "_" + safe_cat
+
+        if cfg.groups.value:
+            filename = "/etc/enigma2/subbouquet.bouquetmakerxtream_series_" + str(bouquet_title) + ".tv"
+        else:
+            filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_series_" + str(bouquet_title) + ".tv"
+
+        if not os.path.exists(filename):
+
+            output_string = ""
+
+            if self.settings["prefix_name"] and not cfg.groups.value:
+                output_string += "#NAME " + self.name + " Series - " + category_name + "\n"
+            else:
+                output_string += "#NAME Series - " + category_name + "\n"
+
+            with open(filename, "w") as f:
+                f.write(output_string)
+
+            self.total_count += 1
+
+        with open(filename, "a+") as f:
+            for line in buffer:
+                f.write(line)
+
+    def _finaliseSeriesFiles(self):
+        if debugs:
+            print("*** finaliseSeriesFiles ***")
+
+        if cfg.groups.value and not self.bouquet_tv:
+            self.buildBouquetTvGroupedFile()
+
+        bouquet_tv_string = ""
+
+        if cfg.groups.value and not self.userbouquet:
+            bouquet_tv_string += "#NAME " + str(self.playlist_info["name"]) + "\n"
+
+        bouquet_filename = ""
+
+        for category in self.series_categories:
+            category_name = str(category.get("category_name", "")).strip()
+            category_key = category_name.lower()
+
+            if not category_name:
+                continue
+
+            # correct hidden filtering
+            if category_key in self.series_categories_hidden:
+                continue
+
+            # only include categories we actually wrote
+            if category_name not in self.used_series_categories:
+                continue
+
+            if cfg.groups.value:
+                bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_" + str(self.name) + ".tv"
+                bouquet = "subbouquet"
+                self.userbouquet = True
+            else:
+                bouquet_filename = "/etc/enigma2/bouquets.tv"
+                bouquet = "userbouquet"
+
+            bouquet_tv_string += (
+                '#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "' +
+                bouquet + ".bouquetmakerxtream_series_" +
+                str(self.name) + "_" +
+                bmx.safeName(category_name) +
+                '.tv" ORDER BY bouquet\n'
+            )
+
+        if bouquet_filename:
+            with open(bouquet_filename, "a+") as f:
+                f.write(str(bouquet_tv_string))
+
+        self.clearCaches()
+        self.finished()
+
+    def processSeries(self):
+        if debugs:
+            print("*** processSeries ***")
+
+        if self.settings["vod_stream_order"] == "alphabetical":
+            self.series_streams.sort(key=lambda x: (x.get("name") or "").lower())
+
+        elif self.settings["vod_stream_order"] == "added":
+            self.series_streams.sort(key=lambda x: _safe_int(x.get("added"), 0), reverse=True)
+
+        BATCH_SIZE = 20000
+        stream_type = self.settings["vod_type"]
+
+        def process_stream_batch(streams_batch):
+            batch_data = []
+            for channel in streams_batch:
+
+                category_id = str(channel.get("category_id") or "")
+                name = channel.get("name") or ""
+                name = name.replace(":", "").replace('"', "").replace('•', "-").strip("- ").strip()
+                stream_id = str(channel.get("series_id") or "")
+
+                if not category_id or not name:
+                    continue
+
+                try:
+                    stream_id = int(stream_id)
+                except:
+                    continue
+
+                try:
+                    bouquet_id1 = int(stream_id) // 65535
+                    bouquet_id2 = int(stream_id) - int(bouquet_id1 * 65535)
+                except:
+                    continue
+
+                custom_sid = ":0:1:" + str(format(bouquet_id1, "x")) + ":" + str(format(bouquet_id2, "x")) + ":" + str(format(self.unique_ref, "x")) + ":0:0:0:0:"
+                bouquet_string = ""
+
+                source = quote(channel.get("source", ""))
+                bouquet_string += "#SERVICE " + str(stream_type) + str(custom_sid) + str(source) + ":" + str(name) + "\n"
+
+                batch_data.append({
+                    "category_id": str(category_id),
+                    "bouquet_string": bouquet_string,
+                    "name": str(name),
+                    "added": _safe_int(channel.get("added"), 0)
+                })
+            return batch_data
+
+        # Process all streams in manageable batches
+        total_streams = len(self.series_streams)
+        all_series_data = []
+
+        for batch_start in range(0, total_streams, BATCH_SIZE):
+            batch_end = min(batch_start + BATCH_SIZE, total_streams)
+            batch = self.series_streams[batch_start:batch_end]
+            batch_data = process_stream_batch(batch)
+            all_series_data.extend(batch_data)
+
+            # Clear memory between batches
+            if batch_start % 200 == 0:  # Clear memory every 2 batches
+                self.clearCaches()
+
+        self.series_stream_data = all_series_data
+        self.createSeriesBouquets()
+
+    def createSeriesBouquets(self):
+        if debugs:
+            print("*** createSeriesBouquets ***")
+
+        if not self.series_stream_data:
+            self.finished()
+            return
+
+        if cfg.groups.value and not self.bouquet_tv:
+            self.buildBouquetTvGroupedFile()
+
+        bouquet_tv_string = ""
+
+        if cfg.groups.value and not self.userbouquet:
+            bouquet_tv_string += "#NAME " + str(self.playlist_info["name"]) + "\n"
+
+        bouquet_filename = ""
+
+        # Build dictionary for fast category lookups
+        cat_map = {}
+        for stream in self.series_stream_data:
+            cat_id = str(stream["category_id"])
+            if cat_id not in cat_map:
+                cat_map[cat_id] = []
+            cat_map[cat_id].append(stream)
+
+        # Write top-level bouquet entries
+        for category in self.series_categories:
+            category_id = category.get("category_name", "")
+
+            if not category_id:
+                continue
+
+            # Skip hidden or missing categories
+            if str(category_id) in self.data["series_categories_hidden"] or str(category_id) not in cat_map:
+                continue
+
+            if cfg.groups.value:
+                bouquet_filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_" + str(self.name) + ".tv"
+                bouquet = "subbouquet"
+                self.userbouquet = True
+            else:
+                bouquet_filename = "/etc/enigma2/bouquets.tv"
+                bouquet = "userbouquet"
+
+            bouquet_tv_string += '#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "' + bouquet + ".bouquetmakerxtream_series_" + str(self.name) + "_" + bmx.safeName(category["category_name"]) + '.tv" ORDER BY bouquet\n'
+
+        if bouquet_filename:
+            with open(bouquet_filename, "a+") as f:
+                f.write(str(bouquet_tv_string))
+
+            category_batches = [self.series_categories[i:i + 10] for i in range(0, len(self.series_categories), 10)]
+
+            for batch_num, category_batch in enumerate(category_batches):
+                for category in category_batch:
+                    category_id = category.get("category_name", "")
+
+                    if not category_id:
+                        continue
+
+                    if str(category_id) in self.data["series_categories_hidden"] or str(category_id) not in cat_map:
+                        continue
+
+                    bouquet_title = self.name + "_" + bmx.safeName(category["category_name"])
+                    self.total_count += 1
+                    output_string = ""
+
+                    if self.settings["prefix_name"] and not cfg.groups.value:
+                        output_string += "#NAME " + self.name + " Series - " + category["category_name"] + "\n"
+                    else:
+                        output_string += "#NAME " + "Series - " + category["category_name"] + "\n"
+
+                    for stream in cat_map[str(category_id)]:
+                        output_string += stream["bouquet_string"]
+
+                    if cfg.groups.value:
+                        filename = "/etc/enigma2/subbouquet.bouquetmakerxtream_series_" + str(bouquet_title) + ".tv"
+                    else:
+                        filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_series_" + str(bouquet_title) + ".tv"
+
+                    with open(filename, "w+") as f:
+                        f.write(output_string)
+
+        self.clearCaches()
+        self.finished()
+
+    def buildBouquetTvGroupedFile(self):
+        if debugs:
+            print("*** buildBouquetTvGroupedFile ***")
+        exists = False
+        groupname = "userbouquet.bouquetmakerxtream_" + str(self.name) + ".tv"
+        with open("/etc/enigma2/bouquets.tv", "r") as f:
+            for ln, line in enumerate(f):
+                if str(groupname) in line:
+                    exists = True
+                    break
+
+        if not exists:
+            with open("/etc/enigma2/bouquets.tv", "a+") as f:
+                bouquet_tv_string = '#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "' + str(groupname) + '" ORDER BY bouquet\n'
+                f.write(str(bouquet_tv_string))
+
+        # Ensure the top-level reference always has a valid target, including
+        # builds where the provider returns no usable categories.
+        grouped_path = os.path.join("/etc/enigma2", groupname)
+        if not os.path.isfile(grouped_path):
+            with open(grouped_path, "w") as f:
+                f.write("#NAME " + str(self.playlist_info["name"]) + "\n")
+            self.userbouquet = True
+
+        self.bouquet_tv = True
+
+    def buildXmltvSource(self):
+        if debugs:
+            print("*** buildXmltvSource ***")
+        import xml.etree.ElementTree as ET
+
+        file_path = "/etc/epgimport/"
+        epg_filename = "bouquetmakerxtream." + str(self.name) + ".channels.xml"
+        channel_path = os.path.join(file_path, epg_filename)
+        source_file = "/etc/epgimport/bouquetmakerxtream.sources.xml"
+
+        if not os.path.isfile(source_file) or os.stat(source_file).st_size == 0:
+            with open(source_file, "w") as f:
+                xml_str = '<?xml version="1.0" encoding="utf-8"?>\n'
+                xml_str += "<sources>\n"
+                xml_str += '<sourcecat sourcecatname="BouquetMakerXtream EPG">\n'
+                xml_str += "</sourcecat>\n"
+                xml_str += "</sources>\n"
+                f.write(xml_str)
+
+        try:
+            tree = ET.parse(source_file, parser=ET.XMLParser(encoding="utf-8"))
+            root = tree.getroot()
+            sourcecat = root.find("sourcecat")
+
+            for elem in root.iter():
+                for child in list(elem):
+                    description = ""
+                    if child.tag == "source":
+                        try:
+                            description = child.find("description").text
+
+                            if str(self.name) == str(description):
+                                elem.remove(child)
+                        except:
+                            pass
+
+            epg_offset = 0
+            try:
+                epg_offset = int(self.settings.get("epg_offset", 0))
+            except:
+                pass
+
+            if epg_offset > 0:
+                offset_str = "-{0:02d}00".format(epg_offset)
+            elif epg_offset < 0:
+                offset_str = "{0:02d}00".format(abs(epg_offset))
+            else:
+                offset_str = "0000"
+
+            source = ET.SubElement(
+                sourcecat,
+                "source",
+                type="gen_xmltv",
+                nocheck="1",
+                offset=offset_str,
+                channels=channel_path
+            )
+
+            description = ET.SubElement(source, "description")
+            description.text = str(self.name)
+
+            url = ET.SubElement(source, "url")
+            url.text = str(self.xmltv_api)
+
+            tree.write(source_file)
+
+        except Exception as e:
+            print(e)
+
+        try:
+            with open(source_file, "r+") as f:
+                xml_str = f.read()
+                f.seek(0)
+                doc = minidom.parseString(xml_str)
+                xml_output = doc.toprettyxml(encoding="utf-8", indent="\t")
+                try:
+                    xml_output = os.linesep.join([s for s in xml_output.splitlines() if s.strip()])
+                except:
+                    xml_output = os.linesep.join([s for s in xml_output.decode().splitlines() if s.strip()])
+                f.write(xml_output)
+        except Exception as e:
+            print(e)
+
+        self.buildXmltvChannels()
+
+    def buildXmltvChannels(self):
+        if debugs:
+            print("*** buildXmltvChannels ***")
+        file_path = "/etc/epgimport/"
+        epg_filename = "bouquetmakerxtream." + str(self.name) + ".channels.xml"
+        channel_path = os.path.join(file_path, epg_filename)
+
+        if not os.path.isfile(channel_path):
+            open(channel_path, "a").close()
+
+        with open(channel_path, "w") as f:
+            xml_str = '<?xml version="1.0" encoding="utf-8"?>\n'
+            xml_str += "<channels>\n"
+
+            if self.live_stream_data:
+                for stream in self.live_stream_data:
+                    if stream["xml_str"] and stream["xml_str"] is not None:
+                        xml_str += stream["xml_str"]
+            xml_str += "</channels>\n"
+            f.write(xml_str)
+
+    def clearCaches(self):
+        if debugs:
+            print("*** clearCaches ***")
+        try:
+            os.system("echo 1 > /proc/sys/vm/drop_caches")
+            os.system("echo 2 > /proc/sys/vm/drop_caches")
+            os.system("echo 3 > /proc/sys/vm/drop_caches")
+        except:
+            pass
+
+    def finished(self):
+        self.updateJson()
+        self.clearCaches()
+        self.bouq += 1
+        self.loopPlaylists()
+
+    def updateJson(self):
+        if debugs:
+            print("*** updateJson ***")
+        if self.playlists_all:
+            for index, playlists in enumerate(self.playlists_all):
+                if playlists["playlist_info"]["full_url"] == self.playlist_info["full_url"]:
+                    self.playlists_all[index]["playlist_info"]["bouquet"] = True
+                    self.playlists_all[index]["data"]["live_categories"] = []
+                    self.playlists_all[index]["data"]["vod_categories"] = []
+                    self.playlists_all[index]["data"]["series_categories"] = []
+                    self.playlists_all[index]["data"]["live_streams"] = []
+                    self.playlists_all[index]["data"]["vod_streams"] = []
+                    self.playlists_all[index]["data"]["series_streams"] = []
+                    break
+
+        with open(playlists_json, "w") as f:
+            json.dump(self.playlists_all, f, indent=4)
+
+    def done(self, answer=None):
+        if getattr(self, "bouquet_order_saved", False):
+            bouquetorder.restore_bouquet_order(dir_etc)
+        bmx.refreshBouquets()
+        self.close()

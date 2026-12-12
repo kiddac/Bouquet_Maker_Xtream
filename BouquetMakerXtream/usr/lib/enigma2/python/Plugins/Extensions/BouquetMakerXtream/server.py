@@ -24,7 +24,7 @@ from Screens.Screen import Screen
 
 # Local application/library-specific imports
 from . import _
-from .plugin import skin_directory, cfg
+from .plugin import skin_directory, playlist_file, cfg, playlists_json
 from .bmxStaticText import StaticText
 
 hdr = {
@@ -57,7 +57,7 @@ class BmxAddServer(ConfigListScreen, Screen):
 
         self["key_red"] = StaticText(_("Back"))
         self["key_green"] = StaticText(_("Save"))
-        self["information"] = StaticText(_("You can manually add playlist urls to the active playlist file") + ": " + cfg.playlist_file.value)
+        self["information"] = StaticText(_("You can manually add playlist urls to /etc/enigma2/bouquetmakerxtream/playlists.txt file"))
 
         self["VKeyIcon"] = Pixmap()
         self["VKeyIcon"].hide()
@@ -176,13 +176,13 @@ class BmxAddServer(ConfigListScreen, Screen):
         playlists_all = []
 
         # Check if the playlist file exists and is not empty
-        if os.path.exists(cfg.playlists_json.value) and os.path.getsize(cfg.playlists_json.value) > 0:
+        if os.path.exists(playlists_json) and os.path.getsize(playlists_json) > 0:
             try:
-                with open(cfg.playlists_json.value) as f:
+                with open(playlists_json) as f:
                     playlists_all = json.load(f)
             except Exception as e:
                 print("Error loading playlist JSON:", e)
-                os.remove(cfg.playlists_json.value)
+                os.remove(playlists_json)
 
         return playlists_all
 
@@ -234,11 +234,11 @@ class BmxAddServer(ConfigListScreen, Screen):
             self.session.open(MessageBox, _("Name already used. Please enter a unique name."), MessageBox.TYPE_ERROR, timeout=10)
             return
 
-        if not os.path.exists(cfg.playlist_file.value):
-            with open(cfg.playlist_file.value, "a") as f:
+        if not os.path.exists(playlist_file):
+            with open(playlist_file, "a") as f:
                 pass
 
-        with open(cfg.playlist_file.value, "a") as f:
+        with open(playlist_file, "a") as f:
             f.write("\n{}\n".format(playlistline))
         self.session.open(MessageBox, _("Playlist added successfully."), type=MessageBox.TYPE_INFO, timeout=5)
         self.close()

@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-11 14:59+0000\n"
-"PO-Revision-Date: 2026-12-11 14:59+0000\n"
+"POT-Creation-Date: 2026-12-12 16:53+0000\n"
+"PO-Revision-Date: 2026-12-12 16:53+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pt_PT\n"
@@ -14,16 +14,16 @@ msgstr ""
 "X-Poedit-SearchPath-0: locale/pt\n"
 "X-Poedit-SearchPath-1: .\n"
 
-#: about.py:24 mainmenu.py:138 mainmenu.py:151 mainmenu.py:155
+#: about.py:24 mainmenu.py:142 mainmenu.py:165 mainmenu.py:169
 msgid "About"
 msgstr "Sobre"
 
-#: about.py:32 bouquetsettings.py:52 choosecategories.py:55 mainmenu.py:44
+#: about.py:32 bouquetsettings.py:52 choosecategories.py:55 mainmenu.py:45
 #: piconsettings.py:44 playlists.py:58 server.py:58 settings.py:87
 msgid "Back"
 msgstr "Voltar"
 
-#: about.py:33 mainmenu.py:45 piconsettings.py:45 playlists.py:59
+#: about.py:33 mainmenu.py:46 piconsettings.py:45 playlists.py:59
 msgid "OK"
 msgstr "OK"
 
@@ -125,72 +125,68 @@ msgstr "Mostrar categoria LIVE, se disponível:"
 msgid "Stream Type LIVE:"
 msgstr "Tipo de stream LIVE:"
 
-#: bouquetsettings.py:171
-msgid "Combine selected LIVE categories into ALL bouquet:"
-msgstr "Juntar categorias LIVE num bouquet ALL:"
-
 # Pedido de buquê da categoria LIVRE
-#: bouquetsettings.py:172
+#: bouquetsettings.py:170
 msgid "LIVE category bouquet order"
 msgstr "Ordem dos bouquets LIVE"
 
-#: bouquetsettings.py:173
+#: bouquetsettings.py:171
 msgid "LIVE stream bouquet order"
 msgstr "Ordem dos streams LIVE"
 
 # Mostrar categoria FILME, se disponível:
-#: bouquetsettings.py:176
+#: bouquetsettings.py:174
 msgid "Show VOD category if available:"
 msgstr "Mostrar categoria VOD, se disponível:"
 
 # Mostrar categoria SÉRIE, se disponível:
-#: bouquetsettings.py:179
+#: bouquetsettings.py:177
 msgid "Show SERIES category if available:"
 msgstr "Mostrar categoria SÉRIES, se disponível:"
 
-#: bouquetsettings.py:183
+#: bouquetsettings.py:181
 msgid "Stream Type VOD/SERIES:"
 msgstr "Tipo de stream VOD/SÉRIES:"
 
 # Ordem do buquê da categoria FILMES/SERIES
-#: bouquetsettings.py:184
+#: bouquetsettings.py:182
 msgid "VOD/SERIES category bouquet order"
 msgstr "Ordem dos bouquets VOD/SÉRIES"
 
 # FILMES/SERIES transmite ordem de buquê
-#: bouquetsettings.py:185
+#: bouquetsettings.py:183
 msgid "VOD/SERIES streams bouquet order"
 msgstr "Ordem dos streams VOD/SÉRIES"
 
-#: bouquetsettings.py:188 server.py:127
+#: bouquetsettings.py:186 server.py:127
 msgid "Output:"
 msgstr "Saída:"
 
-#: bouquetsettings.py:191
+#: bouquetsettings.py:189
 msgid "Max EPG days to download: (Use Default if EPG events are 0)"
 msgstr "Máx. dias de EPG: (Predef. se 0 eventos EPG)"
 
-#: bouquetsettings.py:192
+#: bouquetsettings.py:190
 msgid "EPG offset:"
 msgstr "Desfasamento EPG:"
 
 # Use o URL EPG alternativo:
-#: bouquetsettings.py:193
+#: bouquetsettings.py:191
 msgid "Use alternative EPG url:"
 msgstr "Usar URL EPG alternativo:"
 
 # URL EPG alternativo:
-#: bouquetsettings.py:195
+#: bouquetsettings.py:193
 msgid "Alternative EPG url:"
 msgstr "URL EPG alternativo:"
 
 # Nenhum buquê selecionado.
-#: bouquetsettings.py:260
+#: bouquetsettings.py:258
 msgid "No bouquets selected."
 msgstr "Nenhum bouquet selecionado."
 
 # O nome do buquê não pode estar em branco. Introduza um nome de bouquet exclusivo. Mínimo de 3 caracteres.
-#: bouquetsettings.py:268
+#: bouquetsettings.py:266
 msgid ""
 "Bouquet name cannot be blank. Please enter a unique bouquet name. Minimum 3 "
 "characters."
@@ -199,7 +195,7 @@ msgstr ""
 "caracteres."
 
 # Nome já utilizado. Introduza um nome exclusivo.
-#: bouquetsettings.py:276 server.py:234
+#: bouquetsettings.py:275 server.py:234
 msgid "Name already used. Please enter a unique name."
 msgstr "Nome já usado. Introduza um nome único."
 
@@ -212,64 +208,65 @@ msgid "Building Bouquets..."
 msgstr "A criar bouquets..."
 
 # A transferir dados em tempo real...
-#: buildbouquets.py:230 update2.py:253
+#: buildbouquets.py:230 update2.py:262
 msgid "Downloading live data..."
 msgstr "A descarregar dados LIVE..."
 
 # A transferir dados FILME...
-#: buildbouquets.py:234 buildbouquets.py:695 update2.py:255
+#: buildbouquets.py:234 buildbouquets.py:748 update2.py:264 update2.py:694
 msgid "Downloading VOD data..."
 msgstr "A descarregar dados VOD..."
 
-#: buildbouquets.py:238 buildbouquets.py:697 buildbouquets.py:851
-#: update2.py:257
+#: buildbouquets.py:238 buildbouquets.py:750 buildbouquets.py:904
+#: update2.py:266 update2.py:696 update2.py:850
 msgid "Downloading series data..."
 msgstr "A descarregar dados de séries..."
 
 # A transferir lista de reprodução externa...
-#: buildbouquets.py:242 update2.py:261
+#: buildbouquets.py:242 update2.py:270
 msgid "Downloading external playlist..."
 msgstr "A descarregar playlist externa..."
 
 # Loadind lista de reprodução local...
-#: buildbouquets.py:246 update2.py:265
+#: buildbouquets.py:246 update2.py:274
 msgid "Loading local playlist..."
 msgstr "A carregar playlist local..."
 
 # A processar dados em tempo real...
-#: buildbouquets.py:294 update2.py:321
+#: buildbouquets.py:296 update2.py:330
 msgid "Processing live data..."
 msgstr "A processar dados LIVE..."
 
 # A processar dados FILME...
-#: buildbouquets.py:334 update2.py:363
+#: buildbouquets.py:336 update2.py:372
 msgid "Processing VOD data..."
 msgstr "A processar dados VOD..."
 
-#: buildbouquets.py:372 update2.py:402
+#: buildbouquets.py:374 update2.py:411
 msgid "Downloading series get.php file..."
 msgstr "A descarregar get.php de séries..."
 
-#: buildbouquets.py:386 update2.py:416
+#: buildbouquets.py:388 update2.py:425
 msgid "Processing external data..."
 msgstr "A processar dados externos..."
 
-#: buildbouquets.py:410 update2.py:440
+#: buildbouquets.py:412 update2.py:449
 msgid "Processing local data..."
 msgstr "A processar dados locais..."
 
 # Processar dados FILME...
-#: buildbouquets.py:706
+#: buildbouquets.py:759 update2.py:705
 msgid "Process VOD data..."
 msgstr "Processar dados VOD..."
 
 # A processar dados de séries...
-#: buildbouquets.py:708 buildbouquets.py:857 buildbouquets.py:928
-#: buildbouquets.py:938
+#: buildbouquets.py:761 buildbouquets.py:910 buildbouquets.py:981
+#: buildbouquets.py:991 update2.py:707 update2.py:856 update2.py:976
+#: update2.py:986
 msgid "Processing series data..."
 msgstr "A processar dados de séries..."
 
-#: buildbouquets.py:1424
+#: buildbouquets.py:1477
 msgid ""
 "Failed to download series get.php file.\n"
 "\n"
@@ -277,7 +274,7 @@ msgstr ""
 "Falha ao descarregar get.php de séries.\n"
 "\n"
 
-#: buildbouquets.py:1426
+#: buildbouquets.py:1479
 msgid " IPTV Bouquets Created"
 msgstr " Bouquets IPTV criados"
 
@@ -298,7 +295,7 @@ msgstr "Categoria"
 msgid "Channel"
 msgstr "Canal"
 
-#: choosecategories.py:57 deletebouquets.py:36
+#: choosecategories.py:57 deletebouquets.py:37
 msgid "Invert"
 msgstr "Inverter"
 
@@ -339,19 +336,19 @@ msgstr "Escolher categorias VOD"
 msgid "Choose Series Categories"
 msgstr "Escolher categorias de séries"
 
-#: deletebouquets.py:28 mainmenu.py:146
+#: deletebouquets.py:29 mainmenu.py:155
 msgid "Delete Bouquets"
 msgstr "Apagar bouquets"
 
-#: deletebouquets.py:34 picons.py:37
+#: deletebouquets.py:35 picons.py:37
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: deletebouquets.py:35 playlists.py:60
+#: deletebouquets.py:36 playlists.py:60
 msgid "Delete"
 msgstr "Apagar"
 
-#: deletebouquets.py:37
+#: deletebouquets.py:38
 msgid "Clear All"
 msgstr "Apagar tudo"
 
@@ -438,42 +435,42 @@ msgstr "A lista de picons com falhas está em"
 msgid "Picon Error"
 msgstr "Erro de picon"
 
-#: mainmenu.py:43
+#: mainmenu.py:44
 msgid "Main Menu"
 msgstr "Menu principal"
 
 # A localização .txt listas de reprodução é inválida e foi redefinida.
-#: mainmenu.py:69
+#: mainmenu.py:70
 msgid "Playlists.txt location is invalid and has been reset."
 msgstr "Localização de playlists.txt inválida e reposta."
 
-#: mainmenu.py:136 mainmenu.py:150 mainmenu.py:154 server.py:50
+#: mainmenu.py:140 mainmenu.py:164 mainmenu.py:168 server.py:50
 msgid "Add Playlist"
 msgstr "Adicionar playlist"
 
-#: mainmenu.py:137 mainmenu.py:144 mainmenu.py:153 settings.py:80
+#: mainmenu.py:141 mainmenu.py:153 mainmenu.py:167 settings.py:80
 msgid "Main Settings"
 msgstr "Definições gerais"
 
-#: mainmenu.py:141
+#: mainmenu.py:144
 msgid "Playlists"
 msgstr "Playlists"
 
-#: mainmenu.py:145
+#: mainmenu.py:154
 msgid "Update Bouquets"
 msgstr "Atualizar bouquets"
 
 # Excluir todos os buquês de BMX
-#: mainmenu.py:147
+#: mainmenu.py:156
 msgid "Delete All BMX Bouquets"
 msgstr "Apagar todos os bouquets BMX"
 
-#: mainmenu.py:149 picons.py:31
+#: mainmenu.py:157 picons.py:31
 msgid "Download Picons"
 msgstr "Descarregar Picons"
 
 # Excluir todos os buquês criados pelo BMX?
-#: mainmenu.py:182
+#: mainmenu.py:196
 msgid "Delete all BMX created bouquets?"
 msgstr "Apagar todos os bouquets criados pelo BMX?"
 
@@ -614,104 +611,104 @@ msgstr "Info do utilizador só para linhas Xtream/XUI One"
 msgid "Url is invalid or playlist/user no longer authorised!"
 msgstr "URL inválido ou playlist/utilizador sem autorização!"
 
-#: plugin.py:151
+#: plugin.py:150
 msgid "XPicons - 220x132 Pixel"
 msgstr "XPicons - 220x132 píxeis"
 
-#: plugin.py:152
+#: plugin.py:151
 msgid "ZZZPicons - 400x240 Pixel"
 msgstr "ZZZPicons - 400x240 píxeis"
 
 # Inferior
-#: plugin.py:179
+#: plugin.py:178
 msgid "Bottom"
 msgstr "Inferior"
 
 # Início
-#: plugin.py:179
+#: plugin.py:178
 msgid "Top"
 msgstr "Superior"
 
-#: plugin.py:181
+#: plugin.py:180
 msgid "24 Bit"
 msgstr "24 bits"
 
-#: plugin.py:181
+#: plugin.py:180
 msgid "8 Bit"
 msgstr "8 bits"
 
-#: plugin.py:182
+#: plugin.py:181
 msgid "Service Reference Picons"
 msgstr "Picons de referência de serviço"
 
-#: plugin.py:182
+#: plugin.py:181
 msgid "Service Name Picons"
 msgstr "Picons por nome de serviço"
 
-#: plugin.py:187
+#: plugin.py:186
 msgid "100KB"
 msgstr "100KB"
 
-#: plugin.py:187
+#: plugin.py:186
 msgid "200KB"
 msgstr "200KB"
 
-#: plugin.py:187
+#: plugin.py:186
 msgid "300KB"
 msgstr "300KB"
 
-#: plugin.py:187
+#: plugin.py:186
 msgid "400KB"
 msgstr "400KB"
 
-#: plugin.py:187
+#: plugin.py:186
 msgid "500KB"
 msgstr "500KB"
 
-#: plugin.py:187 plugin.py:188
+#: plugin.py:186 plugin.py:187
 msgid "No limit"
 msgstr "Sem limite"
 
-#: plugin.py:188
+#: plugin.py:187
 msgid "480px"
 msgstr "480px"
 
-#: plugin.py:188
+#: plugin.py:187
 msgid "728px"
 msgstr "728px"
 
-#: plugin.py:188
+#: plugin.py:187
 msgid "1000px"
 msgstr "1000px"
 
-#: plugin.py:188
+#: plugin.py:187
 msgid "1280px"
 msgstr "1280px"
 
-#: plugin.py:188
+#: plugin.py:187
 msgid "1920px"
 msgstr "1920px"
 
-#: plugin.py:205
+#: plugin.py:204
 msgid "import after wake up"
 msgstr "importar após despertar"
 
-#: plugin.py:206
+#: plugin.py:205
 msgid "skip the import"
 msgstr "ignorar importação"
 
 # Bouquet Maker Xtream
-#: plugin.py:331
+#: plugin.py:276
 msgid "Bouquet Maker Xtream"
 msgstr "Bouquet Maker Xtream"
 
 # IPTV Bouquets Criador por KiddaC
-#: plugin.py:619
+#: plugin.py:564
 msgid "IPTV Bouquets Creator by KiddaC"
 msgstr "Criador de bouquets IPTV por KiddaC"
 
 # BouquetMakerXtream
-#: plugin.py:620
+#: plugin.py:565
 msgid "BouquetMakerXtream"
 msgstr "BouquetMakerXtream"
 
@@ -721,8 +718,10 @@ msgstr "Guardar"
 
 # Você pode adicionar manualmente urls de listas de reprodução ao arquivo /etc/enigma2/bouquetmakerxtream/playlists.txt
 #: server.py:60
-msgid "You can manually add playlist urls to the active playlist file"
-msgstr "Pode adicionar URLs de playlists ao ficheiro de playlist ativo"
+msgid ""
+"You can manually add playlist urls to /etc/enigma2/bouquetmakerxtream/"
+"playlists.txt file"
+msgstr ""
 
 # Códigos Xtream / XUI ONE (get.php)
 #: server.py:105
@@ -956,11 +955,11 @@ msgstr "Agrupar bouquets numa pasta própria"
 msgid "Prompt if plugin update available"
 msgstr "Avisar se houver atualização do plugin"
 
-#: update2.py:136
+#: update2.py:143
 msgid " Providers IPTV Updated"
 msgstr " Fornecedores IPTV atualizados"
 
-#: update2.py:185
+#: update2.py:192
 #, python-format
 msgid "Updating Playlist %d of %d"
 msgstr "A atualizar playlist %d de %d"
@@ -992,6 +991,9 @@ msgstr "A instalar atualização do BouquetMakerXtream"
 #: updater.py:222
 msgid "BouquetMakerXtream was updated successfully. Restart Enigma2 now?"
 msgstr "BouquetMakerXtream atualizado com sucesso. Reiniciar Enigma2 agora?"
+
+#~ msgid "Combine selected LIVE categories into ALL bouquet:"
+#~ msgstr "Juntar categorias LIVE num bouquet ALL:"
 
 # Seu provedor não tem a chamada de API 'simples'
 # Não é possível criar séries.
