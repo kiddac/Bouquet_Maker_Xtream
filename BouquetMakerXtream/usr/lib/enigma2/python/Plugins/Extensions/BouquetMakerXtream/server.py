@@ -1,10 +1,10 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-# Standard library imports
-import os
-import json
-import requests
+from json import load
+from os import remove
+from os.path import exists, getsize, join
+from requests import Session, codes
 from requests.adapters import HTTPAdapter, Retry
 
 try:
@@ -16,16 +16,16 @@ except ImportError:
 
 # Enigma2 components
 from Components.ActionMap import ActionMap
+from Components.config import ConfigEnableDisable, ConfigNumber, ConfigSelection, ConfigText, ConfigYesNo, NoSave, getConfigListEntry
 from Components.ConfigList import ConfigListScreen
-from Components.config import getConfigListEntry, NoSave, ConfigText, ConfigSelection, ConfigNumber, ConfigYesNo, ConfigEnableDisable
 from Components.Pixmap import Pixmap
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
 # Local application/library-specific imports
 from . import _
-from .plugin import skin_directory, playlist_file, cfg, playlists_json
 from .bmxStaticText import StaticText
+from .plugin import cfg, playlist_file, playlists_json, skin_directory
 
 hdr = {
     'User-Agent': str(cfg.useragent.value),
@@ -38,11 +38,11 @@ class BmxAddServer(ConfigListScreen, Screen):
         Screen.__init__(self, session)
         self.session = session
 
-        skin_path = os.path.join(skin_directory, cfg.skin.value)
-        skin = os.path.join(skin_path, "settings.xml")
+        skin_path = join(skin_directory, cfg.skin.value)
+        skin = join(skin_path, "settings.xml")
 
-        if os.path.exists("/var/lib/dpkg/status"):
-            skin = os.path.join(skin_path, "DreamOS/settings.xml")
+        if exists("/var/lib/dpkg/status"):
+            skin = join(skin_path, "DreamOS/settings.xml")
 
         with open(skin, "r") as f:
             self.skin = f.read()
@@ -176,13 +176,13 @@ class BmxAddServer(ConfigListScreen, Screen):
         playlists_all = []
 
         # Check if the playlist file exists and is not empty
-        if os.path.exists(playlists_json) and os.path.getsize(playlists_json) > 0:
+        if exists(playlists_json) and getsize(playlists_json) > 0:
             try:
                 with open(playlists_json) as f:
-                    playlists_all = json.load(f)
+                    playlists_all = load(f)
             except Exception as e:
                 print("Error loading playlist JSON:", e)
-                os.remove(playlists_json)
+                remove(playlists_json)
 
         return playlists_all
 
@@ -190,8 +190,8 @@ class BmxAddServer(ConfigListScreen, Screen):
         if not self["config"].isChanged():
             return
 
+        self.name = self.nameCfg.value.strip()
         if self.playlist_type_cfg.value == "standard":
-            self.name = self.nameCfg.value.strip()
             protocol = self.protocolCfg.value
             domain = self.serverCfg.value.strip().lower()
             port = self.portCfg.value
@@ -208,12 +208,11 @@ class BmxAddServer(ConfigListScreen, Screen):
 
             valid = self.checkline()
         else:
-            name = self.nameCfg.value.strip()
             protocol = self.protocolCfg.value
             url = self.urlCfg.value.strip()
-            host = "{}{}".format(protocol, url)
+            host = f"{protocol}{url}"
 
-            playlistline = "{} #{}".format(host, name)
+            playlistline = f"{host} #{self.name}"
             self.apiline = host
 
             valid = self.checkline()
@@ -234,7 +233,7 @@ class BmxAddServer(ConfigListScreen, Screen):
             self.session.open(MessageBox, _("Name already used. Please enter a unique name."), MessageBox.TYPE_ERROR, timeout=10)
             return
 
-        if not os.path.exists(playlist_file):
+        if not exists(playlist_file):
             with open(playlist_file, "a") as f:
                 pass
 
@@ -259,14 +258,14 @@ class BmxAddServer(ConfigListScreen, Screen):
         retries = Retry(total=1, backoff_factor=1)
         adapter = HTTPAdapter(max_retries=retries)
 
-        with requests.Session() as http:
+        with Session() as http:
             http.mount("http://", adapter)
             http.mount("https://", adapter)
 
             try:
                 response = http.get(self.apiline, headers=hdr, timeout=15, verify=False, stream=True)
                 response.raise_for_status()
-                if response.status_code == requests.codes.ok:
+                if response.status_code == codes.ok:
                     try:
                         if self.playlist_type_cfg.value == "standard":
                             json_response = response.json()

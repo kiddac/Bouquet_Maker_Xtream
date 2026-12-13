@@ -1,23 +1,16 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-# Standard library imports
-import os
+from os.path import exists, join
+
+from enigma import ePoint
 
 # Enigma2 components
+from Screens import Standby
 from Components.ActionMap import ActionMap
+from Components.config import ConfigSelection, ConfigText, ConfigYesNo, config, configfile, getConfigListEntry
 from Components.ConfigList import ConfigListScreen
 from Components.Pixmap import Pixmap
-from Components.config import (
-    ConfigSelection,
-    ConfigText,
-    ConfigYesNo,
-    config,
-    configfile,
-    getConfigListEntry,
-)
-
-from Screens import Standby
 from Screens.InputBox import PinInput
 from Screens.LocationBox import LocationBox
 from Screens.MessageBox import MessageBox
@@ -26,8 +19,8 @@ from Tools.BoundFunction import boundFunction
 
 # Local application/library-specific imports
 from . import _
-from .plugin import bmxAutoStartTimer, cfg, skin_directory, refresh_playlist_choices, refresh_playlist_paths
 from .bmxStaticText import StaticText
+from .plugin import bmxAutoStartTimer, cfg, skin_directory
 
 
 class ProtectedScreen:
@@ -69,10 +62,10 @@ class BmxSettings(ConfigListScreen, Screen, ProtectedScreen):
 
         self.session = session
 
-        skin_path = os.path.join(skin_directory, cfg.skin.value)
-        skin = os.path.join(skin_path, "settings.xml")
-        if os.path.exists("/var/lib/dpkg/status"):
-            skin = os.path.join(skin_path, "DreamOS/settings.xml")
+        skin_path = join(skin_directory, cfg.skin.value)
+        skin = join(skin_path, "settings.xml")
+        if exists("/var/lib/dpkg/status"):
+            skin = join(skin_path, "DreamOS/settings.xml")
 
         with open(skin, "r") as f:
             self.skin = f.read()
@@ -121,8 +114,6 @@ class BmxSettings(ConfigListScreen, Screen, ProtectedScreen):
             else:
                 self.close()
         elif answer:
-            cfg.location.cancel()
-            refresh_playlist_choices()
             for x in self["config"].list:
                 x[1].cancel()
 
@@ -137,14 +128,13 @@ class BmxSettings(ConfigListScreen, Screen, ProtectedScreen):
         if self["config"].isChanged():
             for x in self["config"].list:
                 x[1].save()
-            refresh_playlist_paths()
             cfg.save()
             configfile.save()
 
             if bmxAutoStartTimer is not None:
                 bmxAutoStartTimer.update()
 
-            if self.org_main != cfg.main.value or self.local_location != cfg.local_location.value or self.org_catchup_on != cfg.catchup_on.value:
+            if self.org_main != cfg.main.value or self.location != cfg.location.value or self.local_location != cfg.local_location.value or self.org_catchup_on != cfg.catchup_on.value:
                 self.changedFinished()
 
         self.clear_caches()
@@ -161,11 +151,9 @@ class BmxSettings(ConfigListScreen, Screen, ProtectedScreen):
             self.close()
 
     def initConfig(self):
-        refresh_playlist_choices()
         self.cfg_skin = getConfigListEntry(_("Select skin"), cfg.skin)
         self.cfg_useragent = getConfigListEntry(_("Select fake web user-agent"), cfg.useragent)
-        self.cfg_location = getConfigListEntry(_("Playlist files location"), cfg.location)
-        self.cfg_playlist_name = getConfigListEntry(_("Active playlist file"), cfg.playlist_name)
+        self.cfg_location = getConfigListEntry(_("Playlist files location") + _(" *Restart GUI Required"), cfg.location)
         self.cfg_local_location = getConfigListEntry(_("Local M3U File location") + _(" *Restart GUI Required"), cfg.local_location)
         self.cfg_live_type = getConfigListEntry(_("Default LIVE stream type"), cfg.live_type)
         self.cfg_vod_type = getConfigListEntry(_("Default VOD/SERIES stream type"), cfg.vod_type)
@@ -183,6 +171,7 @@ class BmxSettings(ConfigListScreen, Screen, ProtectedScreen):
         self.cfg_catchup_end = getConfigListEntry(_("Margin after Catchup (mins)"), cfg.catchup_end)
         self.cfg_groups = getConfigListEntry(_("Group bouquets into their own folder"), cfg.groups)
         self.org_main = cfg.main.getValue()
+        self.location = cfg.location.getValue()
         self.local_location = cfg.local_location.getValue()
         self.org_catchup_on = cfg.catchup_on.getValue()
         self.cfg_autoupdateprompt = getConfigListEntry(_("Prompt if plugin update available"), cfg.autoupdateprompt)
@@ -194,7 +183,6 @@ class BmxSettings(ConfigListScreen, Screen, ProtectedScreen):
             self.cfg_autoupdateprompt,
             self.cfg_useragent,
             self.cfg_location,
-            self.cfg_playlist_name,
             self.cfg_local_location,
             self.cfg_skip_playlists_screen,
             self.cfg_autoupdate,
@@ -220,7 +208,6 @@ class BmxSettings(ConfigListScreen, Screen, ProtectedScreen):
         self.handleInputHelpers()
 
     def handleInputHelpers(self):
-        from enigma import ePoint
         currConfig = self["config"].getCurrent()
 
         if currConfig is not None:
@@ -306,8 +293,6 @@ class BmxSettings(ConfigListScreen, Screen, ProtectedScreen):
     def openDirectoryBrowserCB(self, path):
         if path is not None:
             cfg.location.setValue(path)
-            refresh_playlist_choices(path)
-            self.createSetup()
         return
 
     def openDirectoryBrowserCB2(self, path):
