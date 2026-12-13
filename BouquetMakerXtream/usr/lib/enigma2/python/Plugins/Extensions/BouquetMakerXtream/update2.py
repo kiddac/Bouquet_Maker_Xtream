@@ -115,22 +115,6 @@ class BmxUpdate(Screen):
         else:
             self.close()
 
-    """
-    def loadPlaylistStores(self):
-        # Keep ownership outside playlist dictionaries so no bookkeeping is
-        # written to disk, and identical URLs in different stores stay separate.
-        self.playlist_stores = load_playlist_stores(dir_etc, cfg.playlists_json.value)
-        self.playlists_all = []
-        self.playlist_sources = {}
-        for path, playlists in self.playlist_stores:
-            self.playlists_all.extend(playlists)
-            for playlist in playlists:
-                self.playlist_sources[id(playlist)] = (path, playlists)
-        self.bouquets = [playlist for playlist in self.playlists_all
-                         if playlist["playlist_info"].get("bouquet") is True]
-        self.bouquets_len = len(self.bouquets)
-        """
-
     def void(self):
         pass
 
@@ -250,13 +234,6 @@ class BmxUpdate(Screen):
             self.live_streams_api = self.player_api + "&action=get_live_streams"
             self.vod_streams_api = self.player_api + "&action=get_vod_streams"
             self.series_streams_api = self.player_api + "&action=get_series"
-
-            """
-            self.url_list = [[self.live_categories_api, 0], [self.live_streams_api, 3]]
-
-            if self.settings.get("live_combine_categories", False):
-                self.url_list = [[self.live_categories_api, 0], [self.live_streams_api + "&category_id=0", 3]]
-                """
 
             if self.settings["show_live"]:
                 self.nextJob(_("Downloading live data..."), self.downloadXtreamLive)

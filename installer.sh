@@ -3,10 +3,7 @@
 
 description="
 What is new:
-REVERTED THE FOLLOWING UPDATES DUE TO MESSED UP CODE
-Updated all translation - AI used - might need human corrections
-New Main settings - Active playlist file
-New Bouquet settings - Combine selected LIVE categories into ALL bouquet
+Emergency fixes due to mutliple crashes
 "
 
 PLUGINPATH=/usr/lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream

@@ -119,7 +119,6 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
         show_series = glob.current_playlist["settings"]["show_series"]
         live_category_order = glob.current_playlist["settings"]["live_category_order"]
         live_stream_order = glob.current_playlist["settings"]["live_stream_order"]
-        # live_combine_categories = glob.current_playlist["settings"]["live_combine_categories"]
         vod_category_order = glob.current_playlist["settings"]["vod_category_order"]
         vod_stream_order = glob.current_playlist["settings"]["vod_stream_order"]
 
@@ -135,7 +134,6 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
 
         self.live_category_order_cfg = NoSave(ConfigSelection(default=live_category_order, choices=[("original", _("Original Order")), ("alphabetical", _("A-Z"))]))
         self.live_stream_order_cfg = NoSave(ConfigSelection(default=live_stream_order, choices=[("original", _("Original Order")), ("alphabetical", _("A-Z")), ("added", _("Newest"))]))
-        # self.live_combine_categories_cfg = NoSave(ConfigYesNo(default=live_combine_categories))
         self.vod_category_order_cfg = NoSave(ConfigSelection(default=vod_category_order, choices=[("original", _("Original Order")), ("alphabetical", _("A-Z"))]))
         self.vod_stream_order_cfg = NoSave(ConfigSelection(default=vod_stream_order, choices=[("original", _("Original Order")), ("alphabetical", _("A-Z")), ("added", _("Newest"))]))
 
@@ -166,7 +164,6 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
             self.list.append(getConfigListEntry(_("Show LIVE category if available:"), self.show_live_cfg))
             if self.show_live_cfg.value:
                 self.list.append(getConfigListEntry(_("Stream Type LIVE:"), self.live_type_cfg))
-                # self.list.append(getConfigListEntry(_("Combine selected LIVE categories into ALL bouquet:"), self.live_combine_categories_cfg))
                 self.list.append(getConfigListEntry(_("LIVE category bouquet order"), self.live_category_order_cfg))
                 self.list.append(getConfigListEntry(_("LIVE stream bouquet order"), self.live_stream_order_cfg))
 
@@ -308,7 +305,6 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
             vod_category_order = self.vod_category_order_cfg.value
             live_stream_order = self.live_stream_order_cfg.value
             vod_stream_order = self.vod_stream_order_cfg.value
-            # live_combine_categories = self.live_combine_categories_cfg.value
             prefix_name = self.prefix_name_cfg.value
 
             glob.current_playlist["playlist_info"]["name"] = iptvname
@@ -319,7 +315,6 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
             glob.current_playlist["settings"]["live_type"] = live_type
             glob.current_playlist["settings"]["vod_type"] = vod_type
             glob.current_playlist["settings"]["live_category_order"] = live_category_order
-            # glob.current_playlist["settings"]["live_combine_categories"] = live_combine_categories
             glob.current_playlist["settings"]["vod_category_order"] = vod_category_order
             glob.current_playlist["settings"]["live_stream_order"] = live_stream_order
             glob.current_playlist["settings"]["vod_stream_order"] = vod_stream_order
@@ -404,8 +399,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
                     self.playlists_all[idx]["settings"]["live_type"] = glob.current_playlist["settings"]["live_type"]
                     self.playlists_all[idx]["settings"]["vod_type"] = glob.current_playlist["settings"]["vod_type"]
                     self.playlists_all[idx]["settings"]["live_category_order"] = glob.current_playlist["settings"]["live_category_order"]
-                    self.playlists_all[idx]["settings"]["live_combine_categories"] = glob.current_playlist["settings"]["live_combine_categories"]
-                    # self.playlists_all[idx]["settings"]["vod_category_order"] = glob.current_playlist["settings"]["vod_category_order"]
+                    self.playlists_all[idx]["settings"]["vod_category_order"] = glob.current_playlist["settings"]["vod_category_order"]
                     self.playlists_all[idx]["settings"]["live_stream_order"] = glob.current_playlist["settings"]["live_stream_order"]
                     self.playlists_all[idx]["settings"]["vod_stream_order"] = glob.current_playlist["settings"]["vod_stream_order"]
 

@@ -1,11 +1,8 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-# from .plugin import cfg, pythonVer, debugs, dir_etc
 from .plugin import playlists_json, cfg, pythonVer, debugs
 from . import bouquet_globals as glob
-# from .playliststorage import playlist_json_files, read_playlist_json
-
 from enigma import eDVBDB
 from requests.adapters import HTTPAdapter
 
@@ -46,7 +43,7 @@ def clean_names(streams, category=None):
     superscript_found = False
 
     for i, item in enumerate(streams):
-        value = item.get(field)
+        value = item.get(field) if isinstance(item, dict) else None
         if isinstance(value, str):
             # Only scan for known superscript chars
             if any(ch in superscript_chars for ch in value):
@@ -73,15 +70,6 @@ def getPlaylistJson():
                 playlists_all = json.load(f)
             except:
                 os.remove(playlists_json)
-    """
-    if os.path.isfile(cfg.playlists_json.value) and os.stat(cfg.playlists_json.value).st_size > 0:
-        with open(cfg.playlists_json.value) as f:
-            try:
-                playlists_all = json.load(f)
-            except:
-                os.remove(cfg.playlists_json.value)
-
-                """
     return playlists_all
 
 
@@ -289,33 +277,10 @@ def _isBmxBouquet(filename):
     ) and filename.endswith(".tv")
 
 
-def reconcileGeneratedArtifacts(playlists, bouquet_directory="/etc/enigma2", epg_directory="/etc/epgimport"):
+def reconcileGeneratedArtifacts(playlists, bouquet_directory="/etc/enigma2",
+                                epg_directory="/etc/epgimport"):
     """Remove generated bouquet and EPG artifacts for deleted playlist names."""
     import xml.etree.ElementTree as ET
-
-    """
-    # Bouquet files share a global namespace. Inactive playlist files must not
-    # be treated as deleted providers when the active file changes.
-    known_playlists = list(playlists or [])
-    active_json = os.path.normcase(os.path.abspath(cfg.playlists_json.value))
-    try:
-        for path in playlist_json_files(dir_etc, cfg.playlists_json.value):
-            if not include_active_store and os.path.normcase(os.path.abspath(path)) == active_json:
-                continue
-            known_playlists.extend(read_playlist_json(path))
-    except (IOError, OSError, ValueError):
-        # A store with unreadable ownership must never trigger deletion.
-        return False
-
-    valid_names = set()
-    for playlist in known_playlists:
-        try:
-            name = safeName(playlist["playlist_info"]["name"])
-            if name:
-                valid_names.add(name)
-        except Exception:
-            continue
-            """
 
     valid_names = set()
     for playlist in playlists or []:
