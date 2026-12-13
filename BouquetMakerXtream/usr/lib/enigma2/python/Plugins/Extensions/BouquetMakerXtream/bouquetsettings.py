@@ -1,22 +1,23 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-from . import _
-from . import bouquet_globals as glob
-from . import globalfunctions as bmx
-from .bmxStaticText import StaticText
-from .plugin import cfg, epgimporter, playlist_file, playlists_json, skin_directory, debugs
+from json import dump
+from os import system
+from os.path import exists, isfile, join
 
-import json
-import os
+from enigma import ePoint
 
+# Enigma2 components
 from Components.ActionMap import ActionMap
 from Components.config import ConfigEnableDisable, ConfigSelection, ConfigSelectionNumber, ConfigText, ConfigYesNo, NoSave, getConfigListEntry
 from Components.ConfigList import ConfigListScreen
 from Components.Pixmap import Pixmap
-from enigma import ePoint
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
+
+from . import _, bouquet_globals as glob, globalfunctions as bmx
+from .bmxStaticText import StaticText
+from .plugin import cfg, debugs, epgimporter, playlist_file, playlists_json, skin_directory
 
 try:
     from urlparse import parse_qs, urlparse
@@ -33,11 +34,11 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
 
         self.session = session
 
-        skin_path = os.path.join(skin_directory, cfg.skin.getValue())
-        skin = os.path.join(skin_path, "settings.xml")
+        skin_path = join(skin_directory, cfg.skin.getValue())
+        skin = join(skin_path, "settings.xml")
 
-        if os.path.exists("/var/lib/dpkg/status"):
-            skin = os.path.join(skin_path, "DreamOS/settings.xml")
+        if exists("/var/lib/dpkg/status"):
+            skin = join(skin_path, "DreamOS/settings.xml")
 
         with open(skin, "r") as f:
             self.skin = f.read()
@@ -78,9 +79,9 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
             print("*** clearcaches ***")
 
         try:
-            os.system("echo 1 > /proc/sys/vm/drop_caches")
-            os.system("echo 2 > /proc/sys/vm/drop_caches")
-            os.system("echo 3 > /proc/sys/vm/drop_caches")
+            system("echo 1 > /proc/sys/vm/drop_caches")
+            system("echo 2 > /proc/sys/vm/drop_caches")
+            system("echo 3 > /proc/sys/vm/drop_caches")
         except:
             pass
 
@@ -97,15 +98,15 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
         live_stream_type_choices = [("1", "DVB(1)"), ("4097", "IPTV(4097)")]
         vod_stream_type_choices = [("4097", "IPTV(4097)")]
 
-        if os.path.exists("/usr/bin/gstplayer"):
+        if exists("/usr/bin/gstplayer"):
             live_stream_type_choices.append(("5001", "GStreamer(5001)"))
             vod_stream_type_choices.append(("5001", "GStreamer(5001)"))
 
-        if os.path.exists("/usr/bin/exteplayer3"):
+        if exists("/usr/bin/exteplayer3"):
             live_stream_type_choices.append(("5002", "ExtePlayer(5002)"))
             vod_stream_type_choices.append(("5002", "ExtePlayer(5002)"))
 
-        if os.path.exists("/usr/bin/apt-get"):
+        if exists("/usr/bin/apt-get"):
             live_stream_type_choices.append(("8193", "DreamOS GStreamer(8193)"))
             vod_stream_type_choices.append(("8193", "DreamOS GStreamer(8193)"))
 
@@ -352,7 +353,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
 
             if glob.current_playlist["playlist_info"]["playlist_type"] != "local":
                 # Update playlists.txt file
-                if not os.path.isfile(playlist_file):
+                if not isfile(playlist_file):
                     with open(playlist_file, "w+") as f:
                         f.close()
 
@@ -404,8 +405,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
                     self.playlists_all[idx]["settings"]["live_type"] = glob.current_playlist["settings"]["live_type"]
                     self.playlists_all[idx]["settings"]["vod_type"] = glob.current_playlist["settings"]["vod_type"]
                     self.playlists_all[idx]["settings"]["live_category_order"] = glob.current_playlist["settings"]["live_category_order"]
-                    self.playlists_all[idx]["settings"]["live_combine_categories"] = glob.current_playlist["settings"]["live_combine_categories"]
-                    # self.playlists_all[idx]["settings"]["vod_category_order"] = glob.current_playlist["settings"]["vod_category_order"]
+                    self.playlists_all[idx]["settings"]["vod_category_order"] = glob.current_playlist["settings"]["vod_category_order"]
                     self.playlists_all[idx]["settings"]["live_stream_order"] = glob.current_playlist["settings"]["live_stream_order"]
                     self.playlists_all[idx]["settings"]["vod_stream_order"] = glob.current_playlist["settings"]["vod_stream_order"]
 
@@ -426,7 +426,7 @@ class BmxBouquetSettings(ConfigListScreen, Screen):
             print("*** writeJsonFile ***")
 
         with open(playlists_json, "w") as f:
-            json.dump(self.playlists_all, f, indent=4)
+            dump(self.playlists_all, f, indent=4)
         self.clearCaches()
 
         from . import choosecategories
