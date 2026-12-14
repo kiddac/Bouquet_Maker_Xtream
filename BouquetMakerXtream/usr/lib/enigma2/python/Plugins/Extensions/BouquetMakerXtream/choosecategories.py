@@ -1,22 +1,23 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-from . import _
-from . import parsem3u
-from . import bouquet_globals as glob
-from . import globalfunctions as bmx
-from .bmxStaticText import StaticText
-from .plugin import cfg, common_path, playlists_json, skin_directory, debugs, dir_etc
+from json import dump
+from os import system
+from os.path import join
 
+from enigma import eTimer
+
+# Enigma2 components
 from Components.ActionMap import ActionMap
 from Components.Pixmap import Pixmap
 from Components.Sources.List import List
-from enigma import eTimer
+from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Tools.LoadPixmap import LoadPixmap
 
-import json
-import os
+from . import _, bouquet_globals as glob, globalfunctions as bmx, parsem3u
+from .bmxStaticText import StaticText
+from .plugin import cfg, common_path, debugs, playlists_json, skin_directory
 
 
 def _safe_int(value, default=0):
@@ -31,8 +32,8 @@ class BmxChooseCategories(Screen):
         Screen.__init__(self, session)
         self.session = session
 
-        skin_path = os.path.join(skin_directory, cfg.skin.getValue())
-        skin = os.path.join(skin_path, "categories.xml")
+        skin_path = join(skin_directory, cfg.skin.getValue())
+        skin = join(skin_path, "categories.xml")
         with open(skin, "r") as f:
             self.skin = f.read()
 
@@ -354,64 +355,35 @@ class BmxChooseCategories(Screen):
         self.loadSeries()
 
     def downloadExternal(self):
-        if debugs:
-            print("*** downloadExternal ***")
-
-        self.level = 1
-
-        try:
-            self["splash"].show()
-        except:
-            pass
-
-        response = bmx.downloadM3U8File(self.external_url)
-
-        if response:
-            self.parseFullM3u8Data(response)
-            response = None
-
-        try:
-            self["splash"].hide()
-        except:
-            pass
-
-        self.loadLive()
+        self.loadPlaylist(self.external_url)
 
     def parseLocal(self):
-        if debugs:
-            print("*** parseLocal (load local file) ***")
+        # The M3U parser opens the file from the configured local directory.
+        self.loadPlaylist()
 
+    def loadPlaylist(self, url=None):
         self.level = 1
-
+        self["splash"].show()
         try:
-            self["splash"].show()
-        except:
-            pass
-
-        # Build the full local file path
-        local_path = os.path.join(dir_etc, self.local_file)
-
-        # Check if the file exists before reading
-        if os.path.exists(local_path):
-            try:
-                with open(local_path, "r") as f:
-                    response = f.read()
-                if response:
-                    self.parseFullM3u8Data(response)
-                    response = None
-            except Exception as e:
-                if debugs:
-                    print("Error reading local file:", e)
-        else:
-            if debugs:
-                print("Local file not found:", local_path)
-
-        try:
+            response = bmx.downloadM3U8File(url) if url is not None else None
+            if url is not None and not response:
+                self.playlistError()
+                return
+            self.parseFullM3u8Data(response)
+        except (IOError, OSError, ValueError, TypeError, LookupError, AttributeError) as error:
+            print("[BouquetMakerXtream] Unable to load playlist (%s)." % type(error).__name__)
+            self.playlistError()
+            return
+        finally:
             self["splash"].hide()
-        except:
-            pass
 
+        if not (self.live_streams or self.vod_streams or self.series_streams):
+            self.playlistError()
+            return
         self.loadLive()
+
+    def playlistError(self):
+        self.session.openWithCallback(lambda *args: self.close(), MessageBox, _("Could not load any channels from the M3U playlist. Please check the file or URL and the selected categories."), type=MessageBox.TYPE_ERROR)
 
     def loadLive(self):
         if debugs:
@@ -656,13 +628,13 @@ class BmxChooseCategories(Screen):
 
     def buildListEntry(self, id, name, hidden):
         if hidden:
-            pixmap = LoadPixmap(cached=True, path=os.path.join(common_path, "lock_hidden.png"))
+            pixmap = LoadPixmap(cached=True, path=join(common_path, "lock_hidden.png"))
         else:
-            pixmap = LoadPixmap(cached=True, path=os.path.join(common_path, "lock_on.png"))
+            pixmap = LoadPixmap(cached=True, path=join(common_path, "lock_on.png"))
         return (pixmap, str(name), str(id), hidden)
 
     def buildListEntry2(self, id, name, hidden):
-        pixmap = LoadPixmap(cached=True, path=os.path.join(common_path, "lock_disabled.png"))
+        pixmap = LoadPixmap(cached=True, path=join(common_path, "lock_disabled.png"))
         return (pixmap, str(name), str(id), hidden)
 
     def refresh(self):
@@ -874,16 +846,16 @@ class BmxChooseCategories(Screen):
         self.clearCaches()
 
         with open(playlists_json, "w") as f:
-            json.dump(self.playlists_all, f, indent=4)
+            dump(self.playlists_all, f, indent=4)
 
     def clearCaches(self):
         if debugs:
             print("*** clearcaches ***")
 
         try:
-            os.system("echo 1 > /proc/sys/vm/drop_caches")
-            os.system("echo 2 > /proc/sys/vm/drop_caches")
-            os.system("echo 3 > /proc/sys/vm/drop_caches")
+            system("echo 1 > /proc/sys/vm/drop_caches")
+            system("echo 2 > /proc/sys/vm/drop_caches")
+            system("echo 3 > /proc/sys/vm/drop_caches")
         except:
             pass
 

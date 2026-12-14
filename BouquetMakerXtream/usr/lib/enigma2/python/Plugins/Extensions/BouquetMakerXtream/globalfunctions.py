@@ -1,15 +1,16 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-from .plugin import playlists_json, cfg, pythonVer, debugs
-from . import bouquet_globals as glob
-from enigma import eDVBDB
-from requests.adapters import HTTPAdapter
-
 import json
 import os
 import re
 import requests
+from requests.adapters import HTTPAdapter
+
+from enigma import eDVBDB
+
+from . import bouquet_globals as glob
+from .plugin import cfg, debugs, playlists_json, pythonVer
 
 hdr = {
     'User-Agent': str(cfg.useragent.value)
@@ -177,6 +178,18 @@ def downloadXtreamApiCategory(url):
             print("Request failed:", e)
             response = []
 
+    # A provider may return a JSON error instead of a list of records.
+    if not isinstance(response, list):
+        return category, []
+    isCategory = category in (0, 1, 2)
+    nameKey = "category_name" if isCategory else "name"
+    for item in response:
+        if not isinstance(item, dict):
+            return category, []
+        name = item.get(nameKey)
+        if (isCategory or name) and not isinstance(name, (str, type(u""))):
+            return category, []
+
     if pythonVer == 3:
         response = clean_names(response, category)
 
@@ -246,6 +259,8 @@ def purge(my_dir, pattern):
 
 def _isValidBmxBouquet(filename, valid_names):
     """Return True when a generated bouquet belongs to a current playlist."""
+    if isinstance(filename, bytes):
+        filename = filename.decode("utf-8", "replace")
     user_prefix = "userbouquet.bouquetmakerxtream_"
     sub_prefix = "subbouquet.bouquetmakerxtream_"
 
@@ -359,7 +374,8 @@ def reconcileGeneratedArtifacts(playlists, bouquet_directory="/etc/enigma2",
     for filename in os.listdir(epg_directory):
         if not (filename.startswith(channel_prefix) and filename.endswith(channel_suffix)):
             continue
-        if filename in valid_channel_files:
+        channelName = filename.decode("utf-8", "replace") if isinstance(filename, bytes) else filename
+        if channelName in valid_channel_files:
             continue
         try:
             os.remove(os.path.join(epg_directory, filename))

@@ -1,23 +1,21 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-from . import _
-from . import parsem3u
-from . import seriesparsem3u
-from . import bouquet_globals as glob
-from . import bouquetorder
-from . import globalfunctions as bmx
-from .plugin import epgimporter, screenwidth, cfg, playlists_json, skin_directory, dir_etc, debugs
+from os import linesep, stat, system
+from os.path import exists, isfile, join
 
+from enigma import eTimer
+
+# Enigma2 components
 from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.ProgressBar import ProgressBar
-from enigma import eTimer
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 
-import json
-import os
+from . import _, bouquet_globals as glob, bouquetorder, globalfunctions as bmx, parsem3u, seriesparsem3u
+from .playliststorage import playlist_json_files, read_playlist_json, write_playlist_json
+from .plugin import cfg, debugs, dir_etc, epgimporter, playlists_json, pythonVer, screenwidth, skin_directory
 
 
 def _safe_int(value, default=0):
@@ -38,15 +36,134 @@ except:
     pass
 
 
-class BmxUpdate(Screen):
+class PlaylistUpdateMixin(object):
+	"""Run the bouquet builder for all providers, keeping their stores separate."""
+
+	def loadPlaylistStores(self):
+		self.playlists_all = []
+		self.playlist_sources = {}
+		self.bouquets = []
+		self.updatedCount = 0
+		complete = True
+		try:
+			paths = playlist_json_files(dir_etc, playlists_json)
+		except (IOError, OSError) as error:
+			print("[BouquetMakerXtream] Unable to list playlist stores: %s" % error)
+			paths = []
+		for path in paths:
+			try:
+				playlists = read_playlist_json(path)
+			except (IOError, OSError, ValueError) as error:
+				print("[BouquetMakerXtream] Unable to read playlist store %s: %s" % (path, error))
+				complete = False
+				continue
+			self.playlists_all.extend(playlists)
+			for playlist in playlists:
+				info = playlist["playlist_info"]
+				if not isinstance(info.get("name"), (str, type(u""))) or not info["name"].strip():
+					complete = False
+					continue
+				if info.get("bouquet") is not True or info.get("playlist_type") not in ("xtream", "external", "local"):
+					continue
+				settings = playlist.get("settings")
+				if not info.get("full_url") or not isinstance(settings, dict) or not isinstance(playlist.get("data"), dict):
+					continue
+				if info["playlist_type"] == "xtream" and not all(key in info for key in ("player_api", "xmltv_api", "username", "password", "output", "protocol", "domain", "port")):
+					continue
+				# Without a selected section there is no next job to finish the update.
+				sections = ("show_live", "show_vod", "show_series")
+				if not all(key in settings for key in sections) or not any(settings[key] for key in sections):
+					continue
+				self.bouquets.append(playlist)
+				# Different files may contain the same provider URL.
+				self.playlist_sources[id(playlist)] = (path, playlists)
+		self.bouquets_len = len(self.bouquets)
+		# Missing ownership information must never trigger bouquet removal.
+		if complete and self.playlists_all:
+			bmx.reconcileGeneratedArtifacts(self.playlists_all)
+
+	def updateJson(self):
+		playlist = self.bouquets[self.bouq]
+		path, playlists = self.playlist_sources[id(playlist)]
+		for key in ("live_categories", "vod_categories", "series_categories", "live_streams", "vod_streams", "series_streams"):
+			playlist["data"][key] = []
+		write_playlist_json(path, playlists)
+
+	def finished(self):
+		try:
+			self.updateJson()
+			self.updatedCount += 1
+		except (IOError, OSError, ValueError) as error:
+			print("[BouquetMakerXtream] Unable to save playlist store: %s" % error)
+		self.clearCaches()
+		self.nextPlaylist()
+
+	def nextPlaylist(self):
+		self.bouq += 1
+		self.loopPlaylists()
+
+	def loopPlaylists(self):
+		if self.bouq < self.bouquets_len:
+			self.bouquetLoop()
+		elif self.runtype == "manual":
+			try:
+				self.session.openWithCallback(self.done, MessageBox, str(self.updatedCount) + _(" Providers IPTV Updated"), MessageBox.TYPE_INFO, timeout=5)
+			except RuntimeError:
+				self.done()
+		else:
+			self.done()
+
+	def done(self, answer=None):
+		try:
+			if self.bouquet_order_saved:
+				bouquetorder.restore_bouquet_order(dir_etc)
+			bmx.refreshBouquets()
+		finally:
+			self.close()
+
+	def prepareXtreamUpdate(self, categories, streams):
+		# Keep the existing bouquets if the first enabled section could not be loaded.
+		if not categories or not streams:
+			self.nextPlaylist()
+			return False
+		self.deleteExistingRefs()
+		return True
+
+	def downloadExternal(self):
+		self.updateM3u(self.external_url)
+
+	def parseLocal(self):
+		# The parser reads local files from the configured playlist directory.
+		self.updateM3u()
+
+	def updateM3u(self, url=None):
+		try:
+			response = bmx.downloadM3U8File(url) if url is not None else None
+			if url is not None and not response:
+				self.nextPlaylist()
+				return
+			self.parseFullM3u8Data(response)
+		except (IOError, OSError, ValueError, TypeError, LookupError, AttributeError) as error:
+			print("[BouquetMakerXtream] Unable to load playlist (%s)." % type(error).__name__)
+			self.nextPlaylist()
+			return
+
+		if not (self.live_streams or self.vod_streams or self.series_streams):
+			self.nextPlaylist()
+			return
+		self.deleteExistingRefs()
+		self.nextJob(_("Processing live data..."), self.loadLive)
+
+
+class BmxUpdate(PlaylistUpdateMixin, Screen):
     def __init__(self, session, runtype):
         Screen.__init__(self, session)
         self.session = session
         self.runtype = runtype
 
         if self.runtype == "manual":
-            skin_path = os.path.join(skin_directory, cfg.skin.getValue())
-            skin = os.path.join(skin_path, "progress.xml")
+            skin_path = join(skin_directory, cfg.skin.getValue())
+            skin = join(skin_path, "progress.xml")
             with open(skin, "r") as f:
                 self.skin = f.read()
         else:
@@ -84,23 +201,14 @@ class BmxUpdate(Screen):
             "cancel": self.void,
         }, -2)
 
-        self.playlists_all = bmx.getPlaylistJson()
-
-        bmx.reconcileGeneratedArtifacts(self.playlists_all)
-
-        if self.playlists_all:
-            self.bouquets = [item for item in self.playlists_all if item["playlist_info"]["bouquet"] is True]
-            self.bouquets_len = len(self.bouquets)
-        else:
-            self.bouquets = []
-            self.bouquets_len = 0
+        self.loadPlaylistStores()
 
         if self.bouquets:
             grouped_bouquets = []
             for bouquet in self.bouquets:
                 playlist_name = bmx.safeName(bouquet["playlist_info"]["name"])
                 grouped_bouquets.append(
-                    "userbouquet.bouquetmakerxtream_" + str(playlist_name) + ".tv"
+                    "userbouquet.bouquetmakerxtream_" + playlist_name + ".tv"
                 )
             self.bouquet_order_saved = bouquetorder.save_bouquet_order(
                 dir_etc,
@@ -118,18 +226,6 @@ class BmxUpdate(Screen):
     def void(self):
         pass
 
-    def loopPlaylists(self):
-        if self.bouq < self.bouquets_len:
-            self.bouquetLoop()
-        else:
-            if self.runtype == "manual":
-                try:
-                    self.session.openWithCallback(self.done, MessageBox, str(len(self.bouquets)) + _(" Providers IPTV Updated"), MessageBox.TYPE_INFO, timeout=5)
-                except:
-                    self.done()
-            else:
-                self.done()
-
     def bouquetLoop(self):
         glob.current_playlist = self.bouquets[self.bouq]
         glob.get_series_failed = False
@@ -146,6 +242,8 @@ class BmxUpdate(Screen):
         self.data = glob.current_playlist["data"]
         self.original_name = glob.original_name
         self.name = bmx.safeName(self.playlist_info["name"])
+        if pythonVer == 2:
+            self.name = self.name.encode("utf-8")
 
         if self.playlist_info["playlist_type"] == "xtream":
             self.progress_range += (
@@ -174,7 +272,6 @@ class BmxUpdate(Screen):
             self["progress"].setValue(self.progress_value)
 
         self["status"].setText(_("Updating Playlist %d of %d") % (self.bouq + 1, self.bouquets_len))
-        self.deleteExistingRefs()
 
         self.timer = eTimer()
 
@@ -247,10 +344,9 @@ class BmxUpdate(Screen):
             self.nextJob(_("Downloading external playlist..."), self.downloadExternal)
 
         elif self.playlist_info["playlist_type"] == "local":
-            self.local_file = self.playlist_info["full_url"]
             self.nextJob(_("Loading local playlist..."), self.parseLocal)
 
-        if self.playlist_info["playlist_type"] != "local":
+        if self.playlist_info["playlist_type"] == "xtream":
             protocol = self.playlist_info["protocol"]
             domain = self.playlist_info["domain"]
             port = self.playlist_info["port"]
@@ -302,6 +398,9 @@ class BmxUpdate(Screen):
                     self.live_streams = list(response)
                 response = None
 
+        if not self.prepareXtreamUpdate(self.live_categories, self.live_streams):
+            return
+
         self.progress_value += 1
         self["progress"].setValue(self.progress_value)
         self.nextJob(_("Processing live data..."), self.loadLive)
@@ -344,6 +443,9 @@ class BmxUpdate(Screen):
 
                 response = None
 
+        if not self.settings["show_live"] and not self.prepareXtreamUpdate(self.vod_categories, self.vod_streams):
+            return
+
         self.progress_value += 1
         self["progress"].setValue(self.progress_value)
         self.nextJob(_("Processing VOD data..."), self.loadVod)
@@ -383,47 +485,12 @@ class BmxUpdate(Screen):
                     self.series_streams = list(response)
                 response = None
 
+        if not self.settings["show_live"] and not self.settings["show_vod"] and not self.prepareXtreamUpdate(self.series_categories, self.series_streams):
+            return
+
         self.progress_value += 1
         self["progress"].setValue(self.progress_value)
         self.nextJob(_("Downloading series get.php file..."), self.loadSeries)
-
-    def downloadExternal(self):
-        if debugs:
-            print("*** downloadExternal ***")
-
-        response = bmx.downloadM3U8File(self.external_url)
-
-        if response:
-            self.parseFullM3u8Data(response)
-            response = None
-
-        self.progress_value += 1
-        self["progress"].setValue(self.progress_value)
-        self.nextJob(_("Processing external data..."), self.loadLive)
-
-    def parseLocal(self):
-        if debugs:
-            print("*** parseLocal (load local file) ***")
-
-        # Build the full local file path
-        local_path = os.path.join(dir_etc, self.local_file)
-
-        # Check if the file exists before reading
-        if os.path.exists(local_path):
-            try:
-                with open(local_path, "r") as f:
-                    response = f.read()
-                if response:
-                    self.parseFullM3u8Data(response)
-                    response = None
-            except Exception as e:
-                if debugs:
-                    print("Error reading local file:", e)
-        else:
-            if debugs:
-                print("Local file not found:", local_path)
-
-        self.nextJob(_("Processing local data..."), self.loadLive)
 
     def parseFullM3u8Data(self, response=None):
         if debugs:
@@ -1068,7 +1135,7 @@ class BmxUpdate(Screen):
         else:
             filename = "/etc/enigma2/userbouquet.bouquetmakerxtream_series_" + str(bouquet_title) + ".tv"
 
-        if not os.path.exists(filename):
+        if not exists(filename):
 
             output_string = ""
 
@@ -1309,8 +1376,8 @@ class BmxUpdate(Screen):
 
         # Ensure the top-level reference always has a valid target, including
         # builds where the provider returns no usable categories.
-        grouped_path = os.path.join("/etc/enigma2", groupname)
-        if not os.path.isfile(grouped_path):
+        grouped_path = join("/etc/enigma2", groupname)
+        if not isfile(grouped_path):
             with open(grouped_path, "w") as f:
                 f.write("#NAME " + str(self.playlist_info["name"]) + "\n")
             self.userbouquet = True
@@ -1324,10 +1391,10 @@ class BmxUpdate(Screen):
 
         file_path = "/etc/epgimport/"
         epg_filename = "bouquetmakerxtream." + str(self.name) + ".channels.xml"
-        channel_path = os.path.join(file_path, epg_filename)
+        channel_path = join(file_path, epg_filename)
         source_file = "/etc/epgimport/bouquetmakerxtream.sources.xml"
 
-        if not os.path.isfile(source_file) or os.stat(source_file).st_size == 0:
+        if not isfile(source_file) or stat(source_file).st_size == 0:
             with open(source_file, "w") as f:
                 xml_str = '<?xml version="1.0" encoding="utf-8"?>\n'
                 xml_str += "<sources>\n"
@@ -1393,9 +1460,9 @@ class BmxUpdate(Screen):
                 doc = minidom.parseString(xml_str)
                 xml_output = doc.toprettyxml(encoding="utf-8", indent="\t")
                 try:
-                    xml_output = os.linesep.join([s for s in xml_output.splitlines() if s.strip()])
+                    xml_output = linesep.join([s for s in xml_output.splitlines() if s.strip()])
                 except:
-                    xml_output = os.linesep.join([s for s in xml_output.decode().splitlines() if s.strip()])
+                    xml_output = linesep.join([s for s in xml_output.decode().splitlines() if s.strip()])
                 f.write(xml_output)
         except Exception as e:
             print(e)
@@ -1407,9 +1474,9 @@ class BmxUpdate(Screen):
             print("*** buildXmltvChannels ***")
         file_path = "/etc/epgimport/"
         epg_filename = "bouquetmakerxtream." + str(self.name) + ".channels.xml"
-        channel_path = os.path.join(file_path, epg_filename)
+        channel_path = join(file_path, epg_filename)
 
-        if not os.path.isfile(channel_path):
+        if not isfile(channel_path):
             open(channel_path, "a").close()
 
         with open(channel_path, "w") as f:
@@ -1427,38 +1494,8 @@ class BmxUpdate(Screen):
         if debugs:
             print("*** clearCaches ***")
         try:
-            os.system("echo 1 > /proc/sys/vm/drop_caches")
-            os.system("echo 2 > /proc/sys/vm/drop_caches")
-            os.system("echo 3 > /proc/sys/vm/drop_caches")
+            system("echo 1 > /proc/sys/vm/drop_caches")
+            system("echo 2 > /proc/sys/vm/drop_caches")
+            system("echo 3 > /proc/sys/vm/drop_caches")
         except:
             pass
-
-    def finished(self):
-        self.updateJson()
-        self.clearCaches()
-        self.bouq += 1
-        self.loopPlaylists()
-
-    def updateJson(self):
-        if debugs:
-            print("*** updateJson ***")
-        if self.playlists_all:
-            for index, playlists in enumerate(self.playlists_all):
-                if playlists["playlist_info"]["full_url"] == self.playlist_info["full_url"]:
-                    self.playlists_all[index]["playlist_info"]["bouquet"] = True
-                    self.playlists_all[index]["data"]["live_categories"] = []
-                    self.playlists_all[index]["data"]["vod_categories"] = []
-                    self.playlists_all[index]["data"]["series_categories"] = []
-                    self.playlists_all[index]["data"]["live_streams"] = []
-                    self.playlists_all[index]["data"]["vod_streams"] = []
-                    self.playlists_all[index]["data"]["series_streams"] = []
-                    break
-
-        with open(playlists_json, "w") as f:
-            json.dump(self.playlists_all, f, indent=4)
-
-    def done(self, answer=None):
-        if getattr(self, "bouquet_order_saved", False):
-            bouquetorder.restore_bouquet_order(dir_etc)
-        bmx.refreshBouquets()
-        self.close()
