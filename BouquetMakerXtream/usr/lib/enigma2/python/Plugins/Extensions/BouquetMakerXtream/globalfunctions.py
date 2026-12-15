@@ -133,7 +133,14 @@ def downloadXtreamApiCategory(url):
             print("Unexpected API response type:", type(response).__name__)
         response = []
 
-    response = [item for item in response if isinstance(item, dict)]
+    name_key = "category_name" if category in (0, 1, 2) else "name"
+
+    response = [
+        item for item in response
+        if isinstance(item, dict)
+        and isinstance(item.get(name_key), (str, type(u"")))
+        and item.get(name_key)
+    ]
 
     if pythonVer == 3:
         response = clean_names(response, category)
@@ -219,6 +226,9 @@ def purgeBouquets(name, epgimporter=False):
 
 def _isValidBmxBouquet(filename, valid_names):
     """Return True when a generated bouquet belongs to a current playlist."""
+    if isinstance(filename, bytes):
+        filename = filename.decode("utf-8", "replace")
+
     user_prefix = "userbouquet.bouquetmakerxtream_"
     sub_prefix = "subbouquet.bouquetmakerxtream_"
 
@@ -332,8 +342,12 @@ def reconcileGeneratedArtifacts(playlists, bouquet_directory="/etc/enigma2",
     for filename in os.listdir(epg_directory):
         if not (filename.startswith(channel_prefix) and filename.endswith(channel_suffix)):
             continue
-        if filename in valid_channel_files:
+
+        channel_name = filename.decode("utf-8", "replace") if isinstance(filename, bytes) else filename
+
+        if channel_name in valid_channel_files:
             continue
+
         try:
             os.remove(os.path.join(epg_directory, filename))
             changed = True

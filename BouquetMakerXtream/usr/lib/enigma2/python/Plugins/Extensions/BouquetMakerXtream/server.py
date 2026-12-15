@@ -190,8 +190,23 @@ class BmxAddServer(ConfigListScreen, Screen):
         if not self["config"].isChanged():
             return
 
+        self.name = self.nameCfg.value.strip()
+
+        if isinstance(self.name, bytes):
+            self.name = self.name.decode("utf-8")
+
+        # check name is not blank
+        if not self.name or len(self.name) < 3:
+            self.session.open(MessageBox, _("Bouquet name cannot be blank. Please enter a unique bouquet name. Minimum 3 characters."), MessageBox.TYPE_ERROR, timeout=10)
+            self.createSetup()
+            return
+
+        # check if name exists
+        if any(playlists["playlist_info"]["name"] == self.name for playlists in self.playlists_all):
+            self.session.open(MessageBox, _("Name already used. Please enter a unique name."), MessageBox.TYPE_ERROR, timeout=10)
+            return
+
         if self.playlist_type_cfg.value == "standard":
-            self.name = self.nameCfg.value.strip()
             protocol = self.protocolCfg.value
             domain = self.serverCfg.value.strip().lower()
             port = self.portCfg.value
@@ -203,43 +218,26 @@ class BmxAddServer(ConfigListScreen, Screen):
             media_type = "m3u_plus"
             output = self.outputCfg.value
 
-            playlistline = "{}/get.php?username={}&password={}&type={}&output={} #{}".format(host, username, password, media_type, output, self.name)
+            playlist_url = "{}/get.php?username={}&password={}&type={}&output={}".format(host, username, password, media_type, output)
             self.apiline = "{}/player_api.php?username={}&password={}".format(host, username, password)
 
-            valid = self.checkline()
         else:
-            name = self.nameCfg.value.strip()
             protocol = self.protocolCfg.value
             url = self.urlCfg.value.strip()
-            host = "{}{}".format(protocol, url)
-
-            playlistline = "{} #{}".format(host, name)
-            self.apiline = host
-
-            valid = self.checkline()
+            playlist_url = "{}{}".format(protocol, url)
+            self.apiline = playlist_url
 
         # check url has response
-        if not valid:
+        if not self.checkline():
             self.session.open(MessageBox, _("Details are not valid or unauthorised"), type=MessageBox.TYPE_INFO, timeout=5)
             return
 
-        # check name is not blank
-        if not self.name or len(self.name) < 3:
-            self.session.open(MessageBox, _("Bouquet name cannot be blank. Please enter a unique bouquet name. Minimum 2 characters."), MessageBox.TYPE_ERROR, timeout=10)
-            self.createSetup()
-            return
+        if isinstance(playlist_url, bytes):
+            playlist_url = playlist_url.decode("utf-8")
 
-        # check if name exists
-        if any(playlists["playlist_info"]["name"] == self.name for playlists in self.playlists_all):
-            self.session.open(MessageBox, _("Name already used. Please enter a unique name."), MessageBox.TYPE_ERROR, timeout=10)
-            return
+        with open(playlist_file, "ab") as f:
+            f.write(u"\n{} #{}\n".format(playlist_url, self.name).encode("utf-8"))
 
-        if not os.path.exists(playlist_file):
-            with open(playlist_file, "a") as f:
-                pass
-
-        with open(playlist_file, "a") as f:
-            f.write("\n{}\n".format(playlistline))
         self.session.open(MessageBox, _("Playlist added successfully."), type=MessageBox.TYPE_INFO, timeout=5)
         self.close()
 

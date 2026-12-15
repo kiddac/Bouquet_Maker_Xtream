@@ -3,7 +3,7 @@
 
 description="
 What is new:
-Emergency fixes due to mutliple crashes
+Improve playlist validation, error handling, Unicode compatibility and bouquet update reliability, reducing crashes and preventing unnecessary bouquet deletion.
 "
 
 PLUGINPATH=/usr/lib/enigma2/python/Plugins/Extensions/BouquetMakerXtream

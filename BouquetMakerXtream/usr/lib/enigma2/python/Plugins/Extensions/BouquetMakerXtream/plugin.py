@@ -51,7 +51,7 @@ pythonVer = sys.version_info.major
 
 isDreambox = os.path.exists("/usr/bin/apt-get")
 
-debugs = False
+debugs = True
 
 epgimporter = False
 if os.path.isdir("/usr/lib/enigma2/python/Plugins/Extensions/EPGImport"):

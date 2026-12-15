@@ -75,6 +75,7 @@ class BmxUpdate(Screen):
         self["progress"] = ProgressBar()
 
         self.bouq = 0
+        self.updated_count = 0
 
         if self.runtype == "manual":
             self["action"] = Label(_("Building Bouquets..."))
@@ -86,10 +87,15 @@ class BmxUpdate(Screen):
 
         self.playlists_all = bmx.getPlaylistJson()
 
-        bmx.reconcileGeneratedArtifacts(self.playlists_all)
+        if self.playlists_all:
+            bmx.reconcileGeneratedArtifacts(self.playlists_all)
 
         if self.playlists_all:
-            self.bouquets = [item for item in self.playlists_all if item["playlist_info"]["bouquet"] is True]
+            self.bouquets = [
+                item for item in self.playlists_all
+                if item["playlist_info"]["bouquet"] is True
+                and any(item["settings"].get(key) for key in ("show_live", "show_vod", "show_series"))
+            ]
             self.bouquets_len = len(self.bouquets)
         else:
             self.bouquets = []
@@ -124,7 +130,7 @@ class BmxUpdate(Screen):
         else:
             if self.runtype == "manual":
                 try:
-                    self.session.openWithCallback(self.done, MessageBox, str(len(self.bouquets)) + _(" Providers IPTV Updated"), MessageBox.TYPE_INFO, timeout=5)
+                    self.session.openWithCallback(self.done, MessageBox, str(self.updated_count) + _(" Providers IPTV Updated"), MessageBox.TYPE_INFO, timeout=5)
                 except:
                     self.done()
             else:
@@ -133,6 +139,7 @@ class BmxUpdate(Screen):
     def bouquetLoop(self):
         glob.current_playlist = self.bouquets[self.bouq]
         glob.get_series_failed = False
+        self.update_failed = False
 
         self.bouquet_tv = False
         self.userbouquet = False
@@ -174,8 +181,6 @@ class BmxUpdate(Screen):
             self["progress"].setValue(self.progress_value)
 
         self["status"].setText(_("Updating Playlist %d of %d") % (self.bouq + 1, self.bouquets_len))
-        self.deleteExistingRefs()
-
         self.timer = eTimer()
 
         try:
@@ -206,9 +211,6 @@ class BmxUpdate(Screen):
                 f.write(line)
 
         bmx.purgeBouquets(self.name, epgimporter)
-
-        if epgimporter:
-            bmx.purge("/etc/epgimport", "bouquetmakerxtream." + str(self.name))
 
     def makeUrlList(self):
         if self.playlist_info["playlist_type"] == "xtream":
@@ -244,10 +246,9 @@ class BmxUpdate(Screen):
             self.nextJob(_("Downloading external playlist..."), self.downloadExternal)
 
         elif self.playlist_info["playlist_type"] == "local":
-            self.local_file = self.playlist_info["full_url"]
             self.nextJob(_("Loading local playlist..."), self.parseLocal)
 
-        if self.playlist_info["playlist_type"] != "local":
+        if self.playlist_info["playlist_type"] == "xtream":
             protocol = self.playlist_info["protocol"]
             domain = self.playlist_info["domain"]
             port = self.playlist_info["port"]
@@ -258,6 +259,16 @@ class BmxUpdate(Screen):
         for j in str(full_url):
             value = ord(j)
             self.unique_ref += value
+
+    def prepareXtreamUpdate(self, categories, streams):
+        if not categories or not streams:
+            if debugs:
+                print("*** Skipping playlist update: no Xtream data ***")
+            self.nextPlaylist()
+            return False
+
+        self.deleteExistingRefs()
+        return True
 
     def downloadXtreamLive(self):
         if debugs:
@@ -298,6 +309,9 @@ class BmxUpdate(Screen):
                     )
                     self.live_streams = list(response)
                 response = None
+
+        if not self.prepareXtreamUpdate(self.live_categories, self.live_streams):
+            return
 
         self.progress_value += 1
         self["progress"].setValue(self.progress_value)
@@ -341,6 +355,12 @@ class BmxUpdate(Screen):
 
                 response = None
 
+        if not self.settings["show_live"]:
+            if not self.prepareXtreamUpdate(self.vod_categories, self.vod_streams):
+                return
+        elif not self.vod_categories or not self.vod_streams:
+            self.update_failed = True
+
         self.progress_value += 1
         self["progress"].setValue(self.progress_value)
         self.nextJob(_("Processing VOD data..."), self.loadVod)
@@ -380,6 +400,14 @@ class BmxUpdate(Screen):
                     self.series_streams = list(response)
                 response = None
 
+        if not self.settings["show_live"] and not self.settings["show_vod"]:
+            if not self.prepareXtreamUpdate(self.series_categories, self.series_streams):
+                return
+        elif not self.series_categories or not self.series_streams:
+            self.update_failed = True
+            self.finished()
+            return
+
         self.progress_value += 1
         self["progress"].setValue(self.progress_value)
         self.nextJob(_("Downloading series get.php file..."), self.loadSeries)
@@ -388,39 +416,43 @@ class BmxUpdate(Screen):
         if debugs:
             print("*** downloadExternal ***")
 
-        response = bmx.downloadM3U8File(self.external_url)
-
-        if response:
-            self.parseFullM3u8Data(response)
-            response = None
-
-        self.progress_value += 1
-        self["progress"].setValue(self.progress_value)
-        self.nextJob(_("Processing external data..."), self.loadLive)
+        self.updateM3u(self.external_url)
 
     def parseLocal(self):
         if debugs:
             print("*** parseLocal (load local file) ***")
 
-        # Build the full local file path
-        local_path = os.path.join(dir_etc, self.local_file)
+        self.updateM3u()
 
-        # Check if the file exists before reading
-        if os.path.exists(local_path):
-            try:
-                with open(local_path, "r") as f:
-                    response = f.read()
-                if response:
-                    self.parseFullM3u8Data(response)
-                    response = None
-            except Exception as e:
-                if debugs:
-                    print("Error reading local file:", e)
-        else:
+    def updateM3u(self, url=None):
+        try:
+            response = bmx.downloadM3U8File(url) if url is not None else None
+
+            if url is not None and not response:
+                self.nextPlaylist()
+                return
+
+            self.parseFullM3u8Data(response)
+            response = None
+
+        except (IOError, OSError, ValueError, TypeError, LookupError, AttributeError) as e:
             if debugs:
-                print("Local file not found:", local_path)
+                print("Error loading M3U playlist:", e)
+            self.nextPlaylist()
+            return
 
-        self.nextJob(_("Processing local data..."), self.loadLive)
+        if not (self.live_streams or self.vod_streams or self.series_streams):
+            self.nextPlaylist()
+            return
+
+        self.deleteExistingRefs()
+
+        if url is not None:
+            self.progress_value += 1
+            self["progress"].setValue(self.progress_value)
+            self.nextJob(_("Processing external data..."), self.loadLive)
+        else:
+            self.nextJob(_("Processing local data..."), self.loadLive)
 
     def parseFullM3u8Data(self, response=None):
         if debugs:
@@ -1431,8 +1463,17 @@ class BmxUpdate(Screen):
             pass
 
     def finished(self):
-        self.updateJson()
+        try:
+            self.updateJson()
+            if not self.update_failed and not glob.get_series_failed:
+                self.updated_count += 1
+        except (IOError, OSError, ValueError) as e:
+            print("Error saving playlist JSON:", e)
+
         self.clearCaches()
+        self.nextPlaylist()
+
+    def nextPlaylist(self):
         self.bouq += 1
         self.loopPlaylists()
 
