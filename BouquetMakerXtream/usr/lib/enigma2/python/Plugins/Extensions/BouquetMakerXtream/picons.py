@@ -122,7 +122,7 @@ class BmxDownloadPicons(Screen):
             self.unique_ref = sum(ord(c) for c in str(full_url))
 
             self.deletePiconSet(str(self.unique_ref))
-            response = bmx.downloadXtreamApi(url)
+            category, response = bmx.downloadXtreamApiCategory([url, 3])
 
             if not response:
                 continue

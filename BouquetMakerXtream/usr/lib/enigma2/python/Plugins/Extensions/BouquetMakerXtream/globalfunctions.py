@@ -80,55 +80,6 @@ def refreshBouquets():
     eDVBDB.getInstance().reloadBouquets()
 
 
-def downloadXtreamApi(url):
-    if debugs:
-        print("*** downloadXtreamApi ***", url)
-    retries = 0
-    adapter = HTTPAdapter(max_retries=retries)
-    response = []
-
-    with requests.Session() as http:
-        http.mount("http://", adapter)
-        http.mount("https://", adapter)
-
-        try:
-            r = http.get(url, headers=hdr, timeout=(10, 20), verify=False)
-            r.raise_for_status()
-
-            # Get Content-Type from headers
-            content_type = r.headers.get('Content-Type', '')
-
-            # Handle JSON content directly
-            if 'application/json' in content_type:
-                try:
-                    response = r.json()
-
-                except ValueError as e:
-                    print("Error decoding JSON:", e, url)
-                    response = []
-
-            # Handle text/html content
-            elif 'text/html' in content_type:
-                try:
-                    # Attempt to parse the HTML body as JSON
-                    response_text = r.text
-                    response = json.loads(response_text)
-
-                except ValueError as e:
-                    print("Error decoding JSON from HTML content:", e, url)
-                    response = []
-
-            else:
-                print("Final response is non-JSON content:", r.url)
-                response = []
-
-        except Exception as e:
-            print("Request failed:", e)
-            response = []
-
-    return response
-
-
 def downloadXtreamApiCategory(url):
     if debugs:
         print("*** downloadXtreamApiCategory ***", url)
