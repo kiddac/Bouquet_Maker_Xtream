@@ -205,10 +205,7 @@ class BmxUpdate(Screen):
 
                 f.write(line)
 
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_live_" + str(self.name) + "_")
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_vod_" + str(self.name) + "_")
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_series_" + str(self.name) + "_")
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_" + str(self.name))
+        bmx.purgeBouquets(self.name, epgimporter)
 
         if epgimporter:
             bmx.purge("/etc/epgimport", "bouquetmakerxtream." + str(self.name))

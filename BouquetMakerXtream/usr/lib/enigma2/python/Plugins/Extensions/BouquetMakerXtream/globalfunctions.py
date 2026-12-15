@@ -177,6 +177,13 @@ def downloadXtreamApiCategory(url):
             print("Request failed:", e)
             response = []
 
+    if not isinstance(response, list):
+        if debugs:
+            print("Unexpected API response type:", type(response).__name__)
+        response = []
+
+    response = [item for item in response if isinstance(item, dict)]
+
     if pythonVer == 3:
         response = clean_names(response, category)
 
@@ -242,6 +249,21 @@ def purge(my_dir, pattern):
                     os.remove(file_path)
     except Exception as e:
         print(e)
+
+
+def purgeBouquets(name, epgimporter=False):
+    if not name:
+        return
+
+    name = re.escape(str(name))
+
+    for bouquet_type in ("live", "vod", "series"):
+        purge("/etc/enigma2", r"bouquetmakerxtream_" + bouquet_type + "_" + name + "_")
+
+    purge("/etc/enigma2", r"^userbouquet\.bouquetmakerxtream_" + name + r"\.tv$")
+
+    if epgimporter:
+        purge("/etc/epgimport", r"^bouquetmakerxtream\." + name + r"\.channels\.xml$")
 
 
 def _isValidBmxBouquet(filename, valid_names):

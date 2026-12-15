@@ -207,19 +207,10 @@ class BmxBuildBouquets(Screen):
                     continue
                 f.write(line)
 
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_live_" + str(self.name) + "_")
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_vod_" + str(self.name) + "_")
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_series_" + str(self.name) + "_")
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_" + str(self.name))
+        bmx.purgeBouquets(self.name, epgimporter)
 
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_live_" + str(self.original_name) + "_")
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_vod_" + str(self.original_name) + "_")
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_series_" + str(self.original_name) + "_")
-        bmx.purge("/etc/enigma2", "bouquetmakerxtream_" + str(self.original_name))
-
-        if epgimporter:
-            bmx.purge("/etc/epgimport", "bouquetmakerxtream." + str(self.name))
-            bmx.purge("/etc/epgimport", "bouquetmakerxtream." + str(self.original_name))
+        if self.original_name and self.original_name != self.name:
+            bmx.purgeBouquets(self.original_name, epgimporter)
 
     def makeUrlList(self):
         if debugs:

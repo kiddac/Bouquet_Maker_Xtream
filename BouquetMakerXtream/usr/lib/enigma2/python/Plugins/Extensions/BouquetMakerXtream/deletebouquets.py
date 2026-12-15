@@ -147,14 +147,9 @@ class BmxDeleteBouquets(Screen):
                         continue
                     f.write(line)
 
-            bmx.purge("/etc/enigma2", "bouquetmakerxtream_live_" + str(safe_name) + "_")
-            bmx.purge("/etc/enigma2", "bouquetmakerxtream_vod_" + str(safe_name) + "_")
-            bmx.purge("/etc/enigma2", "bouquetmakerxtream_series_" + str(safe_name) + "_")
-            bmx.purge("/etc/enigma2", "bouquetmakerxtream_" + str(safe_name))
+            bmx.purgeBouquets(safe_name, epgimporter)
 
             if epgimporter:
-                bmx.purge("/etc/epgimport", "bouquetmakerxtream." + str(safe_name) + ".channels.xml")
-
                 # remove sources from source file
                 source_file = "/etc/epgimport/bouquetmakerxtream.sources.xml"
 
